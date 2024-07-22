@@ -1,0 +1,37 @@
+﻿@page "/login"
+<div class="logo">
+    <MudForm @ref="form" @bind-IsValid="@success" @bind-Errors="@errors">
+        <MudTextField T="string" Label="Username" Required="true" RequiredError="User name is required!" />
+        <MudTextField T="string" Label="Email" Required="true" RequiredError="Email is required!"
+                      />
+        <MudTextField T="string" Label="Password" HelperText="Choose a strong password" @ref="pwField1"
+                      InputType="InputType.Password"
+                     Required="true"
+                      RequiredError="Password is required!" />
+        <MudTextField T="string"
+                      Label="Password" HelperText="Repeat the password" InputType="InputType.Password"
+                      />
+       
+        <div class="d-flex align-center justify-space-between">
+            <MudCheckBox T="bool" Required="true" RequiredError="You must agree" Label="I agree!" />
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="@(!success)" Class="ml-auto">Register</MudButton>
+        </div>
+    </MudForm>
+</div>
+
+@code {
+    bool success;
+    string[] errors = { };
+    MudTextField<string> pwField1;
+    MudForm form;
+
+   
+
+    private string PasswordMatch(string arg)
+    {
+        if (pwField1.Value != arg)
+            return "Passwords don't match";
+        return null;
+    }
+
+}
