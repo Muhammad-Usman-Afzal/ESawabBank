@@ -1,8 +1,24 @@
 ﻿@page "/home"
 
 <MudGrid Justify="Justify.Center">
-    <MudItem xs="10">
 
+
+    <MudItem xs="10">
+        <MudGrid Justify="Justify.Center">
+            <MudItem xs="3">
+
+                <MudAvatar Color="Color.Secondary">M</MudAvatar>
+            </MudItem>
+            <MudItem xs="7">
+
+                <MudText Typo="Typo.subtitle2">Asslamualikum</MudText>
+                <MudText Typo="Typo.overline">Welcome Back</MudText>
+            </MudItem>
+            <MudItem xs="2">
+                <MudIconButton Icon="@Icons.Material.Filled.Notifications" Color="Color.Secondary" aria-label="add to favorite"></MudIconButton>
+
+            </MudItem>
+        </MudGrid>
     </MudItem>
 
 </MudGrid>
