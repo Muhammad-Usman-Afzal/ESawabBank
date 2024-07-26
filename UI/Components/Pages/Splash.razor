@@ -1,0 +1,79 @@
+﻿@page "/"
+
+<style>
+    .hidden {
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+    }
+
+    .fade-in {
+        opacity: 1;
+        transition: opacity 1s ease-in-out;
+      
+    }
+
+    .logo p {
+        font-size: 8px;
+        color: black;
+    }
+</style>
+
+
+    <MudGrid Justify="Justify.Center">
+<div class="logo">
+        <MudGrid Justify="Justify.Center">
+            <MudItem xs="10">
+
+                <MudItem xs="12">
+
+                    <MudImage Src="images/logo.png" Alt="Mony the dog" Width="100" />
+                </MudItem>
+                <MudItem xs="12">
+
+                    <h1> E Sawab <br />Bank</h1>
+                </MudItem>
+            </MudItem>
+        </MudGrid>
+        <div class="@(_showContent ? " fade-in" : " hidden" )">
+            <MudGrid Justify="Justify.Center">
+                <MudItem xs="10">
+
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        
+                        
+
+                            <MudButton style="border-radius:20px; width:100%;margin-top:5px " Variant="Variant.Filled" Color="Color.Secondary" OnClick="NavigateToLogin">Login</MudButton>
+                        
+                   
+
+                            <MudButton style="border-radius: 20px;  width:100%; margin-top:2px;  background-color: white; color: #2260FF;" OnClick="NavigateToSignup" Variant="Variant.Filled">Sign Up</MudButton>
+                        
+                </MudItem>
+            </MudGrid>
+
+
+        </div>
+</div>
+    </MudGrid>
+
+@code {
+    private bool _showContent = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Task.Delay(3000); // 5 seconds delay
+        _showContent = true;
+        StateHasChanged();
+    }
+    [Inject]
+    private NavigationManager Navigation { get; set; }
+
+    private void NavigateToLogin()
+    {
+        Navigation.NavigateTo("/login");
+    }
+    private void NavigateToSignup()
+    {
+        Navigation.NavigateTo("/signup");
+    }
+}

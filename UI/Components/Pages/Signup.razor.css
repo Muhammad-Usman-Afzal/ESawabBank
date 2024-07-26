@@ -1,0 +1,44 @@
+﻿body {
+    margin: 0;
+    padding: 0;
+}
+
+.signup-container {
+    margin: 0;
+    padding: 0;
+}
+
+
+
+.scroll{
+    height:100vh;
+}
+
+.signup-form {
+    height: 85vh;
+    width: 100vw;
+    background-color: white;
+    border-radius: 20px 20px 0 0;
+    position: fixed ;
+    top:15vh;
+    
+    
+    overflow: auto;
+    overflow-y: auto;
+    scrollbar-width: none;
+    left: 0;
+    right: 0;
+}
+
+
+    .signup-form p {
+        color: black;
+        text-align: center;
+        font-size: 12px
+    }
+
+    .signup-form span {
+        color: #2260FF;
+        cursor: pointer;
+    }
+

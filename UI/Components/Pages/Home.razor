@@ -1,51 +1,12 @@
-﻿@page "/"
+﻿@page "/home"
 
-<style>
-    .hidden {
-        opacity: 0;
-        transition: opacity 1s ease-in-out;
-    }
+<MudGrid Justify="Justify.Center">
+    <MudItem xs="10">
 
-    .fade-in {
-        opacity: 1;
-        transition: opacity 1s ease-in-out;
-    }
-</style>
+    </MudItem>
 
-
-<div class="logo">
-    <MudImage Src="images/logo.png" Alt="Mony the dog" />
-    <h1>
-        E Sawab <br />Bank
-    </h1>
-    <div class="@(_showContent ? " fade-in" : " hidden" )">
-
-        <div>
-
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit,<br /> sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-            <MudButton style="border-radius:20px; width: 100px; margin-bottom:5%;" Variant="Variant.Filled" Color="Color.Secondary" OnClick="NavigateToLogin">Login</MudButton>
-        </div>
-        <div>
-
-            <MudButton style="border-radius: 20px; width: 100px; margin-bottom: 5%; background-color: white; color: #2260FF;" Variant="Variant.Filled">Sign Up</MudButton>
-        </div>
-    </div>
-</div>
+</MudGrid>
 
 @code {
-    private bool _showContent = false;
 
-    protected override async Task OnInitializedAsync()
-    {
-        await Task.Delay(3000); // 5 seconds delay
-        _showContent = true;
-        StateHasChanged();
-    }
-    [Inject]
-    private NavigationManager Navigation { get; set; }
-
-    private void NavigateToLogin()
-    {
-        Navigation.NavigateTo("/login");
-    }
 }

@@ -1,19 +1,32 @@
 ﻿@page "/login"
 
-<MudGrid Justify="Justify.Center" Class="login-container">
 
-    <div Class="login-heading">
-        <MudGrid Justify="Justify.Center">
+<MudGrid Justify="Justify.Center">
+
+    <MudGrid Justify="Justify.Center" Style="position:relative; margin-bottom:-70px; margin-top:5px;">
+
+        <MudItem xs="10">
+
+            <MudIconButton OnClick="NavigateToFirst" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
+        </MudItem>
+    </MudGrid>
+
+    <MudGrid Justify="Justify.Center" Style="margin-top:5px; margin-left:4%;">
+
+        <MudItem xs="10">
+            <h6 style="text-align:center;Color:#F6AF58;">
+                Login
+            </h6>
+        </MudItem>
+    </MudGrid>
 
 
-            <MudItem xs="10" Class="login-heading">
-                <h6>Login</h6>
-            </MudItem>
-        </MudGrid>
-    </div>
 
     <div Class="login-form">
         <MudGrid Justify="Justify.Center">
+
+
+
             <MudItem xs="10" Class="mt-5">
                 <h6>Welcome</h6>
                 <p class="text-start">Lorem ipsum dolor sit amet, consectetur adipiscing elit,sed do eiusmod tempor .</p>
@@ -26,7 +39,8 @@
             <MudItem xs="10">
                 <MudTextField ShrinkLabel
                               Style="background-color: #5D8082;
-                                      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                                      box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
+
                                       border-radius: 5px;
                                       color:white;
                                       padding:5px"
@@ -36,28 +50,28 @@
             <MudItem xs="10">
                 <MudTextField ShrinkLabel
                               Style="background-color: #5D8082;
-                                      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                                      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
                                       border-radius: 5px;
                                       color:white;
                                       padding:5px"
-                     @bind-Value="password" Label="Password" Variant="Variant.Text"
+                              @bind-Value="password" Label="Password" Variant="Variant.Text"
                               InputType="@PasswordInput" Adornment="Adornment.End" AdornmentIcon="@PasswordInputIcon" OnAdornmentClick="ButtonTestclick" AdornmentAriaLabel="Show Password"></MudTextField>
 
             </MudItem>
             <MudGrid Justify="Justify.Center">
 
                 <MudItem xs="8">
-                    <MudButton style="border-radius:20px;width:100%; margin-top:20%;" Variant="Variant.Filled" Color="Color.Secondary">Login</MudButton>
+                    <MudButton style="border-radius:20px;width:100%; margin-top:20%; color:#5D8082;" OnClick="NavigateToHome" Variant="Variant.Filled" Color="Color.Secondary">Login</MudButton>
 
                 </MudItem>
 
             </MudGrid>
-            <MudGrid Justify="Justify.Center" Style="margin-top:5%">
+            <MudGrid Justify="Justify.Center" Style="margin-top:2%">
 
                 <MudItem xs="8">
 
 
-                    <p>Don't have acoount <span>Sign Up</span></p>
+                    <p>Don't have acoount <span @onclick="NavigateToSignUp">Sign Up</span></p>
                 </MudItem>
             </MudGrid>
 
@@ -99,6 +113,25 @@
         if (pwField1.Value != arg)
             return "Passwords don't match";
         return null;
+    }
+    [Inject]
+    private NavigationManager Navigation { get; set; }
+
+
+
+    //back button
+    private void NavigateToFirst()
+    {
+        Navigation.NavigateTo("/");
+    }
+    //Sig nUp
+    private void NavigateToSignUp()
+    {
+        Navigation.NavigateTo("/signup");
+    }
+    private void NavigateToHome()
+    {
+        Navigation.NavigateTo("/home");
     }
 
 }
