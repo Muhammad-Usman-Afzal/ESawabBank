@@ -1,0 +1,40 @@
+﻿.carousal-first {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-image: url('images/logoblack.png');
+    
+    background-position: right;
+    background-repeat: no-repeat;
+    
+    
+
+}
+
+.carousal-text {
+    padding: 5%;
+    color: black;
+}
+
+.carousal-button {
+    margin-right:20px;
+    max-width: 100%;
+}
+
+.header {
+    margin-top: 40px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 20px;
+}
+
+    .header .avatar {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+        color: white;
+        align-items: center;
+    }

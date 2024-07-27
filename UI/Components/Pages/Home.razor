@@ -3,21 +3,48 @@
 <MudGrid Justify="Justify.Center">
 
 
-    <MudItem xs="10">
+    <MudItem xs="12">
         <MudGrid Justify="Justify.Center">
-            <MudItem xs="3">
+            <div class="header">
+                
+                <div class="avatar">
 
-                <MudAvatar Color="Color.Secondary">M</MudAvatar>
-            </MudItem>
-            <MudItem xs="7">
+                    <MudAvatar Color="Color.Secondary">M</MudAvatar>
 
-                <MudText Typo="Typo.subtitle2">Asslamualikum</MudText>
-                <MudText Typo="Typo.overline">Welcome Back</MudText>
-            </MudItem>
-            <MudItem xs="2">
-                <MudIconButton Icon="@Icons.Material.Filled.Notifications" Color="Color.Secondary" aria-label="add to favorite"></MudIconButton>
+                    <h6 style="font-size:12px; font-weight:normal;"> Assalamualikum <span style="font-size:10px; font-weight:lighter;"> <br />Welcome Back</span></h6>
+                </div>
+                
+
+
+                    <MudIconButton Icon="@Icons.Material.Filled.Notifications" Color="Color.Secondary" Size="Size.Small"></MudIconButton>
+                
+
+            </div>
+        </MudGrid>
+        <MudGrid Justify="Justify.Center">
+            <MudItem xs="12" Style="margin-top:20px;">
+
+                <MudCarousel Class="mud-width-full" Style="height:120px; border-radius:20px;  width:100%;" TData="object" AutoCycle="true" ShowArrows="false" ShowBullets="false">
+                    <MudCarouselItem Color="@Color.Secondary" Transition="Transition.Slide">
+                        <div style="height:100%;" class="carousal-first">
+                            <div class="carousal-text">
+
+                                <h6 style="font-size:12px; font-weight:normal;">  Rememeber Allah</h6>
+                                <h6 style=" font-size:12px; font-weight:bold;"> Start tasbih counter</h6>
+                            </div>
+                            <div class="carousal-button">
+
+                                <MudButton style="border-radius:10px; padding:10px; font-size:8px; font-weight:normal; text-transform: none; color:white;" Size="Size.Small" Variant="Variant.Filled" Color="Color.Primary">Get Start now</MudButton>
+                            </div>
+
+                        </div>
+                    </MudCarouselItem>
+                   
+
+                </MudCarousel>
 
             </MudItem>
+
         </MudGrid>
     </MudItem>
 
