@@ -21,8 +21,6 @@
     border-radius: 20px 20px 0 0;
     position: fixed ;
     top:15vh;
-    
-    
     overflow: auto;
     overflow-y: auto;
     scrollbar-width: none;

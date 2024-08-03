@@ -1,6 +1,7 @@
 ﻿@page "/login"
 
 
+
 <MudGrid Justify="Justify.Center">
 
     <MudGrid Justify="Justify.Center" Style="position:relative; margin-bottom:-70px; margin-top:5px;">
@@ -58,22 +59,22 @@
                               InputType="@PasswordInput" Adornment="Adornment.End" AdornmentIcon="@PasswordInputIcon" OnAdornmentClick="ButtonTestclick" AdornmentAriaLabel="Show Password"></MudTextField>
 
             </MudItem>
-            <MudGrid Justify="Justify.Center">
+            
 
                 <MudItem xs="8">
                     <MudButton style="border-radius:20px;width:100%; margin-top:20%; color:#5D8082;" OnClick="NavigateToHome" Variant="Variant.Filled" Color="Color.Secondary">Login</MudButton>
 
                 </MudItem>
 
-            </MudGrid>
-            <MudGrid Justify="Justify.Center" Style="margin-top:2%">
+            
+            
 
                 <MudItem xs="8">
 
 
                     <p>Don't have acoount <span @onclick="NavigateToSignUp">Sign Up</span></p>
                 </MudItem>
-            </MudGrid>
+            
 
         </MudGrid>
     </div>

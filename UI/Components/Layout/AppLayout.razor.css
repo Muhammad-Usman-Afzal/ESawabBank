@@ -1,0 +1,75 @@
+.header {
+    margin-top: 60px;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 40px;
+    margin-right:40px;
+    overflow: hidden;
+}
+
+    .header .avatar {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+        color: white;
+        align-items: center;
+    }
+
+.page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+
+
+.bottom-nav {
+    border-radius: 10px 10px 0 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: #5D8082;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: inset 0px 8px 8px rgba(0, 0, 0, 0.2);
+    
+    right:0;
+
+    
+}
+
+.nav-item {
+    padding: 10px;
+    display: inline-block;
+    text-align: center;
+    flex: 1;
+}
+
+.active {
+    background-color:deeppink;
+}
+
+.add-btn {
+   
+    position: relative;
+
+    
+    
+}
+.icon-button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.icon-label {
+    color: #F6AF58;
+    text-align:center;
+    
+    /* Adjust spacing between the button and the label */
+}

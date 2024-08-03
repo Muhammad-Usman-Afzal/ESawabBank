@@ -22,8 +22,10 @@
     position: fixed;
     justify-content: center;
     align-items: center;
-    top:20vh;
-    overflow-y:auto;
+    top: 20vh;
+    overflow: auto;
+    overflow-y: auto;
+    scrollbar-width: none;
     left: 0;
     right: 0;
 }
