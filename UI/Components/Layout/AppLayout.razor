@@ -1,0 +1,147 @@
+﻿@inherits LayoutComponentBase
+
+<style>
+    .icon-button-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .icon-label {
+        color: #F6AF58 /* Adjust spacing between the button and the label */
+    }
+
+</style>
+
+<MudThemeProvider Theme="@MyCustomTheme" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+<MudLayout>
+    <div class="d-flex">
+
+        <MudGrid Justify="Justify.Center">
+            <MudItem xs="12">
+                <MudGrid Justify="Justify.Center">
+                    <div class="header">
+                        <div class="avatar">
+                            <MudAvatar Color="Color.Secondary">M</MudAvatar>
+                            <h6 style="font-size:18px; font-weight:normal;"> Assalamualikum <span style="font-size:14px; font-weight:lighter;"> <br />Welcome Back</span></h6>
+                        </div>
+                        <MudIconButton Icon="@Icons.Material.Filled.Notifications" Color="Color.Secondary" Size="Size.Small"></MudIconButton>
+                    </div>
+                </MudGrid>
+
+                <MudMainContent>
+                    @Body
+                </MudMainContent>
+
+
+                <MudGrid Justify="Justify.Center">
+                    <MudItem xs="10">
+
+                        <div class="bottom-nav">
+                            <MudGrid Justify="Justify.SpaceBetween">
+
+                                <MudItem xs="2">
+                                    <div class="icon-button-container">
+                                        <MudIconButton Icon="@Icons.Material.Filled.Home" Color="Color.Secondary" @onclick="NavigateToHome" />
+                                        <span class="icon-label">Home</span>
+                                    </div>
+                                </MudItem>
+                                <MudItem xs="3">
+                                    <div class="icon-button-container">
+                                        <MudIconButton Icon="@Icons.Material.Filled.FormatAlignJustify" Color="Color.Secondary" @onclick="NavigateToSawab" />
+                                        <span class="icon-label">Swab Request</span>
+                                    </div>
+                                </MudItem>
+                                <div class="add-btn">
+
+                                    <MudItem xs="2" Class="add-btn">
+
+
+                                        <MudFab Color="Color.Secondary" Style="border:solid #5D8082" StartIcon="@Icons.Material.Filled.Add" />
+
+
+
+                                    </MudItem>
+                                </div>
+                                <MudItem xs="2">
+                                    <div class="icon-button-container">
+                                        <MudIconButton Icon="@Icons.Material.Filled.Task" Color="Color.Secondary" @onclick=" NavigateToTask" />
+                                        <span class="icon-label">Task</span>
+                                    </div>
+                                </MudItem>
+                                <MudItem xs="2">
+                                    <div class="icon-button-container">
+
+                                        <MudIconButton Icon="@Icons.Custom.FileFormats.FileImage" Color="Color.Secondary" @onclick="NavigateToPDua" />
+                                        <span class="icon-label">Dua</span>
+                                    </div>
+                                </MudItem>
+
+                            </MudGrid>
+                        </div>
+                    </MudItem>
+
+
+                </MudGrid>
+
+            </MudItem>
+
+        </MudGrid>
+
+    </div>
+</MudLayout>
+@code {
+    MudTheme MyCustomTheme = new MudTheme()
+        {
+            PaletteLight = new PaletteLight()
+            {
+                Primary = "#102A2B",
+                Secondary = "#F6AF58",
+                Tertiary = "#5D8082",
+                Info = "#2260FF",
+            }
+        };
+
+    [Inject]
+    private NavigationManager Navigation { get; set; }
+
+    private bool isToggled = false;
+
+    private string ToggleIcon => isToggled ? Icons.Material.Filled.Visibility : Icons.Material.Filled.VisibilityOff;
+
+    private void ToggleIconState()
+    {
+        isToggled = !isToggled;
+    }
+
+    private void NavigateToHome()
+    {
+        Navigation.NavigateTo("/home");
+    }
+
+    private void NavigateToSawab()
+    {
+        Navigation.NavigateTo("/sawabreq");
+    }
+
+    private void NavigateToAdd()
+    {
+        Navigation.NavigateTo("/add");
+    }
+
+    private void NavigateToTask()
+    {
+        Navigation.NavigateTo("/task");
+    }
+
+    private void NavigateToPDua()
+    {
+        Navigation.NavigateTo("/dua");
+    }
+
+
+}
+}
