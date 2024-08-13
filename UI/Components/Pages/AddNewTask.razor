@@ -1,0 +1,143 @@
+﻿@page "/addnewtask"
+@layout UI.Components.Layout.AppLayout
+<style>
+
+    :root {
+        --mud-palette-primary: white;
+        --mud-palette-primary-text: white;
+    }
+
+    .mud-input-control > .mud-input-control-input-container > .mud-input-label-inputcontrol {
+        color: white;
+    }
+</style>
+
+
+<MudGrid Justify="Justify.Center">
+    <div class="home-container">
+        <MudItem xs="12">
+            <MudGrid Justify="Justify.Center">
+                <MudItem xs="12" Style="margin:20px">
+
+
+                    <MudItem xs="12">
+
+                        <MudText Typo="Typo.h4" Align="Align.Center" Style="text-decoration-line: underline;">Add Todo List</MudText>
+                    </MudItem>
+
+                    <div class="main-container">
+
+                    
+                    <MudItem xs="12">
+                        <MudTextField @bind-Value="Title" Style="color:white" Label="Title" Variant="Variant.Text" Margin="Margin.Dense"></MudTextField>
+                        <MudTextField @bind-Value="Description" Style="color:white" Label="Description" Variant="Variant.Text" Margin="Margin.Dense"></MudTextField>
+
+                        <MudGrid Justify="Justify.SpaceBetween" Style="align-items:center;">
+
+
+
+                            <MudItem xs="10">
+                                <MudInputLabel> Time </MudInputLabel>
+                            </MudItem>
+                            <MudItem xs="2">
+                                <MudSwitch @bind-Value="_Time" Color="Color.Primary" id="timeSwitch"></MudSwitch>
+                            </MudItem>
+                        </MudGrid>
+                        <MudGrid Justify="Justify.SpaceBetween" >
+                            
+                            <MudItem xs="12" Style="margin:20px;">
+
+                                <div class="Days">
+                         
+
+                               <div class="checkbox-container">
+                                 <input type="checkbox" id="Monday" class="custom-checkbox" />
+                                     <label for="Monday" class="custom-label">
+                                     <div class="avatar unchecked-avatar">M</div>
+                                       <div class="avatar checked-avatar">M</div>
+                                        </label>
+                                   </div>
+
+                                 <div class="checkbox-container">
+
+                                     <input type="checkbox" id="Tuesday" class="custom-checkbox" />
+                                     <label for="Tuesday" class="custom-label">
+                                       <div class="avatar unchecked-avatar">T</div>
+                                      <div class="avatar checked-avatar">T</div>
+                                      </label>
+                                       </div>
+ 
+                                  <div class="checkbox-container">
+                                       <input type="checkbox" id="Wednesday" class="custom-checkbox" />
+                                       <label for="Wednesday" class="custom-label">
+                                        <div class="avatar unchecked-avatar">W</div>
+                                        <div class="avatar checked-avatar">W</div>
+                                       </label>
+                                      </div>
+                                    <div class="checkbox-container">
+                                        <input type="checkbox" id="Thursday" class="custom-checkbox" />
+                                        <label for="Thursday" class="custom-label">
+                                            <div class="avatar unchecked-avatar">T</div>
+                                            <div class="avatar checked-avatar">T</div>
+                                        </label>
+                                    </div>
+                                    <div class="checkbox-container">
+                                        <input type="checkbox" id="Friday" class="custom-checkbox" />
+                                        <label for="Friday" class="custom-label">
+                                            <div class="avatar unchecked-avatar">F</div>
+                                            <div class="avatar checked-avatar">F</div>
+                                        </label>
+                                    </div>
+
+
+                                    <div class="checkbox-container">
+                                        <input type="checkbox" id="Saturday" class="custom-checkbox" />
+                                        <label for="Saturday" class="custom-label">
+                                            <div class="avatar unchecked-avatar">S</div>
+                                            <div class="avatar checked-avatar">S</div>
+                                        </label>
+                                    </div>
+
+
+                                    <div class="checkbox-container">
+                                        <input type="checkbox" id="Sunday" class="custom-checkbox" />
+                                        <label for="Sunday" class="custom-label">
+                                            <div class="avatar unchecked-avatar">S</div>
+                                            <div class="avatar checked-avatar">S</div>
+                                        </label>
+                                    </div>
+                                </div>
+                                </MudItem>
+                        </MudGrid>
+                        <MudGrid Justify="Justify.Center">
+                            <MudItem xs="8">
+                                    <MudButton Style="border-radius:20px;width:100%; margin-top:20%; color:#5D8082;" Variant="Variant.Filled" Color="Color.Secondary">
+                                    Save
+                                </MudButton>
+
+                            </MudItem>
+
+                        </MudGrid>
+                    </MudItem>
+                    </div>
+
+
+
+
+                </MudItem>
+            </MudGrid>
+
+
+        </MudItem>
+    </div>
+</MudGrid>
+
+
+
+@code {
+    public string Title { get; set; }
+    public string Description { get; set; }
+    private DateTime? _date = DateTime.Today;
+    private bool _Time = false;
+    private bool CheckBox1 = false;
+}

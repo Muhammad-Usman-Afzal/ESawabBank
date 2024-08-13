@@ -1,0 +1,90 @@
+﻿@page "/addform"
+@layout UI.Components.Layout.AppLayout
+
+
+<MudGrid Justify="Justify.Center">
+    <div class="home-container">
+        <MudItem xs="12">
+            <MudGrid Justify="Justify.Center">
+                <MudItem xs="12" Style="margin:20px">
+
+
+                    <MudItem xs="12">
+
+                        <MudText Typo="Typo.h4" Align="Align.Center" Style="text-decoration-line: underline;">Essal e Sawab Request form</MudText>
+                    </MudItem>
+
+
+
+                    <MudItem xs="12" Style="margin-top:20px">
+                        <MudSelect Margin="Margin.Dense" T="string" Label="Popups Of Request" Variant="Variant.Text"
+                                   Style="background-color: #5D8082;
+                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
+
+                                          border-radius: 5px;
+                                          color:white;
+                                          padding:5px">
+                            <MudSelectItem Value="@("Tyrannosaur")" />
+                            <MudSelectItem Value="@("Triceratops")" />
+                            <MudSelectItem Value="@("Henon Rex")" />
+                        </MudSelect>
+
+                    </MudItem>
+
+
+                    <MudItem xs="12" Style="margin-top:20px">
+                        <MudTextField ShrinkLabel
+                                      Style="background-color: #5D8082;
+                                      box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
+
+                                      border-radius: 5px;
+                                      color:white;
+                                      padding:5px"
+                                      @bind-Value="MarhoomName" Label="Marhoom Name" Variant="Variant.Text"></MudTextField>
+
+                    </MudItem>
+                    <MudItem xs="12" Style="margin-top:20px">
+                        <MudTextField ShrinkLabel
+                                      Style="background-color: #5D8082;
+                                      box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
+
+                                      border-radius: 5px;
+                                      color:white;
+                                      padding:5px"
+                                      @bind-Value="Relation" Label="Relation" Variant="Variant.Text"></MudTextField>
+
+                    </MudItem>
+                    <MudItem xs="12" Style="margin-top:20px">
+                        
+                        <MudDatePicker Label="Date Of Event" @bind-Date="_date" Style="background-color: #5D8082;
+                                      box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
+                                      border-radius: 5px;
+                                      color:white;
+                                      padding:5px" />
+
+                    </MudItem>
+                    <MudGrid Justify="Justify.Center">
+
+                    <MudItem xs="8">
+                        <MudButton style="border-radius:20px;width:100%; margin-top:20%; color:#5D8082;"  Variant="Variant.Filled" Color="Color.Secondary">Submit</MudButton>
+
+                    </MudItem>
+                    </MudGrid>
+
+
+                </MudItem>
+            </MudGrid>
+
+
+        </MudItem>
+    </div>
+</MudGrid>
+
+
+
+@code {
+    public string MarhoomName { get; set; }
+    public string Relation { get; set; }
+    private DateTime? _date = DateTime.Today;
+
+}

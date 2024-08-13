@@ -60,7 +60,7 @@
                                     <MudItem xs="2" Class="add-btn">
 
 
-                                        <MudFab Color="Color.Secondary" Style="border:solid #5D8082" StartIcon="@Icons.Material.Filled.Add" />
+                                    <MudFab Color="Color.Secondary" OnClick="NavigateToAdd" Style="border:solid #5D8082" StartIcon="@Icons.Material.Filled.Add" />
 
 
 
@@ -129,7 +129,7 @@
 
     private void NavigateToAdd()
     {
-        Navigation.NavigateTo("/add");
+        Navigation.NavigateTo("/adddashboard");
     }
 
     private void NavigateToTask()
