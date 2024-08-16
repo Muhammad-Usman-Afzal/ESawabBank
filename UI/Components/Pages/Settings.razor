@@ -1,0 +1,46 @@
+﻿@page "/settings"
+
+
+<MudGrid Justify="Justify.Center">
+    
+    <MudItem xs="12">
+
+    
+            
+        <MudGrid Justify="Justify.SpaceBetween" Class="header-secondary">
+        
+                <MudItem>
+                    <MudIconButton OnClick="back" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
+                </MudItem>
+                <MudItem>
+                    <MudText Align="Align.Center" Style="font-size: 24px; color:#F6AF58; font-weight:800">Settings</MudText>
+                </MudItem>
+                <MudItem>
+                    
+
+                </MudItem>
+
+        </MudGrid>
+                
+        <MudGrid Justify="Justify.Center">
+            <div class="home-container">
+                <MudItem></MudItem>
+
+            </div>
+
+        </MudGrid>
+
+    </MudItem>
+    
+    
+</MudGrid>
+
+@code {
+    [Inject]
+    private NavigationManager Navigation { get; set; }
+
+    private void back(){
+        Navigation.NavigateTo("/home");
+    }
+
+}

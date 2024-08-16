@@ -28,4 +28,11 @@ body::before {
     
     
 }
-
+.header-secondary {
+    position: fixed;
+    width: 100vw;
+    top: 5vh;
+    height: 20vh;
+    padding-right: 10px;
+    padding-left: 10px;
+}

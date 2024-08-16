@@ -1,27 +1,24 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">UI</a>
-    </div>
-</div>
+﻿<MudNavMenu Style="background-color:white; height:75%;color:black;  border-radius: 20px 20px 0 0;">
 
-<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
 
-<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
-    <nav class="flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
-            </NavLink>
-        </div>
-    </nav>
-</div>
+
+    <MudNavLink Href="/profile" Match="NavLinkMatch.All">Profile</MudNavLink>
+    <MudNavLink Href="/privacyPolicy" Match="NavLinkMatch.All">Privacy Policy</MudNavLink>
+    <MudNavLink Href="/settings" Match="NavLinkMatch.All">Settings</MudNavLink>
+    <MudNavLink Href="/help" Match="NavLinkMatch.All">Helps</MudNavLink>
+        <MudNavLink Match="NavLinkMatch.All">Logout</MudNavLink>
+        
+
+    
+</MudNavMenu>
+@code {
+    private bool _open;
+    private Anchor _anchor;
+    private bool _overlayAutoClose = true;
+
+    private void OpenDrawer(Anchor anchor)
+    {
+        _open = true;
+        _anchor = anchor;
+    }
+}
