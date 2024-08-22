@@ -7,24 +7,100 @@
 
     
             
-        <MudGrid Justify="Justify.SpaceBetween" Class="header-secondary">
+        <MudGrid Justify="Justify.Center" Class="header-secondary">
         
-                <MudItem>
+                <MudItem xs="2">
                     <MudIconButton OnClick="back" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
                 </MudItem>
-                <MudItem>
-                    <MudText Align="Align.Center" Style="font-size: 24px; color:#F6AF58; font-weight:800">Settings</MudText>
+                <MudItem xs="8">
+                    <MudText Align="Align.Center" Style="font-size: 24px; color:#F6AF58; font-weight:500">Settings</MudText>
                 </MudItem>
-                <MudItem>
-                    
-
-                </MudItem>
+                <MudItem xs="2"> </MudItem>
 
         </MudGrid>
                 
         <MudGrid Justify="Justify.Center">
             <div class="home-container">
-                <MudItem></MudItem>
+                <MudItem xs="12" Style="margin:20px">
+                    <MudGrid Justify="Justify.Center">
+                        <MudItem xs="12" Style="margin-top:5px">
+                            <MudButton Size="Size.Large"  Style="width:100%; border-radius:20px;">
+                                <MudGrid Justify="Justify.Center" Style="align-items:center">
+                                    <MudItem xs="2">
+                                        <MudIcon Icon="@Icons.Material.Filled.Lightbulb"
+                                                 Size="Size.Large" Color="Color.Secondary"  />
+
+                                    </MudItem>
+                                    <MudItem xs="8">
+                                        <MudText Style="font-size:24px; color:black;font-weight:bold; " Align="Align.Left">
+                                            Notification Setting
+                                        </MudText>
+
+                                    </MudItem>
+                                    <MudItem xs="2">
+                                        <MudIcon Icon="@Icons.Material.Filled.ArrowForwardIos"
+                                                 Size="Size.Medium" Color="Color.Tertiary" />
+
+                                    </MudItem>
+
+                                </MudGrid>
+                           
+                        </MudButton>
+
+                        </MudItem>
+                        <MudItem xs="12" Style="margin-top:5px">
+                            <MudButton Size="Size.Large" Style="width:100%; border-radius:20px;">
+                                <MudGrid Justify="Justify.Center" Style="align-items:center">
+                                    <MudItem xs="2">
+                                        <MudIcon Icon="@Icons.Material.Filled.Key"
+                                                 Size="Size.Large" Color="Color.Secondary" />
+
+                                    </MudItem>
+                                    <MudItem xs="8">
+                                        <MudText Style="font-size:24px; color:black;font-weight:bold; " Align="Align.Left">
+                                            Password Manager
+                                        </MudText>
+
+                                    </MudItem>
+                                    <MudItem xs="2">
+                                        <MudIcon Icon="@Icons.Material.Filled.ArrowForwardIos"
+                                                 Size="Size.Medium" Color="Color.Tertiary" />
+
+                                    </MudItem>
+
+                                </MudGrid>
+
+                            </MudButton>
+                        </MudItem>
+                        <MudItem xs="12" Style="margin-top:5px">
+
+                            <MudButton Size="Size.Large" Style="width:100%; border-radius:20px;">
+                                <MudGrid Justify="Justify.Center" Style="align-items:center">
+                                    <MudItem xs="2">
+                                        <MudIcon Icon="@Icons.Material.Filled.AccountCircle"
+                                                 Size="Size.Large" Color="Color.Secondary" />
+
+                                    </MudItem>
+                                    <MudItem xs="8">
+                                        <MudText Style="font-size:24px; color:black;font-weight:bold; " Align="Align.Left">
+                                            Delete Account
+                                        </MudText>
+
+                                    </MudItem>
+                                    <MudItem xs="2">
+                                        <MudIcon Icon="@Icons.Material.Filled.ArrowForwardIos"
+                                                 Size="Size.Medium" Color="Color.Tertiary" />
+
+                                    </MudItem>
+
+                                </MudGrid>
+
+                            </MudButton>
+                        </MudItem>
+
+                    </MudGrid>
+
+                </MudItem>
 
             </div>
 

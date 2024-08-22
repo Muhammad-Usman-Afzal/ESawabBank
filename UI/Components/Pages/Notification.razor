@@ -6,7 +6,6 @@
     <MudItem xs="12">
 
 
-
         <MudGrid Justify="Justify.SpaceBetween" Class="header-secondary">
 
             <MudItem>
@@ -27,92 +26,101 @@
 
         <MudGrid Justify="Justify.Center">
             <div class="home-container">
-                <MudItem xs="12">
-                    <MudGrid Justify="Justify.Center" Style=" margin-top:2px;">
-                        <MudItem xs="10">
-                            <MudGrid Justify="Justify.SpaceBetween"   Style="align-items:center">
-                                <MudItem>
-                                    <MudChip T="string" Style="background-color:#CAD6FF; color:#5D8082;">
-                                        Today
+                <MudItem xs="12" Style="margin:20px;">
 
-                                    </MudChip>
-                                </MudItem>
-                                <MudItem>
-                                    <MudText Align="Align.End" Style="font-size:12px; color:#5D8082">Mark all</MudText>
+                    <MudGrid Justify="Justify.SpaceBetween" Style="align-items:center">
+                        <MudItem>
+                            <MudChip T="string" Style="background-color:#CAD6FF; color:#5D8082;">
+                                Today
 
-                                </MudItem>
-                            </MudGrid>
-<!-- #Notification Details-->
+                            </MudChip>
+                        </MudItem>
+                        <MudItem>
+                            <MudText Align="Align.End" Style="font-size:12px; color:#5D8082">Mark all</MudText>
 
-                            <MudGrid Justify="Justify.Center" Style="">
-
-                                <MudItem xs="2">
-                                    <MudIcon Icon="@Icons.Material.Filled.EditCalendar" Style="background-color: #5D8082; padding:10px; border-radius:50%;"
-                                             Size="Size.Large" Color="Color.Secondary" />
-                                </MudItem>
-                                <MudItem xs="8">
-                                    <MudText Align="Align.Left" Style="font-size:24px;font-weight:600;">Shedule Apointment </MudText>
-                                    <p class="notification-detail">
-                                        Lorem Ipsum is simply dummy text of the printing and ng industry.
-                                        Lorem Ipsum has been the industry's standard dummy
-
-                                    </p>
-                                </MudItem>
-                                <MudItem xs="2" >
-
-                                    <MudText Align="Align.End" Style="font-size:12px; color:#5D8082">2min</MudText>
-                                </MudItem>
-                            </MudGrid>
-                            <MudGrid Justify="Justify.Center" Style="">
-
-                                <MudItem xs="2">
-                                    <MudIcon Icon="@Icons.Material.Filled.EditCalendar" Style="background-color: #5D8082; padding:10px; border-radius:50%;"
-                                             Size="Size.Large" Color="Color.Secondary" />
-                                </MudItem>
-                                <MudItem xs="8">
-                                    <MudText Align="Align.Left" Style="font-size:24px;font-weight:600;">Shedule Apointment </MudText>
-                                    <p class="notification-detail">
-                                        Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                                        Lorem Ipsum has been the industry's standard dummy
-
-                                    </p>
-                                </MudItem>
-                                <MudItem xs="2" Style="align-items:center">
-
-                                    <MudText Align="Align.End" Style="font-size:12px; color:#5D8082">2min</MudText>
-                                </MudItem>
-                            </MudGrid>
-<!-- #endregion -->
-                            <MudGrid Justify="Justify.FlexStart" >
-                               <MudItem xs="12">
-                                    <MudChip T="string" Style="background-color:#CAD6FF; color:#5D8082;">
-                                        Yesterday
-
-                                    </MudChip>
-
-                               </MudItem>
-                           </MudGrid>
-                            <MudGrid Justify="Justify.Center" Style=" margin-top:2px; align-items:start;">
-
-                                <MudItem xs="2">
-                                    <MudIcon Icon="@Icons.Material.Filled.EditCalendar" Style="background-color: #5D8082; padding:10px; border-radius:50%;"
-                                             Size="Size.Large" Color="Color.Secondary" />
-                                </MudItem>
-                                <MudItem xs="8">
-                                    <MudText Align="Align.Left" Style="font-size:24px;font-weight:600;">Shedule Apointment </MudText>
-                                    <p class="notification-detail">
-                                        Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                                        Lorem Ipsum has been the industry's standard dummy
-
-                                    </p>
-                                </MudItem>
-                                <MudItem xs="2" Style="align-items:center">
-
-                                    <MudText Align="Align.End" Style="font-size:12px; color:#5D8082">2min</MudText>
-                                </MudItem>
-                            </MudGrid>
                         </MudItem>
                     </MudGrid>
+                    <!-- #Notification Details-->
+                    <MudPaper Elevation="0">
+                        <MudGrid Justify="Justify.Center" Style="margin-top:2px">
+
+                            <MudItem xs="2">
+                                <div class="noti-icon">
+                                    <MudIcon Icon="@Icons.Material.Filled.EditCalendar"
+                                             Size="Size.Medium" Color="Color.Secondary" />
+                                </div>
+                            </MudItem>
+                            <MudItem xs="8">
+                                <MudText Align="Align.Left" Style="font-size:24px;font-weight:600;">Shedule Apointment </MudText>
+                                <p class="notification-detail">
+                                    Lorem Ipsum is simply dummy text of the printing and ng industry.
+                                    Lorem Ipsum has been the industry's standard dummy
+
+                                </p>
+                            </MudItem>
+                            <MudItem xs="2">
+
+                                <MudText Align="Align.End" Style="font-size:12px; color:#5D8082">2min</MudText>
+                            </MudItem>
+                        </MudGrid>
+                    </MudPaper>
+                    <MudPaper Elevation="0">
+                        <MudGrid Justify="Justify.Center" Style="margin-top:2px">
+
+                            <MudItem xs="2">
+                                <div class="noti-icon">
+                                    <MudIcon Icon="@Icons.Material.Filled.EditCalendar"
+                                             Size="Size.Medium" Color="Color.Secondary" />
+                                </div>
+                            </MudItem>
+                            <MudItem xs="8">
+                                <MudText Align="Align.Left" Style="font-size:24px;font-weight:600;">Shedule Apointment </MudText>
+                                <p class="notification-detail">
+                                    Lorem Ipsum is simply dummy text of the printing and ng industry.
+                                    Lorem Ipsum has been the industry's standard dummy
+
+                                </p>
+                            </MudItem>
+                            <MudItem xs="2">
+
+                                <MudText Align="Align.End" Style="font-size:12px; color:#5D8082">2min</MudText>
+                            </MudItem>
+                        </MudGrid>
+                    </MudPaper>
+                    <!-- #endregion -->
+                    <MudGrid Justify="Justify.FlexStart" Style="margin-top:2px">
+                        <MudItem xs="12">
+                            <MudChip T="string" Style="background-color:#CAD6FF; color:#5D8082;">
+                                Yesterday
+
+                            </MudChip>
+
+                        </MudItem>
+                    </MudGrid>
+                    <MudPaper Elevation="0">
+                        <MudGrid Justify="Justify.Center" Style="margin-top:2px">
+
+                            <MudItem xs="2">
+                                <div class="noti-icon">
+                                    <MudIcon Icon="@Icons.Material.Filled.EditCalendar"
+                                             Size="Size.Medium" Color="Color.Secondary" />
+                                </div>
+                            </MudItem>
+                            <MudItem xs="8">
+                                <MudText Align="Align.Left" Style="font-size:24px;font-weight:600;">Shedule Apointment </MudText>
+                                <p class="notification-detail">
+                                    Lorem Ipsum is simply dummy text of the printing and ng industry.
+                                    Lorem Ipsum has been the industry's standard dummy
+
+                                </p>
+                            </MudItem>
+                            <MudItem xs="2">
+
+                                <MudText Align="Align.End" Style="font-size:12px; color:#5D8082">2min</MudText>
+                            </MudItem>
+                        </MudGrid>
+                    </MudPaper>
+
                 </MudItem>
 
             </div>

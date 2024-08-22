@@ -22,4 +22,15 @@
     text-overflow: ellipsis;
     text-align: left;
 }
+.noti-icon {
+    background-color: #5D8082;
+    width: 50px;
+    height:50px;
+    align-items:center;
+    display:flex;
+    justify-content:center;
+    border-radius:50%;
+
+    
+}
 

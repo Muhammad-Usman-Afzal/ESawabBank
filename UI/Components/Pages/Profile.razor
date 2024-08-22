@@ -2,45 +2,84 @@
 
 
 <MudGrid Justify="Justify.Center">
-    
+
     <MudItem xs="12">
 
-    
-            
-        <MudGrid Justify="Justify.SpaceBetween" Class="header-secondary">
-        
-                <MudItem>
-                    <MudIconButton OnClick="back" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
-                </MudItem>
-                <MudItem>
-                    <MudText Align="Align.Center" Style="font-size: 24px; color:#F6AF58; font-weight:800">My Profile</MudText>
-                </MudItem>
-                <MudItem>
-                    
 
-                </MudItem>
+
+        <MudGrid Justify="Justify.Center" Class="header-secondary">
+
+            <MudItem xs="2">
+                <MudIconButton OnClick="back" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
+            </MudItem>
+            <MudItem xs="8">
+                <MudText Align="Align.Center" Style="font-size: 24px; color:#F6AF58; font-weight:800">My Profile</MudText>
+            </MudItem>
+            <MudItem xs="2"> </MudItem>
+            <MudItem Style="margin-top:-20px;">
+                <MudFileUpload T="IBrowserFile" FilesChanged="UploadFiles">
+                    <ActivatorContent>
+                        <MudImage Src="@imageSrc" Alt="Prifile pic" Elevation="25" Style="border-radius:50%;height:120px; width:120px; justify-content:center" />
+                    </ActivatorContent>
+                </MudFileUpload>
+
+            </MudItem>
+
+            <MudItem xs="12" Style="margin-top:-20px;">
+                <MudText Align="Align.Center" Style="font-size: 20px; color:#F6AF58; font-weight:800">Mahnoor</MudText>
+            </MudItem>
+
+
 
         </MudGrid>
-                
         <MudGrid Justify="Justify.Center">
             <div class="home-container">
-                <MudItem></MudItem>
 
+                <MudItem xs="12" Style="margin:20px" >
+                    <MudGrid Justify="Justify.Center">
+                        <MudItem xs="12" >
+                            <MudText Style="font-size:18px">Name</MudText>
+                            <MudText Style="font-size:18px">Father Name</MudText>
+                            <MudText Style="font-size:18px">Name</MudText>
+                            
+
+                        </MudItem>
+
+                    </MudGrid>
+
+                </MudItem>
             </div>
-
         </MudGrid>
 
+
+
+
     </MudItem>
-    
-    
+
+
 </MudGrid>
 
 @code {
     [Inject]
     private NavigationManager Navigation { get; set; }
 
-    private void back(){
+    private void back()
+    {
         Navigation.NavigateTo("/home");
+    }
+    IList<IBrowserFile> _files = new List<IBrowserFile>();
+    private string imageSrc = "images/logo.png"; // Default avatar image path
+
+    private async Task UploadFiles(IBrowserFile file)
+    {
+        _files.Add(file);
+
+        // Read the image file and convert it to a base64 string to display in the image source
+        var buffer = new byte[file.Size];
+        await file.OpenReadStream().ReadAsync(buffer);
+        imageSrc = $"data:image/png;base64,{Convert.ToBase64String(buffer)}";
+
+        // TODO: upload the files to the server
     }
 
 }

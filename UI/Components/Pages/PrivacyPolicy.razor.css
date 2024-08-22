@@ -14,5 +14,19 @@
     overflow:auto;
     overflow-y:auto;
 }
+::-webkit-scrollbar {
+    width: 0px;
+}
+ul {
+    list-style-type: decimal; /* other options: circle, square, none */
+    margin: 20px; /* adds space around the list */
+     /* adds space inside the list */
+}
+
+li {
+    color: #333; /* text color */
+    font-size: 16px; /* font size */
+    margin-bottom: 5px; /* space between items */
+}
 
 

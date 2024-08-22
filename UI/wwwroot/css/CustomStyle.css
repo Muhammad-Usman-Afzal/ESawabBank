@@ -10,29 +10,37 @@ body::before {
     background-size: cover;
     z-index: -1; /* Ensure it stays behind other content */
 }
-.button{
-    background-color:orange;
-}
-.logo {
 
+.button {
+    background-color: orange;
+}
+
+.logo {
     position: fixed;
     top: 60%;
-    justify-content:center;
+    justify-content: center;
     -webkit-transform: translate(-50%, -50%);
     transform: translate(-50%, -50%);
-    text-align:center;
-    left:50%;
-    right:50%;
-    color:slategray;
-    width:100%;
-    
-    
+    text-align: center;
+    left: 50%;
+    right: 50%;
+    color: slategray;
+    width: 100%;
 }
+
 .header-secondary {
     position: fixed;
     width: 100vw;
     top: 5vh;
     height: 20vh;
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+.header-secondary-help {
+    position: fixed;
+    width: 100vw;
+    top: 5vh;
     padding-right: 10px;
     padding-left: 10px;
 }

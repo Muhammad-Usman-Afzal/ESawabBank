@@ -2,45 +2,92 @@
 
 
 <MudGrid Justify="Justify.Center">
-    
+
     <MudItem xs="12">
 
-    
-            
-        <MudGrid Justify="Justify.SpaceBetween" Class="header-secondary">
-        
-                <MudItem>
-                    <MudIconButton OnClick="back" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
-                </MudItem>
-                <MudItem>
-                    <MudText Align="Align.Center" Style="font-size: 24px; color:#F6AF58; font-weight:800">Help Center</MudText>
-                </MudItem>
-                <MudItem>
-                    
 
-                </MudItem>
+
+        <MudGrid Justify="Justify.Center" Class="header-secondary-help ">
+
+
+            <MudItem xs="2">
+                <MudIconButton OnClick="back" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
+            </MudItem>
+            <MudItem xs="8">
+                <MudText Align="Align.Center" Style="font-size: 24px; color:#F6AF58; font-weight:800">Help Center</MudText>
+            </MudItem>
+            <MudItem xs="2"> </MudItem>
+            <MudItem xs="12">
+                <MudText Align="Align.Center" Color="Color.Secondary">How Can We Help You?</MudText>
+            </MudItem>
+            <MudItem xs="11">
+                <MudTextField @bind-Value="Search" Label="Search..." Variant="Variant.Filled"
+                              Style="background-color:white; border-radius:20px; color:black;"
+                              Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.Search" AdornmentColor="Color.Tertiary" />
+
+            </MudItem>
+
 
         </MudGrid>
-                
         <MudGrid Justify="Justify.Center">
             <div class="home-container">
-                <MudItem></MudItem>
+                <MudItem xs="12" Style="margin:20px">
+                    <MudGrid Justify="Justify.Center">
+                        <MudItem xs="6">
+                            <MudButton Style="border-radius:20px;width:100%; color:white;" Size="Size.Large" Variant="Variant.Filled" Color="Color.Secondary">
+                                FAQ</MudButton>
+                        </MudItem>
+                        <MudItem xs="6">
+                            <MudButton Style="border-radius:20px;width:100%;color:white;" Size="Size.Large" Variant="Variant.Filled" Color="Color.Tertiary"> Contact Us</MudButton>
+                        </MudItem>
+                    </MudGrid>
+                    <MudGrid Justify="Justify.Center" Style="margin-top:20px">
+                        <MudItem xs="12" Style="margin-top:20px">
+                            <MudText Style="background-color: #5D8082;
+                                      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+                                      border-radius: 5px;
+                                      color:white;
+                                      padding:10px">
+                                Lorem ipsum?
+                            </MudText>
+
+                        </MudItem>
+                        <MudItem xs="12" Style="margin-top:20px">
+                            <MudText Style="background-color: #5D8082;
+                                      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+                                      border-radius: 5px;
+                                      color:white;
+                                      padding:10px">
+                                Lorem ipsum?
+                            </MudText>
+
+                        </MudItem>
+                    </MudGrid>
+
+
+                </MudItem>
 
             </div>
 
+
         </MudGrid>
 
+
+
+
     </MudItem>
-    
-    
+
+
 </MudGrid>
 
 @code {
     [Inject]
     private NavigationManager Navigation { get; set; }
 
-    private void back(){
+    private void back()
+    {
         Navigation.NavigateTo("/home");
     }
+    public string Search { get; set; }
 
 }
