@@ -13,6 +13,7 @@ namespace UI
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                    
                 });
 
             builder.Services.AddMauiBlazorWebView();
@@ -22,6 +23,8 @@ namespace UI
             builder.Services.AddBlazorWebViewDeveloperTools();
     		builder.Logging.AddDebug();
 #endif
+
+            
 
             return builder.Build();
         }

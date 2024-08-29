@@ -1,13 +1,16 @@
 ﻿using Android.App;
-using Android.Content.PM;
+using Android.Content.Res;
 using Android.OS;
+using Android.Runtime;
+using Android.Content.PM;
 
 namespace UI
 {
-    [Activity(Theme = "@style/Maui.SplashTheme", MainLauncher = true, 
+    [Activity(Theme = "@style/Maui.SplashTheme", MainLauncher = true,
     ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density,
-        ScreenOrientation = ScreenOrientation.Portrait)]
+    ScreenOrientation = ScreenOrientation.Portrait)]
     public class MainActivity : MauiAppCompatActivity
     {
+        
     }
 }

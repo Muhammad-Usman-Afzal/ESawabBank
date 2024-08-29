@@ -1,4 +1,19 @@
 ﻿@page "/help"
+<style>
+    .Buttons {
+        border-radius: 20px;
+        width: 100%;
+        color: white;
+        background-color: #F6AF58;
+    }
+
+    .ButtonTogled {
+        border-radius: 20px;
+        width: 100%;
+        color: white;
+        background-color: #5D8082;
+    }
+</style>
 
 
 <MudGrid Justify="Justify.Center">
@@ -14,15 +29,15 @@
                 <MudIconButton OnClick="back" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
             </MudItem>
             <MudItem xs="8">
-                <MudText Align="Align.Center" Style="font-size: 24px; color:#F6AF58; font-weight:800">Help Center</MudText>
+                <MudText Align="Align.Center" Style="font-size: 16px; color:#F6AF58; font-weight:800">Help Center</MudText>
             </MudItem>
             <MudItem xs="2"> </MudItem>
             <MudItem xs="12">
-                <MudText Align="Align.Center" Color="Color.Secondary">How Can We Help You?</MudText>
+                <MudText Align="Align.Center" Style="font-size:14px;" Color="Color.Secondary">How Can We Help You?</MudText>
             </MudItem>
             <MudItem xs="11">
                 <MudTextField @bind-Value="Search" Label="Search..." Variant="Variant.Filled"
-                              Style="background-color:white; border-radius:20px; color:black;"
+                              Style="background-color:white; border-radius:20px; color:black;" 
                               Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.Search" AdornmentColor="Color.Tertiary" />
 
             </MudItem>
@@ -34,35 +49,140 @@
                 <MudItem xs="12" Style="margin:20px">
                     <MudGrid Justify="Justify.Center">
                         <MudItem xs="6">
-                            <MudButton Style="border-radius:20px;width:100%; color:white;" Size="Size.Large" Variant="Variant.Filled" Color="Color.Secondary">
-                                FAQ</MudButton>
+
+                            <MudButton Class="@(_FAQs ? " Buttons" : " ButtonTogled" )" Size="Size.Large" OnClick="ToggleFAQs" Variant="Variant.Filled">
+                                FAQ
+                            </MudButton>
                         </MudItem>
                         <MudItem xs="6">
-                            <MudButton Style="border-radius:20px;width:100%;color:white;" Size="Size.Large" Variant="Variant.Filled" Color="Color.Tertiary"> Contact Us</MudButton>
+                            <MudButton Class="@(_ContactUs ? " Buttons" : " ButtonTogled" )" Size="Size.Large" OnClick="ToggleContactUs" Variant="Variant.Filled"> Contact Us</MudButton>
                         </MudItem>
                     </MudGrid>
-                    <MudGrid Justify="Justify.Center" Style="margin-top:20px">
-                        <MudItem xs="12" Style="margin-top:20px">
-                            <MudText Style="background-color: #5D8082;
+                    @if (_FAQs)
+                    {
+                        <MudGrid Justify="Justify.Center" Style="margin-top:20px">
+                            <MudItem xs="12" Style="margin-top:20px">
+                                <MudText Style="background-color: #5D8082;
                                       box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
                                       border-radius: 5px;
                                       color:white;
                                       padding:10px">
-                                Lorem ipsum?
-                            </MudText>
+                                    Lorem ipsum?
+                                </MudText>
 
-                        </MudItem>
-                        <MudItem xs="12" Style="margin-top:20px">
-                            <MudText Style="background-color: #5D8082;
+                            </MudItem>
+                            <MudItem xs="12" Style="margin-top:20px">
+                                <MudText Style="background-color: #5D8082;
                                       box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
                                       border-radius: 5px;
                                       color:white;
                                       padding:10px">
-                                Lorem ipsum?
-                            </MudText>
+                                    Lorem ipsum?
+                                </MudText>
 
-                        </MudItem>
-                    </MudGrid>
+                            </MudItem>
+                        </MudGrid>
+                    }
+                    @if (_ContactUs)
+                    {
+                        <MudGrid Justify="Justify.Center">
+                            <MudItem xs="12">
+                                <MudButton Size="Size.Large" Style="width:100%; border-radius:20px;">
+                                    <MudGrid Justify="Justify.Center" Style="margin-top:2px; align-items:center">
+                                        <MudItem xs="2">
+                                            <div class="icon">
+                                                <MudImage Src="images/SocialMediaIcon/Vector.png" Alt="Customer Services "Style="width:20px;height:20px;" />
+                                            </div>
+                                        </MudItem>
+                                        <MudItem xs="8">
+                                            <MudText Align="Align.Left" Style="font-size:18px;font-weight:500;">Customer Services </MudText>
+
+                                        </MudItem>
+                                        <MudItem xs="2">
+
+                                            <MudIcon Icon="@Icons.Material.Filled.ArrowForwardIos"
+                                                     Size="Size.Medium" Color="Color.Secondary" />
+                                        </MudItem>
+                                    </MudGrid>
+                                </MudButton>
+                                <MudButton Size="Size.Large" Style="width:100%; border-radius:20px;">
+                                    <MudGrid Justify="Justify.Center" Style=" align-items:center">
+                                        <MudItem xs="2">
+                                            <div class="icon">
+                                                <MudImage Src="images/SocialMediaIcon/Website.png" Alt="Website " Style="width:20px;height:20px;" />
+                                            </div>
+                                        </MudItem>
+                                        <MudItem xs="8">
+                                            <MudText Align="Align.Left" Style="font-size:18px;font-weight:500;">Website</MudText>
+
+                                        </MudItem>
+                                        <MudItem xs="2">
+
+                                            <MudIcon Icon="@Icons.Material.Filled.ArrowForwardIos"
+                                                     Size="Size.Medium" Color="Color.Secondary" />
+                                        </MudItem>
+                                    </MudGrid>
+                                </MudButton>
+                                <MudButton Size="Size.Large" Style="width:100%; border-radius:20px;">
+                                    <MudGrid Justify="Justify.Center" Style=" align-items:center">
+                                        <MudItem xs="2">
+                                            <div class="icon">
+                                                <MudImage Src="images/SocialMediaIcon/WhatsApp.png" Alt="Customer Services " Style="width:20px;height:20px;" />
+                                            </div>
+                                        </MudItem>
+                                        <MudItem xs="8">
+                                            <MudText Align="Align.Left" Style="font-size:18px;font-weight:500;">Whatsapp</MudText>
+
+                                        </MudItem>
+                                        <MudItem xs="2">
+
+                                            <MudIcon Icon="@Icons.Material.Filled.ArrowForwardIos"
+                                                     Size="Size.Medium" Color="Color.Secondary" />
+                                        </MudItem>
+                                    </MudGrid>
+                                </MudButton>
+                                <MudButton Size="Size.Large" Style="width:100%; border-radius:20px;">
+                                    <MudGrid Justify="Justify.Center" Style=" align-items:center">
+                                        <MudItem xs="2">
+                                            <div class="icon">
+                                                <MudImage Src="images/SocialMediaIcon/Facebook.png" Alt="Facebook" Style="width:20px;height:20px;" />
+                                            </div>
+                                        </MudItem>
+                                        <MudItem xs="8">
+                                            <MudText Align="Align.Left" Style="font-size:18px;font-weight:500;">Facebook </MudText>
+
+                                        </MudItem>
+                                        <MudItem xs="2">
+
+                                            <MudIcon Icon="@Icons.Material.Filled.ArrowForwardIos"
+                                                     Size="Size.Medium" Color="Color.Secondary" />
+                                        </MudItem>
+                                    </MudGrid>
+                                </MudButton>
+                                <MudButton Size="Size.Large" Style="width:100%; border-radius:20px;">
+                                    <MudGrid Justify="Justify.Center" Style=" align-items:center">
+                                        <MudItem xs="2">
+                                            <div class="icon">
+                                                <MudImage Src="images/SocialMediaIcon/Instagram.png" Alt="Instagram" Style="width:20px;height:20px;" />
+                                            </div>
+                                        </MudItem>
+                                        <MudItem xs="8">
+                                            <MudText Align="Align.Left" Style="font-size:18px;font-weight:500;">Instagram </MudText>
+
+                                        </MudItem>
+                                        <MudItem xs="2">
+
+                                            <MudIcon Icon="@Icons.Material.Filled.ArrowForwardIos"
+                                                     Size="Size.Medium" Color="Color.Secondary" />
+                                        </MudItem>
+                                    </MudGrid>
+                                </MudButton>
+
+                            </MudItem>
+
+                        </MudGrid>
+
+                    }
 
 
                 </MudItem>
@@ -89,5 +209,18 @@
         Navigation.NavigateTo("/home");
     }
     public string Search { get; set; }
+    private bool _FAQs = true;
+    private bool _ContactUs = false;
+
+    private void ToggleFAQs()
+    {
+        _FAQs = true;
+        _ContactUs = false;
+    }
+    private void ToggleContactUs()
+    {
+        _ContactUs = true;
+        _FAQs = false;
+    }
 
 }

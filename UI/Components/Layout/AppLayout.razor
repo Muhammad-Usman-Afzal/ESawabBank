@@ -1,5 +1,5 @@
 ﻿@inherits LayoutComponentBase
-
+@inject NavigationManager NavigationManager
 <style>
 
     .icon-button-container {
@@ -16,7 +16,14 @@
 
 <MudThemeProvider Theme="@MyCustomTheme" />
 <MudPopoverProvider />
-<MudDialogProvider />
+<MudDialogProvider FullWidth="true"
+                   MaxWidth="MaxWidth.ExtraSmall"
+                   CloseButton="true"
+                   BackdropClick="false"
+                   NoHeader="true"
+                   Position="DialogPosition.BottomCenter"
+                   CloseOnEscapeKey="true"
+                   BackgroundClass="my-custom-class" />
 <MudSnackbarProvider />
 <MudLayout>
 
@@ -42,99 +49,69 @@
 
 
             <MudGrid Justify="Justify.Center">
-                <MudItem xs="10">
+                <MudItem xs="12">
+
 
                     <div class="bottom-nav">
-                        <MudGrid Justify="Justify.SpaceBetween">
+                        <a href="/home" class="icon @(IsActive("/home") ? "active" : "")">
+                            <img src="images/NavIcon/Home.png" />
+                            <span>Home</span>
+                        </a>
+                        <a href="/Esawabreq" class="icon @(IsActive("/Esawabreq") ? "active" : "")">
+                            <img src="images/NavIcon/Ereq.png" />
+                            <span>Esawab req</span>
+                        </a>
+                        <a href="/addesawab" class="icon add ">
+                            <img src="images/NavIcon/Add.png" />
 
-                            <MudItem xs="2">
-                                <div class="icon-button-container">
-                                    <MudIconButton Icon="@Icons.Material.Filled.Home" Color="Color.Secondary" @onclick="NavigateToHome" />
-                                    <span class="icon-label">Home</span>
-                                </div>
-                            </MudItem>
-                            <MudItem xs="3">
-                                <div class="icon-button-container">
-                                    <MudIconButton Icon="@Icons.Material.Filled.FormatAlignJustify" Color="Color.Secondary" @onclick="NavigateToSawab" />
-                                    <span class="icon-label">Swab Request</span>
-                                </div>
-                            </MudItem>
-                            <div class="add-btn">
-
-                                <MudItem xs="2" Class="add-btn">
-
-
-                                    <MudFab Color="Color.Secondary" OnClick="NavigateToAdd" Style="border:solid #5D8082" StartIcon="@Icons.Material.Filled.Add" />
-
-
-
-                                </MudItem>
-                            </div>
-                            <MudItem xs="2">
-                                <div class="icon-button-container">
-                                    <MudIconButton Icon="@Icons.Material.Filled.Task" Color="Color.Secondary" @onclick=" NavigateToTask" />
-                                    <span class="icon-label">Task</span>
-                                </div>
-                            </MudItem>
-                            <MudItem xs="2">
-                                <div class="icon-button-container">
-
-                                    <MudIconButton Icon="@Icons.Custom.FileFormats.FileImage" Color="Color.Secondary" @onclick="NavigateToPDua" />
-                                    <span class="icon-label">Dua</span>
-                                </div>
-                            </MudItem>
-
-                        </MudGrid>
+                        </a>
+                        <a href="/task" class="icon @(IsActive("/task") ? "active" : "")">
+                            <img src="images/NavIcon/Task.png" />
+                            <span>Task</span>
+                        </a>
+                        <a href="/dua" class="icon @(IsActive("/dua") ? "active" : "")">
+                            <img src="images/NavIcon/Dua.png" />
+                            <span>Add dua</span>
+                        </a>
                     </div>
                 </MudItem>
-
-
             </MudGrid>
 
         </MudItem>
 
     </MudGrid>
-    <MudDrawer @bind-Open="@_open" Anchor="@_anchor" Elevation="1" Variant="@DrawerVariant.Temporary" Width="100vw" Color="Color.Primary" OverlayAutoClose="@_overlayAutoClose">
+    <MudDrawer @bind-Open="@_open" Anchor="@_anchor" Style="padding-top:3vh" Elevation="1" Variant="@DrawerVariant.Temporary" Width="100vw" Height="100vh" Color="Color.Primary" OverlayAutoClose="@_overlayAutoClose">
         <MudDrawerHeader>
             <MudGrid Justify="Justify.Center">
-                <MudItem xs="12">
-                    <MudGrid Justify="Justify.SpaceBetween" Style="margin-top:2%">
-                        <MudItem>
-                            <MudIconButton OnClick="_ => _open = false" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
-                        </MudItem>
-                        <MudItem >
-                            <MudText Align="Align.Center" Style="font-size: 24px; color:#F6AF58; font-weight:800">My Profile</MudText>
-                        </MudItem>
-                        <MudItem>
-                        </MudItem>
-                    </MudGrid>
 
-                    <MudGrid Justify="Justify.Center">
-                        <MudItem Style="margin-top:5%">
-
-                            <MudFileUpload T="IBrowserFile" FilesChanged="UploadFiles">
-                                <ActivatorContent>
-                                    <MudImage Src="@imageSrc" Alt="Prifile pic" Elevation="25" Style="border-radius:50%;height:100px; width:100px;" />
-                                </ActivatorContent>
-                            </MudFileUpload>
-
-                        </MudItem>
-
-                    </MudGrid>
-                    <MudGrid Justify="Justify.Center">
-                        <MudItem>
-                            <MudText Align="Align.Center" Style="font-size: 20px; color:#F6AF58; font-weight:800">Mahnoor</MudText>
-                        </MudItem>
-                    </MudGrid>
+                <MudItem xs="2">
+                    <MudIconButton OnClick="_ => _open = false" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
+                </MudItem>
+                <MudItem xs="8">
+                    <MudText Align="Align.Center" Style="font-size: 24px; color:#F6AF58; font-weight:800">My Profile</MudText>
+                </MudItem>
+                <MudItem xs="2"> </MudItem>
+                <MudItem Style="margin-top:-20px;">
+                    <MudFileUpload T="IBrowserFile" FilesChanged="UploadFiles">
+                        <ActivatorContent>
+                            <MudImage Src="@imageSrc" Alt="Prifile pic" Elevation="25" Style="border-radius:50%;height:120px; width:120px; justify-content:center" />
+                        </ActivatorContent>
+                    </MudFileUpload>
 
                 </MudItem>
 
+                <MudItem xs="12" Style="margin-top:-20px;">
+                    <MudText Align="Align.Center" Style="font-size: 20px; color:#F6AF58; font-weight:800">Mahnoor</MudText>
+                </MudItem>
+
+
+
             </MudGrid>
         </MudDrawerHeader>
-        <NavMenu/>
-        
-            
-        
+        <NavMenu />
+
+
+
     </MudDrawer>
 
 </MudLayout>
@@ -153,39 +130,8 @@
     [Inject]
     private NavigationManager Navigation { get; set; }
 
-    private bool isToggled = false;
 
-    private string ToggleIcon => isToggled ? Icons.Material.Filled.Visibility : Icons.Material.Filled.VisibilityOff;
 
-    private void ToggleIconState()
-    {
-        isToggled = !isToggled;
-    }
-
-    private void NavigateToHome()
-    {
-        Navigation.NavigateTo("/home");
-    }
-
-    private void NavigateToSawab()
-    {
-        Navigation.NavigateTo("/sawabreq");
-    }
-
-    private void NavigateToAdd()
-    {
-        Navigation.NavigateTo("/adddashboard");
-    }
-
-    private void NavigateToTask()
-    {
-        Navigation.NavigateTo("/task");
-    }
-
-    private void NavigateToPDua()
-    {
-        Navigation.NavigateTo("/dua");
-    }
     private void NavigateToNoti()
     {
         Navigation.NavigateTo("/notification");
@@ -199,8 +145,7 @@
         _open = true;
         _anchor = anchor;
     }
-    @code
-    {
+    
         IList<IBrowserFile> _files = new List<IBrowserFile>();
         private string imageSrc = "images/logo.png"; // Default avatar image path
 
@@ -215,9 +160,15 @@
 
             // TODO: upload the files to the server
         }
-    }
-}
 
-}
+
+
+    private string CurrentUrl => NavigationManager.Uri;
+
+    private bool IsActive(string path) => CurrentUrl.Contains(path, StringComparison.OrdinalIgnoreCase);
+    
+
+
+
 
 }

@@ -1,7 +1,170 @@
 ﻿@page "/dua"
+@layout UI.Components.Layout.AppLayout
 
-<h3>AddDua</h3>
+
+    <MudGrid Justify="Justify.Center">
+        <MudItem xs="12">
+            #<!-- #Carousal -->
+            <MudGrid Justify="Justify.Center">
+                <MudItem xs="12" Style="margin:20px; margin-top:0px">
+                    <MudCarousel Class="mud-width-full" Style="height:150px; border-radius:20px;  width:100%;" TData="object" AutoCycle="true" ShowArrows="false" ShowBullets="false">
+                        <MudCarouselItem Color="@Color.Secondary">
+                            <div style="height:100%;" class="carousal-first">
+                                <MudCard Style="height:110px; width:110px; border-radius:10px;  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 4px 8px 0 rgba(0, 0, 0, 0.19);">
+                                    <div>
+
+                                        <MudCardContent>
+                                            <MudText Typo="Typo.h2" Align="Align.Center">
+                                                0 <MudText Style="font-size:12px; font-weight:bolder;">
+                                                    Total
+                                                </MudText>
+                                            </MudText>
+                                        </MudCardContent>
+                                    </div>
+
+
+                                </MudCard>
+                                <MudCard Style="height:110px; width:110px;border-radius:10px; box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 4px 8px 0 rgba(0, 0, 0, 0.19);">
+                                    <MudCardContent>
+                                        <MudText Typo="Typo.h2" Align="Align.Center">
+                                            0 <MudText Style="font-size:12px; font-weight:bolder;">
+                                                Completed
+                                            </MudText>
+                                        </MudText>
+                                    </MudCardContent>
+
+                                </MudCard>
+                                <MudCard Style="height:110px; width:110px; border-radius:10px;  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 4px 8px 0 rgba(0, 0, 0, 0.19);">
+                                    <MudCardContent>
+                                        <MudText Typo="Typo.h2" Align="Align.Center">
+                                            0 <MudText Style="font-size:12px; font-weight:bolder;">
+                                                Remaining
+                                            </MudText>
+                                        </MudText>
+                                    </MudCardContent>
+
+                                </MudCard>
+                            </div>
+                        </MudCarouselItem>
+                    </MudCarousel>
+
+                </MudItem>
+
+            </MudGrid>
+            <MudGrid Justify="Justify.FlexEnd">
+                <MudItem xs="5" Style="margin-right:20px;">
+                    <MudButton Style="border-radius:20px;width:100%;margin-top:-3%; color:#5D8082;" OnClick="NavigateToAddform" Variant="Variant.Filled" Color="Color.Secondary">
+                        Add Task
+                    </MudButton>
+
+                </MudItem>
+
+            </MudGrid>
+            <!-- #endregion -->
+            <MudGrid Justify="Justify.Center">
+                <div class="home-container">
+                    <MudItem xs="12">
+                        <MudGrid Justify="Justify.Center">
+                            <MudItem xs="12" Style="margin:20px; margin-bottom:20%;">
+                                <MudItem xs="12">
+
+                                    <MudText Typo="Typo.h4" Align="Align.Center" Style="text-decoration-line: underline;">Todo List (wazaif)</MudText>
+                                </MudItem>
+                                <MudItem xs="12" Style="margin-top:20px">
+                                    <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
+                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
+
+                                          border-radius: 10px;
+                                          color:white;
+                                          padding:5px"
+                                                       MaxHeight="150">
+                                        Panel One Content
+                                    </MudExpansionPanel>
+                                </MudItem>
+                                <MudItem xs="12" Style="margin-top:20px">
+                                    <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
+                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
+
+                                          border-radius: 10px;
+                                          color:white;
+                                          padding:5px"
+                                                       MaxHeight="150">
+                                        Panel One Content
+                                    </MudExpansionPanel>
+                                </MudItem>
+                                <MudItem xs="12" Style="margin-top:20px">
+                                    <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
+                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
+
+                                          border-radius: 10px;
+                                          color:white;
+                                          padding:5px"
+                                                       MaxHeight="150">
+                                        Panel One Content
+                                    </MudExpansionPanel>
+                                </MudItem>
+                                <MudItem xs="12" Style="margin-top:20px">
+                                    <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
+                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
+
+                                          border-radius: 10px;
+                                          color:white;
+                                          padding:5px"
+                                                       MaxHeight="150">
+                                        Panel One Content
+                                    </MudExpansionPanel>
+                                </MudItem>
+                                <MudItem xs="12" Style="margin-top:20px">
+                                    <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
+                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
+
+                                          border-radius: 10px;
+                                          color:white;
+                                          padding:5px"
+                                                       MaxHeight="150">
+                                        Panel One Content
+                                    </MudExpansionPanel>
+                                </MudItem>
+                                <MudItem xs="12" Style="margin-top:20px">
+                                    <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
+                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
+
+                                          border-radius: 10px;
+                                          color:white;
+                                          padding:5px"
+                                                       MaxHeight="150">
+                                        Panel One Content
+                                    </MudExpansionPanel>
+                                </MudItem>
+
+
+                            </MudItem>
+
+
+
+                        </MudGrid>
+
+                    </MudItem>
+                </div>
+
+
+            </MudGrid>
+
+
+
+
+        </MudItem>
+    </MudGrid>
+
 
 @code {
+
+    [Inject]
+    private NavigationManager Navigation { get; set; }
+
+    private void NavigateToAddform()
+    {
+        Navigation.NavigateTo("/duareqform");
+    }
 
 }

@@ -44,3 +44,86 @@ body::before {
     padding-right: 10px;
     padding-left: 10px;
 }
+
+.header-Profile {
+    position: fixed;
+    width: 100vw;
+    top: 5vh;
+    height: 20vh;
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+.header-Screen {
+    position: fixed;
+    width: 100vw;
+    top: 5vh;
+    height: 20vh;
+    padding-right: 10px;
+    padding-left: 10px;
+}
+
+
+.privacyPolicy-text p {
+    font-size: 14px;
+}
+
+.privacyPolicy-text li {
+    font-size: 16px;
+}
+
+
+
+
+/*Upload file screen*/
+.Logout-Dial {
+    bottom: 0;
+    border-radius: 20px;
+    width: 100vw;
+}
+
+
+
+
+/*varables*/
+* {
+    /*Font Sizes*/
+    --page-heading: 16px;
+    --page-text: 14px;
+    /*Button Text*/
+    --Button-text: 14px;
+    --Secondary-Color: #F6AF58;
+    --tertiary-color: #5D8082;
+}
+
+
+
+
+
+
+
+
+
+.MudText {
+    margin: 2px;
+    font-size: 14px;
+    background-color: #5D8082;
+    padding: 10px;
+    border-radius: 10px;
+    color: white;
+}
+
+.MudText-heading {
+    font-size: var(--page-heading);
+    font-weight: 800;
+    color: var(--Secondary-Color);
+}
+
+.button-styl {
+    border-radius: 20px;
+    width: 100%;
+    height: 40px;
+    font-size: var(--Button-text);
+    text-align: center;
+    text-transform:initial;
+}
