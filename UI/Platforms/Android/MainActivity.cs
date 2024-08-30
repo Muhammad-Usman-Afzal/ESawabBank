@@ -3,6 +3,7 @@ using Android.Content.Res;
 using Android.OS;
 using Android.Runtime;
 using Android.Content.PM;
+using Android.Content;
 
 namespace UI
 {
@@ -11,6 +12,15 @@ namespace UI
     ScreenOrientation = ScreenOrientation.Portrait)]
     public class MainActivity : MauiAppCompatActivity
     {
-        
+        protected override void AttachBaseContext(Context @base)
+        {
+            Configuration configuration = new(@base.Resources.Configuration)
+            {
+                FontScale = 1.0f
+            };
+            ApplyOverrideConfiguration(configuration);
+            base.AttachBaseContext(@base);
+        }
+
     }
 }

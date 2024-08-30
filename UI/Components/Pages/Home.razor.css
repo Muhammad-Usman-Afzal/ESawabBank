@@ -72,28 +72,34 @@
    
 }
 .todo-box {
-    height: 180px;
+    height: 20vh;
     background-color: transparent;
     border: solid 2px #5D8082;
     border-radius: 10px;
     justify-content: center;
     overflow: hidden;
-    
+    position: relative;
 }
 .todo-inner{
     justify-content:center;
     
+    
 }
 .todo-Remainders {
     display: flex;
-    flex-direction: row;
     gap: 10px;
-    position: fixed;
-    overflow:hidden;
+    overflow-x: auto;
+    align-items: center;
+    width: 100%;
+    position: absolute;
+    padding-right: 20px;
+    scrollbar-width: none;
+    margin-top:5px;
     
-    
-
 }
+    .todo-Remainders::-webkit-scrollbar {
+        height: 0; /* Adjust the height for the scrollbar */
+    }
   
 
    

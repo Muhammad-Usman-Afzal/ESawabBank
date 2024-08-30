@@ -37,7 +37,7 @@
 
                             <MudAvatar Color="Color.Secondary">M</MudAvatar>
                         </MudButton>
-                        <h6 style="font-size:18px; font-weight:normal;margin-top:10px"> Assalamualikum <span style="font-size:14px; font-weight:lighter;"> <br />Welcome Back</span></h6>
+                        <h6 Style="font-size:18px; font-weight:normal;margin-top:10px"> Assalamualikum <span style="font-size:14px; font-weight:lighter;"> <br />Welcome Back</span></h6>
                     </div>
                     <MudIconButton Icon="@Icons.Material.Filled.Notifications" OnClick="NavigateToNoti" Color="Color.Secondary" Size="Size.Small"></MudIconButton>
                 </div>
@@ -88,7 +88,7 @@
                     <MudIconButton OnClick="_ => _open = false" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
                 </MudItem>
                 <MudItem xs="8">
-                    <MudText Align="Align.Center" Style="font-size: 24px; color:#F6AF58; font-weight:800">My Profile</MudText>
+                    <MudText Align="Align.Center" Class="MudText-heading">My Profile</MudText>
                 </MudItem>
                 <MudItem xs="2"> </MudItem>
                 <MudItem Style="margin-top:-20px;">
@@ -101,7 +101,7 @@
                 </MudItem>
 
                 <MudItem xs="12" Style="margin-top:-20px;">
-                    <MudText Align="Align.Center" Style="font-size: 20px; color:#F6AF58; font-weight:800">Mahnoor</MudText>
+                    <MudText Align="Align.Center" Style="font-size: 14px; color:#F6AF58; font-weight:800">Mahnoor</MudText>
                 </MudItem>
 
 
@@ -147,7 +147,7 @@
     }
     
         IList<IBrowserFile> _files = new List<IBrowserFile>();
-        private string imageSrc = "images/logo.png"; // Default avatar image path
+        private string imageSrc = "images/profile.png"; // Default avatar image path
 
         private async Task UploadFiles(IBrowserFile file)
         {

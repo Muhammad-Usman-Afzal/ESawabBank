@@ -1,13 +1,13 @@
 ﻿
 .home-container {
-    height: 55vh;
+    height: 62%;
     width: 100vw;
     background-color: white;
     border-radius: 30px 30px 0 0;
     position: fixed;
     justify-content: center;
     align-items: center;
-    bottom:0;
+    top: 38%;
     scrollbar-width: none;
     left: 0;
     right: 0;
@@ -16,11 +16,11 @@
     background-image: url('images/logoblack.png');
     background-position: right;
     background-repeat: no-repeat;
-    background-color: orange;
+    background-color: #F6AF58;
     height: 20vh;
     width: 100%;
-    border-radius:20px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }

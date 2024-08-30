@@ -9,7 +9,7 @@
                 <MudIconButton OnClick="back" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
             </MudItem>
             <MudItem xs="8">
-                <MudText Align="Align.Center" Style="font-size: 16px; color:#F6AF58; font-weight:500">Notification Settings</MudText>
+                <MudText Align="Align.Center" Class="MudText-heading">Notification Settings</MudText>
             </MudItem>
             <MudItem xs="2"> </MudItem>
 
@@ -20,7 +20,7 @@
                     <MudGrid Justify="Justify.SpaceBetween" Style="align-items:center;">
 
                         <MudItem xs="10">
-                            <MudInputLabel> General Notificatio </MudInputLabel>
+                            <MudInputLabel  Style="font-size:18px;font-weight:500;"> General Notification </MudInputLabel>
                         </MudItem>
                         <MudItem xs="2">
                             <MudSwitch @bind-Value="_GeneralNotification" Color="Color.Primary" id="timeSwitch"></MudSwitch>
@@ -29,7 +29,7 @@
                     <MudGrid Justify="Justify.SpaceBetween" Style="align-items:center;">
 
                         <MudItem xs="10">
-                            <MudInputLabel> Sound </MudInputLabel>
+                            <MudInputLabel Style="font-size:18px;font-weight:500;"> Sound </MudInputLabel>
                         </MudItem>
                         <MudItem xs="2">
                             <MudSwitch @bind-Value="_Sound" Color="Color.Primary" id="timeSwitch"></MudSwitch>
@@ -38,7 +38,7 @@
                     <MudGrid Justify="Justify.SpaceBetween" Style="align-items:center;">
 
                         <MudItem xs="10">
-                            <MudInputLabel> Sound Call </MudInputLabel>
+                            <MudInputLabel Style="font-size:18px;font-weight:500;"> Sound Call </MudInputLabel>
                         </MudItem>
                         <MudItem xs="2">
                             <MudSwitch @bind-Value="_SoundCall" Color="Color.Primary" id="timeSwitch"></MudSwitch>
@@ -47,7 +47,7 @@
                     <MudGrid Justify="Justify.SpaceBetween" Style="align-items:center;">
 
                         <MudItem xs="10">
-                            <MudInputLabel> Vibrate </MudInputLabel>
+                            <MudInputLabel Style="font-size:18px;font-weight:500;"> Vibrate </MudInputLabel>
                         </MudItem>
                         <MudItem xs="2">
                             <MudSwitch @bind-Value="_Vibrate" Color="Color.Primary" id="timeSwitch"></MudSwitch>
