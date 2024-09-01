@@ -1,0 +1,64 @@
+﻿
+@page "/addSawabCategories"
+@layout UI.Components.Layout.AppLayout
+
+
+<MudGrid Justify="Justify.Center">
+    <div class="home-container">
+        <MudItem xs="12">
+            <MudGrid Justify="Justify.Center">
+                <MudItem xs="12" Style="margin:20px; margin-bottom:20%;">
+
+
+                    <MudItem xs="12" Style="margin:2px">
+
+                        <MudButton Style="border-radius:20px;width:100%; padding:10px; background-color:#5D8082;" OnClick="NavigateToUpload"
+                        Variant="Variant.Text" Color="Color.Secondary">Whole Quran</MudButton>
+                    </MudItem>
+                    <MudItem xs="12" Style="margin:2px">
+
+                        <MudButton Style="border-radius:20px;width:100%; padding:10px; background-color:#5D8082;" OnClick="NavigateToUpload"
+                                   Variant="Variant.Text" Color="Color.Secondary">Sipare</MudButton>
+                    </MudItem>
+                    <MudItem xs="12" Style="margin:2px">
+
+                        <MudButton Style="border-radius:20px;width:100%; padding:10px; background-color:#5D8082;" OnClick="NavigateToUpload"
+                                   Variant="Variant.Text" Color="Color.Secondary">Surat</MudButton>
+                    </MudItem>
+                    <MudItem xs="12" Style="margin:2px">
+
+                        <MudButton Style="border-radius:20px;width:100%; padding:10px; background-color:#5D8082;" OnClick="NavigateToUpload"
+                                   Variant="Variant.Text" Color="Color.Secondary">Ruko</MudButton>
+                    </MudItem>
+                    <MudItem xs="12" Style="margin:2px">
+
+                        <MudButton Style="border-radius:20px;width:100%; padding:10px; background-color:#5D8082;" OnClick="NavigateToUpload"
+                                   Variant="Variant.Text" Color="Color.Secondary">Manzil</MudButton>
+                    </MudItem>
+
+
+
+                    
+
+
+                </MudItem>
+            </MudGrid>
+
+
+        </MudItem>
+    </div>
+</MudGrid>
+
+
+
+@code {
+    [Inject]
+    NavigationManager Navigation { get; set; }
+
+    private void NavigateToUpload()
+    {
+        Navigation.NavigateTo("/uploadSawabFile");
+
+    }
+
+}

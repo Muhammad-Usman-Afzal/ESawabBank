@@ -1,4 +1,4 @@
-﻿@page "/addform"
+﻿@page "/EsawabreqForm"
 @layout UI.Components.Layout.AppLayout
 
 
@@ -11,7 +11,7 @@
 
                     <MudItem xs="12">
 
-                        <MudText Typo="Typo.h4" Align="Align.Center" Style="text-decoration-line: underline;">Essal e Sawab Request form</MudText>
+                        <MudText Class="Main-heading " Align="Align.Center">Essal e Sawab Request form</MudText>
                     </MudItem>
 
 
@@ -19,10 +19,9 @@
                     <MudItem xs="12" Style="margin-top:20px">
                         <MudSelect Margin="Margin.Dense" T="string" Label="Popups Of Request" Variant="Variant.Text"
                                    Style="background-color: #5D8082;
+                                         color:white;
                                           box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-
                                           border-radius: 5px;
-                                          color:white;
                                           padding:5px">
                             <MudSelectItem Value="@("Tyrannosaur")" />
                             <MudSelectItem Value="@("Triceratops")" />
@@ -66,7 +65,7 @@
                     <MudGrid Justify="Justify.Center">
 
                     <MudItem xs="8">
-                        <MudButton style="border-radius:20px;width:100%; margin-top:20%; color:#5D8082;"  Variant="Variant.Filled" Color="Color.Secondary">Submit</MudButton>
+                            <MudButton Class="App-btn" Style=" margin-top:20%; color:#5D8082;" Variant="Variant.Filled" Color="Color.Secondary">Submit</MudButton>
 
                     </MudItem>
                     </MudGrid>

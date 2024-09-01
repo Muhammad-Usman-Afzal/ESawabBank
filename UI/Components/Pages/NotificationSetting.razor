@@ -1,140 +1,80 @@
-﻿@page "/passwordManager"
+﻿@page "/notificationSetting"
 
 
 <MudGrid Justify="Justify.Center">
-
     <MudItem xs="12">
-
-
-        <MudGrid Justify="Justify.SpaceBetween" Class="header-secondary">
+        <MudGrid Justify="Justify.Center" Class="header-secondary">
 
             <MudItem xs="2">
                 <MudIconButton OnClick="back" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
             </MudItem>
             <MudItem xs="8">
-                <MudText Align="Align.Center" Style="font-size: 24px; color:#F6AF58; font-weight:800">Notification Setting</MudText>
+                <MudText Align="Align.Center" Class="MudText-heading">Notification Settings</MudText>
             </MudItem>
-            <MudItem xs="2">
+            <MudItem xs="2"> </MudItem>
 
-            </MudItem>
         </MudGrid>
-
-
         <MudGrid Justify="Justify.Center">
             <div class="home-container">
-                <MudItem xs="12" Style="margin:20px;">
+            <MudItem xs="12" Style="margin:20px;">
+                    <MudGrid Justify="Justify.SpaceBetween" Style="align-items:center;">
 
-                    <MudGrid Justify="Justify.SpaceBetween" Style="align-items:center">
-                        <MudItem>
-                            <MudChip T="string" Style="background-color:#CAD6FF; color:#5D8082;">
-                                Today
-
-                            </MudChip>
+                        <MudItem xs="10">
+                            <MudInputLabel  Style="font-size:18px;font-weight:500;"> General Notification </MudInputLabel>
                         </MudItem>
-                        <MudItem>
-                            <MudText Align="Align.End" Style="font-size:12px; color:#5D8082">Mark all</MudText>
-
+                        <MudItem xs="2">
+                            <MudSwitch @bind-Value="_GeneralNotification" Color="Color.Primary" id="timeSwitch"></MudSwitch>
                         </MudItem>
                     </MudGrid>
-                    <!-- #Notification Details-->
-                    <MudPaper Elevation="0">
-                        <MudGrid Justify="Justify.Center" Style="margin-top:2px">
+                    <MudGrid Justify="Justify.SpaceBetween" Style="align-items:center;">
 
-                            <MudItem xs="2">
-                                <div class="noti-icon">
-                                    <MudIcon Icon="@Icons.Material.Filled.EditCalendar"
-                                             Size="Size.Medium" Color="Color.Secondary" />
-                                </div>
-                            </MudItem>
-                            <MudItem xs="8">
-                                <MudText Align="Align.Left" Style="font-size:24px;font-weight:600;">Shedule Apointment </MudText>
-                                <p class="notification-detail">
-                                    Lorem Ipsum is simply dummy text of the printing and ng industry.
-                                    Lorem Ipsum has been the industry's standard dummy
-
-                                </p>
-                            </MudItem>
-                            <MudItem xs="2">
-
-                                <MudText Align="Align.End" Style="font-size:12px; color:#5D8082">2min</MudText>
-                            </MudItem>
-                        </MudGrid>
-                    </MudPaper>
-                    <MudPaper Elevation="0">
-                        <MudGrid Justify="Justify.Center" Style="margin-top:2px">
-
-                            <MudItem xs="2">
-                                <div class="noti-icon">
-                                    <MudIcon Icon="@Icons.Material.Filled.EditCalendar"
-                                             Size="Size.Medium" Color="Color.Secondary" />
-                                </div>
-                            </MudItem>
-                            <MudItem xs="8">
-                                <MudText Align="Align.Left" Style="font-size:24px;font-weight:600;">Shedule Apointment </MudText>
-                                <p class="notification-detail">
-                                    Lorem Ipsum is simply dummy text of the printing and ng industry.
-                                    Lorem Ipsum has been the industry's standard dummy
-
-                                </p>
-                            </MudItem>
-                            <MudItem xs="2">
-
-                                <MudText Align="Align.End" Style="font-size:12px; color:#5D8082">2min</MudText>
-                            </MudItem>
-                        </MudGrid>
-                    </MudPaper>
-                    <!-- #endregion -->
-                    <MudGrid Justify="Justify.FlexStart" Style="margin-top:2px">
-                        <MudItem xs="12">
-                            <MudChip T="string" Style="background-color:#CAD6FF; color:#5D8082;">
-                                Yesterday
-
-                            </MudChip>
-
+                        <MudItem xs="10">
+                            <MudInputLabel Style="font-size:18px;font-weight:500;"> Sound </MudInputLabel>
+                        </MudItem>
+                        <MudItem xs="2">
+                            <MudSwitch @bind-Value="_Sound" Color="Color.Primary" id="timeSwitch"></MudSwitch>
                         </MudItem>
                     </MudGrid>
-                    <MudPaper Elevation="0">
-                        <MudGrid Justify="Justify.Center" Style="margin-top:2px">
+                    <MudGrid Justify="Justify.SpaceBetween" Style="align-items:center;">
 
-                            <MudItem xs="2">
-                                <div class="noti-icon">
-                                    <MudIcon Icon="@Icons.Material.Filled.EditCalendar"
-                                             Size="Size.Medium" Color="Color.Secondary" />
-                                </div>
-                            </MudItem>
-                            <MudItem xs="8">
-                                <MudText Align="Align.Left" Style="font-size:24px;font-weight:600;">Shedule Apointment </MudText>
-                                <p class="notification-detail">
-                                    Lorem Ipsum is simply dummy text of the printing and ng industry.
-                                    Lorem Ipsum has been the industry's standard dummy
+                        <MudItem xs="10">
+                            <MudInputLabel Style="font-size:18px;font-weight:500;"> Sound Call </MudInputLabel>
+                        </MudItem>
+                        <MudItem xs="2">
+                            <MudSwitch @bind-Value="_SoundCall" Color="Color.Primary" id="timeSwitch"></MudSwitch>
+                        </MudItem>
+                    </MudGrid>
+                    <MudGrid Justify="Justify.SpaceBetween" Style="align-items:center;">
 
-                                </p>
-                            </MudItem>
-                            <MudItem xs="2">
+                        <MudItem xs="10">
+                            <MudInputLabel Style="font-size:18px;font-weight:500;"> Vibrate </MudInputLabel>
+                        </MudItem>
+                        <MudItem xs="2">
+                            <MudSwitch @bind-Value="_Vibrate" Color="Color.Primary" id="timeSwitch"></MudSwitch>
+                        </MudItem>
+                    </MudGrid>
 
-                                <MudText Align="Align.End" Style="font-size:12px; color:#5D8082">2min</MudText>
-                            </MudItem>
-                        </MudGrid>
-                    </MudPaper>
 
-                </MudItem>
-
+            </MudItem>
             </div>
-
         </MudGrid>
-
+       
     </MudItem>
-
 
 </MudGrid>
 
 @code {
     [Inject]
     private NavigationManager Navigation { get; set; }
+    private bool _GeneralNotification = false;
+    private bool _Sound = false;
+    private bool _SoundCall = false;
+    private bool _Vibrate = false;
+
 
     private void back()
     {
-        Navigation.NavigateTo("/home");
+        Navigation.NavigateTo("/settings");
     }
 
 }

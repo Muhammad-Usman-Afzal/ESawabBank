@@ -7,13 +7,13 @@
 
 
 
-        <MudGrid Justify="Justify.Center" Class="header-secondary">
+        <MudGrid Justify="Justify.Center" Class="header-Profile">
 
             <MudItem xs="2">
-                <MudIconButton OnClick="back" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
+                <MudIconButton OnClick="back" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small"></MudIconButton>
             </MudItem>
             <MudItem xs="8">
-                <MudText Align="Align.Center" Style="font-size: 24px; color:#F6AF58; font-weight:800">My Profile</MudText>
+                <MudText Align="Align.Center"  Style=" font-size:16px; color:#F6AF58; font-weight:800">My Profile</MudText>
             </MudItem>
             <MudItem xs="2"> </MudItem>
             <MudItem Style="margin-top:-20px;">
@@ -26,7 +26,7 @@
             </MudItem>
 
             <MudItem xs="12" Style="margin-top:-20px;">
-                <MudText Align="Align.Center" Style="font-size: 20px; color:#F6AF58; font-weight:800">Mahnoor</MudText>
+                <MudText Align="Align.Center" Style="font-size: 14px; color:#F6AF58; font-weight:800">Mahnoor</MudText>
             </MudItem>
 
 
@@ -35,14 +35,92 @@
         <MudGrid Justify="Justify.Center">
             <div class="home-container">
 
-                <MudItem xs="12" Style="margin:20px" >
+                <MudItem xs="12" Style="margin:20px">
                     <MudGrid Justify="Justify.Center">
-                        <MudItem xs="12" >
-                            <MudText Style="font-size:18px">Name</MudText>
-                            <MudText Style="font-size:18px">Father Name</MudText>
-                            <MudText Style="font-size:18px">Name</MudText>
-                            
+                        <MudItem xs="12">
+                            <MudText Class="MudText">Name</MudText>
+                            <MudText Class="MudText">Email</MudText>
+                            <MudText Class="MudText">Mobile Number</MudText>
+                            <MudText Class="MudText">date of Birth</MudText>
+                            @if (_showFullDetails)
+                            {
+                                <MudText Class="MudText">Country</MudText>
+                                <MudText Class="MudText">City</MudText>
+                                
+                                
+                            }
+                        </MudItem>
 
+                    </MudGrid>
+                    <MudGrid Justify="Justify.FlexEnd">
+                        <MudItem>
+                            <MudButton OnClick="ToggleFullDetails"
+                                       Style="border-radius:20px;width:200px;margin-top:5px; font-size:14px;color:#5D8082;text-transform:initial;"
+                                       Variant="Variant.Filled" Color="Color.Secondary">
+                                @(_showFullDetails ? "Hide Details" : "Full Details")
+                            </MudButton>
+                        </MudItem>
+
+                    </MudGrid>
+                    <MudDivider Style="margin-top:7px; height:3px;"></MudDivider>
+                    <MudGrid Justify="Justify.Center">
+                        <MudItem xs="12" Style="margin-top:5px">
+                            <MudSelect Margin="Margin.Dense" T="string" Label="Popups Of Request" Variant="Variant.Text"
+                                       Style="background-color: #5D8082;
+                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
+                                          border-radius: 10px;
+                                          color:white;
+                                          padding:5px; ">
+                                <MudSelectItem Value="@("Tyrannosaur")" />
+                                <MudSelectItem Value="@("Triceratops")" />
+                                <MudSelectItem Value="@("Henon Rex")" />
+                            </MudSelect>
+
+                        </MudItem>
+                    </MudGrid>
+                    <MudGrid Justify="Justify.Center">
+
+                        <MudItem xs="12">
+                            <div class="filter">
+                            </div>
+                        </MudItem>
+                    </MudGrid>
+                    <MudGrid Justify="Justify.Center">
+                        <MudItem xs="12">
+                            <MudButton Style="border-radius:20px;width:100%;margin-top:5px;font-weight:300; font-size:14px;color:#5D8082;text-transform:initial;"
+                                       Variant="Variant.Filled" Color="Color.Secondary">
+                                <MudGrid Justify="Justify.SpaceBetween">
+                                    <MudItem >
+
+                                        <MudText >Relatives</MudText>
+                                    </MudItem>
+                                    <MudItem>
+
+                                        <MudIcon Icon="@Icons.Material.Filled.Add"
+                                                 Size="Size.Medium" Color="Color.Tertiary" />
+                                    </MudItem>
+
+
+
+                                </MudGrid>
+                            </MudButton>
+                            <MudButton Style="border-radius:20px;width:100%;margin-top:5px;font-weight:300; font-size:14px;color:#5D8082;text-transform:initial;"
+                                       Variant="Variant.Filled" Color="Color.Secondary">
+                                <MudGrid Justify="Justify.SpaceBetween">
+                                    <MudItem>
+
+                                        <MudText>Dua</MudText>
+                                    </MudItem>
+                                    <MudItem>
+
+                                        <MudIcon Icon="@Icons.Material.Filled.Add"
+                                                 Size="Size.Medium" Color="Color.Tertiary" />
+                                    </MudItem>
+
+
+
+                                </MudGrid>
+                            </MudButton>
                         </MudItem>
 
                     </MudGrid>
@@ -68,7 +146,7 @@
         Navigation.NavigateTo("/home");
     }
     IList<IBrowserFile> _files = new List<IBrowserFile>();
-    private string imageSrc = "images/logo.png"; // Default avatar image path
+    private string imageSrc = "images/profile.png"; // Default avatar image path
 
     private async Task UploadFiles(IBrowserFile file)
     {
@@ -80,6 +158,12 @@
         imageSrc = $"data:image/png;base64,{Convert.ToBase64String(buffer)}";
 
         // TODO: upload the files to the server
+    }
+    private bool _showFullDetails = false;
+
+    private void ToggleFullDetails()
+    {
+        _showFullDetails = !_showFullDetails;
     }
 
 }

@@ -1,0 +1,71 @@
+﻿@page "/addesawab"
+@layout UI.Components.Layout.AppLayout
+
+
+<MudGrid Justify="Justify.Center">
+    <div class="home-container">
+        <MudItem xs="12">
+            <MudGrid Justify="Justify.Center">
+                <MudItem xs="12" Style="margin:20px; margin-bottom:20%;">
+
+
+                    <MudItem xs="12">
+
+                        <MudText  Align="Align.Center" Class="Main-heading ">Add Essal e Sawab</MudText>
+                    </MudItem>
+
+
+
+                    <MudItem xs="12" Style="margin-top:20px">
+
+                        <MudPaper Style="height:180px; background-color:#F6AF58; border-radius:20px;  width:100%; padding:20px" Outlined="true" >
+                            <MudCard Elevation="3" Class="add-Esswab-card" Style="" @onclick="NavigateToSawabCat">
+                                <MudImage Src="images/Home/Tasbih.png" Width="80" Height="80" Style="margin-left:20px;"/>
+                                <MudText Typo="Typo.h4" Align="Align.Left" Style="width:100%; margin-left:20px;"> Tasbih </MudText>
+
+                            </MudCard>
+                        </MudPaper>
+                    </MudItem>
+
+
+                    <MudItem xs="12" Style="margin-top:20px">
+
+                        <MudPaper Style="height:180px; background-color:#F6AF58; border-radius:20px;  width:100%; padding:20px" Outlined="true" >
+                            <MudCard Elevation="3" Class="add-Esswab-card" @onclick="NavigateToSawabCat">
+                                <MudImage Src="images/Home/Quran.png" Width="80" Height="80"  Style="margin-left:20px;"/>
+                                <MudText Typo="Typo.h4" Align="Align.Left" Style="width:100%; margin-left:20px;"> Quran </MudText>
+
+                            </MudCard>
+                        </MudPaper>
+                    </MudItem>
+                    <MudItem xs="12" Style="margin-top:20px">
+
+                        <MudPaper Style="height:180px; background-color:#F6AF58; border-radius:20px;  width:100%; padding:20px" Outlined="true" >
+                            <MudCard Elevation="3" Class="add-Esswab-card" @onclick="NavigateToSawabCat">
+                                <MudImage Src="images/Home/Quran.png" Width="80" Height="80" Style="margin-left:20px;" />
+                                <MudText Typo="Typo.h4" Align="Align.Left" Style="width:100%; margin-left:20px;"> Quran </MudText>
+
+                            </MudCard>
+                        </MudPaper>
+                    </MudItem>
+     
+                </MudItem>
+            </MudGrid>
+
+
+        </MudItem>
+    </div>
+</MudGrid>
+
+
+
+@code {
+    [Inject]
+    private NavigationManager Navigation { get; set; }
+
+    private void NavigateToSawabCat()
+    {
+        Navigation.NavigateTo("/addSawabCategories");
+    }
+
+}

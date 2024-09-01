@@ -1,16 +1,112 @@
-﻿<MudNavMenu Style="background-color:white; height:75%;color:black;  border-radius: 20px 20px 0 0;">
+﻿@inject IDialogService DialogService
+@using UI.Components.Pages
+
+<MudNavMenu Style="background-color:white; height:80vh;  bottom:0px; color:black;  border-radius: 20px 20px 0 0; overflow:hidden;">
+
+    <MudNavLink Href="/profile" Match="NavLinkMatch.All">
+        <MudGrid Justify="Justify.Center" Style="margin-top:2px; align-items:center">
+            <MudItem xs="2">
+                <div class="icon">
+                    <MudIcon Icon="@Icons.Material.Outlined.AccountCircle"
+                             Size="Size.Medium" Color="Color.Secondary" />
+                </div>
+            </MudItem>
+            <MudItem xs="8">
+                <MudText Align="Align.Left" Style="font-size:18px;font-weight:500;">Profile </MudText>
+            </MudItem>
+            <MudItem xs="2">
+                <MudIcon Icon="@Icons.Material.Filled.ArrowForwardIos"
+                         Size="Size.Medium" Color="Color.Secondary" />
+            </MudItem>
+        </MudGrid>
+    </MudNavLink>
+    <MudNavLink Href="/privacyPolicy" Match="NavLinkMatch.All">
+        <MudGrid Justify="Justify.Center" Style=" align-items:center">
+
+            <MudItem xs="2">
+                <div class="icon">
+                    <MudIcon Icon="@Icons.Material.Outlined.Lock"
+                             Size="Size.Medium" Color="Color.Secondary" />
+                </div>
+            </MudItem>
+            <MudItem xs="8">
+                <MudText Align="Align.Left" Style="font-size:18px;font-weight:500;">Privacy Policy </MudText>
+
+            </MudItem>
+            <MudItem xs="2">
+
+                <MudIcon Icon="@Icons.Material.Filled.ArrowForwardIos"
+                         Size="Size.Medium" Color="Color.Secondary" />
+            </MudItem>
+        </MudGrid>
+    </MudNavLink>
+    <MudNavLink Href="/settings" Match="NavLinkMatch.All">
+        <MudGrid Justify="Justify.Center" Style=" align-items:center">
+
+            <MudItem xs="2">
+                <div class="icon">
+                    <MudIcon Icon="@Icons.Material.Outlined.Settings"
+                             Size="Size.Medium" Color="Color.Secondary" />
+                </div>
+            </MudItem>
+            <MudItem xs="8">
+                <MudText Align="Align.Left" Style="font-size:18px;font-weight:500;">Settings </MudText>
+
+            </MudItem>
+            <MudItem xs="2">
+
+                <MudIcon Icon="@Icons.Material.Filled.ArrowForwardIos"
+                         Size="Size.Medium" Color="Color.Secondary" />
+            </MudItem>
+        </MudGrid>
+    </MudNavLink>
+    <MudNavLink Href="/help" Match="NavLinkMatch.All">
+        <MudGrid Justify="Justify.Center" Style=" align-items:center">
+
+            <MudItem xs="2">
+                <div class="icon">
+                    <MudIcon Icon="@Icons.Material.Outlined.QuestionMark"
+                             Size="Size.Medium" Color="Color.Secondary" />
+                </div>
+            </MudItem>
+            <MudItem xs="8">
+                <MudText Align="Align.Left" Style="font-size:18px;font-weight:500;">Help </MudText>
+
+            </MudItem>
+            <MudItem xs="2">
+
+                <MudIcon Icon="@Icons.Material.Filled.ArrowForwardIos"
+                         Size="Size.Medium" Color="Color.Secondary" />
+            </MudItem>
+        </MudGrid>
+    </MudNavLink>
+    <MudNavLink Match="NavLinkMatch.All" OnClick=" OpenDialogAsync">
+        <MudGrid Justify="Justify.Center" Style=" align-items:center">
+
+            <MudItem xs="2">
+                <div class="icon">
+                    <MudIcon Icon="@Icons.Material.Outlined.Logout"
+                             Size="Size.Medium" Color="Color.Secondary" />
+                </div>
+            </MudItem>
+            <MudItem xs="8">
+                <MudText Align="Align.Left" Style="font-size:18px;font-weight:500;">Logout </MudText>
+
+            </MudItem>
+            <MudItem xs="2">
+
+                <MudIcon Icon="@Icons.Material.Filled.ArrowForwardIos"
+                         Size="Size.Medium" Color="Color.Secondary" />
+            </MudItem>
+        </MudGrid>
+    </MudNavLink>
 
 
-
-    <MudNavLink Href="/profile" Match="NavLinkMatch.All">Profile</MudNavLink>
-    <MudNavLink Href="/privacyPolicy" Match="NavLinkMatch.All">Privacy Policy</MudNavLink>
-    <MudNavLink Href="/settings" Match="NavLinkMatch.All">Settings</MudNavLink>
-    <MudNavLink Href="/help" Match="NavLinkMatch.All">Helps</MudNavLink>
-        <MudNavLink Match="NavLinkMatch.All">Logout</MudNavLink>
-        
-
-    
 </MudNavMenu>
+
+
+
+
 @code {
     private bool _open;
     private Anchor _anchor;
@@ -21,4 +117,17 @@
         _open = true;
         _anchor = anchor;
     }
+    
+    private readonly DialogOptions _topCenter = new() { Position = DialogPosition.TopCenter };
+    private Task OpenDialogAsync()
+    {
+        var options = new DialogOptions { CloseOnEscapeKey = true };
+
+        return DialogService.ShowAsync<LogoutDialog>("Simple Dialog", options);
+    }
+
+
+
+
+
 }

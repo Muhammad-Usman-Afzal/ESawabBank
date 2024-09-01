@@ -14,5 +14,13 @@
     overflow:auto;
     overflow-y:auto;
 }
-
+.icon {
+    background-color: #5D8082;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    border-radius: 50%;
+}
 

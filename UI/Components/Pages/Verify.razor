@@ -1,63 +1,67 @@
 ﻿@page "/verify"
 
 
-<div class="scroll">
 
 
-    <MudGrid Justify="Justify.Center">
+<MudGrid Justify="Justify.Center">
+    <MudItem xs="12">
 
-        <MudGrid Justify="Justify.Center" Style="position:relative; margin-bottom:-70px; margin-top:5px;">
 
-            <MudItem xs="10">
 
-                <MudIconButton OnClick="NavigateToLogin" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
+        <MudGrid Justify="Justify.Center" Class="header-Screen">
+
+            <MudItem xs="2">
+                <MudIconButton OnClick="NavigateToLogin" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small"></MudIconButton>
             </MudItem>
-        </MudGrid>
-
-        <MudGrid Justify="Justify.Center" Style="margin-top:5px; margin-left:4%;">
-
-            <MudItem xs="10">
-                <h6 style="text-align:center;Color:#F6AF58;">
-                    Verify Account
-                </h6>
+            <MudItem xs="8">
+                <MudText Align="Align.Center" Class="MudText-heading">Verify Account</MudText>
             </MudItem>
+            <MudItem xs="2"> </MudItem>
         </MudGrid>
+        <MudGrid Justify="Justify.Center">
+            <div class="auth-container">
 
-
-
-        <div Class="signup-form">
-
-            <MudGrid Justify="Justify.Center" Style="margin-top:2%">
-                <MudItem xs="10">
-
-                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-                    
-                    <MudTextField ShrinkLabel
-                                  Style="background-color: #5D8082;
-                                      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
-                                      border-radius: 5px;
-                                      color:white;
-                                      padding:5px"
-                                  @bind-Value="password" Label="Enter OTP" Variant="Variant.Text"
-                                  InputType="@PasswordInput" Adornment="Adornment.End" AdornmentIcon="@PasswordInputIcon" OnAdornmentClick="ButtonTestclick" AdornmentAriaLabel="Show Password"></MudTextField>
-
-                 
-
+                <MudItem xs="12" Style="margin-top:20px">
                     <MudGrid Justify="Justify.Center">
-
                         <MudItem xs="10">
-                            <MudButton style="border-radius:20px;width:100%; margin-top:10%; color:#5D8082;" Variant="Variant.Filled" Color="Color.Secondary" OnClick="NavigatetoPassword">Verify Account</MudButton>
+
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+
+                            <MudTextField ShrinkLabel
+                                          Style="background-color: #5D8082;
+                          box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+                          border-radius: 5px;
+                          color:white;
+                          padding:5px"
+                                          @bind-Value="password" Label="Enter OTP" Variant="Variant.Text"
+                                          InputType="@PasswordInput" Adornment="Adornment.End" AdornmentIcon="@PasswordInputIcon" OnAdornmentClick="ButtonTestclick" AdornmentAriaLabel="Show Password"></MudTextField>
+
+
+
+                            <MudGrid Justify="Justify.Center">
+
+                                <MudItem xs="8">
+                                    <MudButton Class="button-styl" Style="margin-top:5%;color:#5D8082" Variant="Variant.Filled" Color="Color.Secondary" OnClick="NavigatetoPassword">Verify Account</MudButton>
+
+                                </MudItem>
+
+                            </MudGrid>
 
                         </MudItem>
 
                     </MudGrid>
-                    
-                </MudItem>
 
-            </MudGrid>
-        </div>
-    </MudGrid>
-</div>
+
+                </MudItem>
+            </div>
+
+        </MudGrid>
+
+
+
+    </MudItem>
+</MudGrid>
+
 
 @code {
     public string TextValue { get; set; }

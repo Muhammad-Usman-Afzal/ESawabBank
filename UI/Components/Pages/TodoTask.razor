@@ -8,39 +8,37 @@
         <MudItem xs="12">
             #<!-- #Carousal -->
             <MudGrid Justify="Justify.Center">
-                <MudItem xs="12" Style="margin:20px; margin-top:0px">
-                    <MudCarousel Class="mud-width-full" Style="height:150px; border-radius:20px;  width:100%;" TData="object" AutoCycle="true" ShowArrows="false" ShowBullets="false">
-                        <MudCarouselItem Color="@Color.Secondary">
+                <MudItem xs="12" Style="margin:20px; margin-top:-5%">
+                    <MudCarousel Class="mud-width-full CustomCarousal" Style="" TData="object" AutoCycle="true" ShowArrows="false" ShowBullets="false">
+                        <MudCarouselItem Color="@Color.Secondary" Transition="Transition.Slide">
                             <div style="height:100%;" class="carousal-first">
-                                <MudCard Style="height:110px; width:110px; border-radius:10px;  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 4px 8px 0 rgba(0, 0, 0, 0.19);">
-                                    <div>
-
-                                        <MudCardContent>
-                                            <MudText Typo="Typo.h2" Align="Align.Center">
-                                                0 <MudText Style="font-size:12px; font-weight:bolder;">
-                                                    Total
-                                                </MudText>
-                                            </MudText>
-                                        </MudCardContent>
-                                    </div>
+                                <MudCard Class="Card">
 
 
-                                </MudCard>
-                                <MudCard Style="height:110px; width:110px;border-radius:10px; box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 4px 8px 0 rgba(0, 0, 0, 0.19);">
                                     <MudCardContent>
-                                        <MudText Typo="Typo.h2" Align="Align.Center">
-                                            0 <MudText Style="font-size:12px; font-weight:bolder;">
-                                                Completed
+                                        <MudText Typo="Typo.h2" Class="Card-Number" Align="Align.Center">
+                                            0 <MudText Class="Card-Text">
+                                                Total
+                                            </MudText>
+                                        </MudText>
+                                    </MudCardContent>
+                                </MudCard>
+                                <MudCard Class="Card">
+                                    <MudCardContent>
+                                        <MudText Typo="Typo.h2" Class="Card-Number" Align="Align.Center">
+                                            0 <MudText Class="Card-Text">
+                                                Remaining
                                             </MudText>
                                         </MudText>
                                     </MudCardContent>
 
                                 </MudCard>
-                                <MudCard Style="height:110px; width:110px; border-radius:10px;  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 4px 8px 0 rgba(0, 0, 0, 0.19);">
+                                <MudCard Class="Card">
                                     <MudCardContent>
-                                        <MudText Typo="Typo.h2" Align="Align.Center">
-                                            0 <MudText Style="font-size:12px; font-weight:bolder;">
-                                                Remaining
+                                        <MudText Typo="Typo.h2" Class="Card-Number" Align="Align.Center">
+                                            0
+                                            <MudText Class="Card-Text" Align="Align.Center">
+                                                Completed
                                             </MudText>
                                         </MudText>
                                     </MudCardContent>
@@ -48,15 +46,17 @@
                                 </MudCard>
                             </div>
                         </MudCarouselItem>
-                    </MudCarousel>
 
+                    </MudCarousel>
                 </MudItem>
+
+
 
             </MudGrid>
             <MudGrid Justify="Justify.FlexEnd">
                 <MudItem xs="5" Style="margin-right:20px;">
-                    <MudButton Style="border-radius:20px;width:100%;margin-top:-3%; color:#5D8082;" OnClick="NavigateToAddform" Variant="Variant.Filled" Color="Color.Secondary">
-                        Add Task
+                    <MudButton Style="color: #5D8082;width:100%;margin-top:-3%; " Class="App-btn" OnClick="NavigateToAddform" Variant="Variant.Filled" Color="Color.Secondary">
+                        Add task
                     </MudButton>
 
                 </MudItem>
@@ -70,7 +70,7 @@
                             <MudItem xs="12" Style="margin:20px; margin-bottom:20%;">
                                 <MudItem xs="12">
 
-                                    <MudText Typo="Typo.h4" Align="Align.Center" Style="text-decoration-line: underline;">Todo List (wazaif)</MudText>
+                                    <MudText Align="Align.Center" Class="Main-heading">Todo List (wazaif)</MudText>
                                 </MudItem>
                                 <MudItem xs="12" Style="margin-top:20px">
                                     <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
@@ -165,6 +165,6 @@
 
     private void NavigateToAddform()
     {
-        Navigation.NavigateTo("/addnewtask");
+        Navigation.NavigateTo("/taskNew");
     }
 }

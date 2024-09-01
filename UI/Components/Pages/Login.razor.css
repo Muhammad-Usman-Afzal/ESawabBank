@@ -14,7 +14,7 @@
 
 
 
-.login-form {
+.auth-container {
     height: 80vh;
     width: 100vw;
     background-color: white;
@@ -30,15 +30,15 @@
     right: 0;
 }
 
-    .login-form p {
+    .auth-container p {
         color: black;
-        text-align:center;
-        font-size:12px
+        text-align: center;
+        font-size: 12px
     }
 
-    .login-form span {
+    .auth-container span {
         color: #2260FF;
-        cursor:pointer;
+        cursor: pointer;
     }
 
 

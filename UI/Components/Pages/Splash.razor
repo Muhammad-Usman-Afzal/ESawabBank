@@ -9,7 +9,6 @@
     .fade-in {
         opacity: 1;
         transition: opacity 1s ease-in-out;
-      
     }
 
     .logo p {
@@ -19,8 +18,8 @@
 </style>
 
 
-    <MudGrid Justify="Justify.Center">
-<div class="logo">
+<MudGrid Justify="Justify.Center">
+    <div class="logo">
         <MudGrid Justify="Justify.Center">
             <MudItem xs="10">
 
@@ -30,31 +29,31 @@
                 </MudItem>
                 <MudItem xs="12">
 
-                    <h1> E Sawab <br />Bank</h1>
+                    <h1 class="logo-heading"> E Sawab <br />Bank</h1>
                 </MudItem>
             </MudItem>
         </MudGrid>
         <div class="@(_showContent ? " fade-in" : " hidden" )">
             <MudGrid Justify="Justify.Center">
-                <MudItem xs="10">
+                <MudItem xs="12" Style="margin:20px;">
 
-                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-                        
-                        
+                    <p >Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
 
-                            <MudButton Style="border-radius:20px; width:100%;margin-top:5px " Variant="Variant.Filled" Color="Color.Secondary" OnClick="NavigateToLogin">Login</MudButton>
-                        
-                   
 
-                            <MudButton Style="border-radius: 20px;  width:100%; margin-top:2px;  background-color: white; color: #2260FF;" OnClick="NavigateToSignup" Variant="Variant.Filled">Sign Up</MudButton>
-                        
+
+                    <MudButton Class="button-styl" Style="margin-top:5px " Variant="Variant.Filled" Color="Color.Secondary" OnClick="NavigateToLogin">Login</MudButton>
+
+
+
+                    <MudButton Class="button-styl" Style=" margin-top:5px;  background-color: white; color: #2260FF;" OnClick="NavigateToSignup" Variant="Variant.Filled">Sign Up</MudButton>
+
                 </MudItem>
             </MudGrid>
 
 
         </div>
-</div>
-    </MudGrid>
+    </div>
+</MudGrid>
 
 @code {
     private bool _showContent = false;
