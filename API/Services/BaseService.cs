@@ -17,9 +17,9 @@ public class BaseService<T> : IBaseRepository<T> where T : BaseEntity
             return entities.AsNoTracking();
 
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-
+            APILogger.WriteLog(ex);
             return null;
         }
 
@@ -31,8 +31,9 @@ public class BaseService<T> : IBaseRepository<T> where T : BaseEntity
         {
             return await entities.FindAsync(id);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            APILogger.WriteLog(ex);
             return null;
         }
     }
@@ -45,6 +46,7 @@ public class BaseService<T> : IBaseRepository<T> where T : BaseEntity
         }
         catch (Exception ex)
         {
+            APILogger.WriteLog(ex);
             return null;
         }
     }
@@ -55,7 +57,11 @@ public class BaseService<T> : IBaseRepository<T> where T : BaseEntity
         {
             return entities.Where(expression).AsNoTracking().FirstOrDefaultAsync();
         }
-        catch (Exception ex) { return null; }
+        catch (Exception ex)
+        {
+            APILogger.WriteLog(ex);
+            return null;
+        }
     }
 
     public bool GetBooleanByCondition(Expression<Func<T, bool>> expression)
@@ -66,6 +72,7 @@ public class BaseService<T> : IBaseRepository<T> where T : BaseEntity
         }
         catch (Exception ex)
         {
+            APILogger.WriteLog(ex);
             return false;
         }
     }
@@ -86,6 +93,7 @@ public class BaseService<T> : IBaseRepository<T> where T : BaseEntity
         }
         catch (Exception ex)
         {
+            APILogger.WriteLog(ex);
         }
     }
 
@@ -105,6 +113,7 @@ public class BaseService<T> : IBaseRepository<T> where T : BaseEntity
         }
         catch (Exception ex)
         {
+            APILogger.WriteLog(ex);
         }
     }
 
@@ -125,6 +134,7 @@ public class BaseService<T> : IBaseRepository<T> where T : BaseEntity
         }
         catch (Exception ex)
         {
+            APILogger.WriteLog(ex);
         }
     }
 
@@ -143,6 +153,7 @@ public class BaseService<T> : IBaseRepository<T> where T : BaseEntity
         }
         catch (Exception ex)
         {
+            APILogger.WriteLog(ex);
         }
     }
 
@@ -159,6 +170,7 @@ public class BaseService<T> : IBaseRepository<T> where T : BaseEntity
         }
         catch (Exception ex)
         {
+            APILogger.WriteLog(ex);
         }
     }
 
@@ -170,6 +182,7 @@ public class BaseService<T> : IBaseRepository<T> where T : BaseEntity
         }
         catch (Exception ex)
         {
+            APILogger.WriteLog(ex);
             return null;
         }
     }

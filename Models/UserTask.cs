@@ -8,7 +8,7 @@ namespace Models
 {
     public class UserTask : BaseEntity
     {
-        public required string TastTitle { get; set; }
+        public string TastTitle { get; set; }
         public string? TastDetail { get; set; }
         public TimeOnly? TastAlertTime { get; set; }
         public bool IsMonRep { get; set; }

@@ -8,9 +8,9 @@ namespace Models
 {
     public class Lawahikeen : BaseEntity
     {
-        public required string FullName { get; set; }
-        public required string Gender { get; set; }
-        public required string Relation { get; set; }
+        public string FullName { get; set; }
+        public string Gender { get; set; }
+        public string Relation { get; set; }
         public DateTime? DoD { get; set; }
     }
 }

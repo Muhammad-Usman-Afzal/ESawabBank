@@ -8,10 +8,10 @@ namespace Models
 {
     public class SawabRequest : BaseEntity
     {
-        public required string RequestPourpose { get; set; }
-        public required string BeneficiaryName { get; set; }
-        public required string Relation { get; set; }
-        public required DateTime EventDate { get; set; }
+        public string RequestPourpose { get; set; }
+        public string BeneficiaryName { get; set; }
+        public string Relation { get; set; }
+        public DateTime EventDate { get; set; }
 
 
     }

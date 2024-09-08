@@ -8,8 +8,8 @@ namespace Models
 {
     public class Dua : BaseEntity
     {
-        public required string DuaFor { get; set; }
-        public required string DuaSubject { get; set; }
-        public required string DuaDetails { get; set; }
+        public string DuaFor { get; set; }
+        public string DuaSubject { get; set; }
+        public string DuaDetails { get; set; }
     }
 }
