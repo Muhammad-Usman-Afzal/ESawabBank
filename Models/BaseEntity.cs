@@ -12,9 +12,9 @@ namespace Models
         public bool IsActive { get; set; }
         public bool IsDeleted { get; set; }
         public int CreatedById { get; set; }
-        public DateTime CreatedByDatetime { get; set; } = DateTime.Now;
+        public DateTime CreatedDate { get; set; } = DateTime.Now;
         public int UpdatedById { get; set; }
-        public DateTime UpdatedByDatetime { get; set; }
+        public DateTime UpdatedDate { get; set; }
 
     }
 }

@@ -1,4 +1,9 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using API.Data;
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddDbContext<ESawabContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("ESawabContext") ?? throw new InvalidOperationException("Connection string 'ESawabContext' not found.")));
 
 // Add services to the container.
 
