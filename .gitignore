@@ -362,3 +362,7 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /API/appsettings.json
+/API/Migrations/20240908135826_v1.cs
+/API/Migrations/20240908181228_v2.cs
+/API/Migrations/ESawabContextModelSnapshot.cs
+/API/Migrations

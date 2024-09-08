@@ -27,11 +27,10 @@
                             <MudTextField ShrinkLabel
                                           Style="background-color: #5D8082;
                                       box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-
                                       border-radius: 5px;
                                       color:white;
                                       padding:5px"
-                                          @bind-Value="TextValue" Label="Full Name" Variant="Variant.Text"></MudTextField>
+                                           @bind-Value="oModel.FirstName" Label="Full Name" Variant="Variant.Text"></MudTextField>
 
                             <MudTextField ShrinkLabel
                                           Style="background-color: #5D8082;
@@ -39,7 +38,7 @@
                                       border-radius: 5px;
                                       color:white;
                                       padding:5px;"
-                                          @bind-Value="TextValue" Label="Email" Variant="Variant.Text"></MudTextField>
+                                           @bind-Value="oModel.Email" Label="Email" Variant="Variant.Text"></MudTextField>
 
                             <MudTextField ShrinkLabel
                                           Style="background-color: #5D8082;
@@ -47,7 +46,7 @@
                                       border-radius: 5px;
                                       color:white;
                                       padding:5px;"
-                                          @bind-Value="TextValue" Label="Mobile Number" Variant="Variant.Text"></MudTextField>
+                                           @bind-Value="oModel.Contact" Label="Mobile Number" Variant="Variant.Text"></MudTextField>
 
                             <MudTextField ShrinkLabel
                                           Style="background-color: #5D8082;
@@ -55,7 +54,7 @@
                                       border-radius: 5px;
                                       color:white;
                                       padding:5px;"
-                                          @bind-Value="TextValue" Label="Date Of Birth" Variant="Variant.Text"></MudTextField>
+                                           @bind-Value="oModel.DOB" Label="Date Of Birth" Variant="Variant.Text"></MudTextField>
 
                             <MudTextField ShrinkLabel
                                           Style="background-color: #5D8082;
@@ -63,7 +62,7 @@
                                       border-radius: 5px;
                                       color:white;
                                       padding:5px;"
-                                          @bind-Value="TextValue" Label="Country" Variant="Variant.Text"></MudTextField>
+                                           @bind-Value="oModel.Country" Label="Country" Variant="Variant.Text"></MudTextField>
 
                             <MudTextField ShrinkLabel
                                           Style="background-color: #5D8082;
@@ -71,7 +70,7 @@
                                       border-radius: 5px;
                                       color:white;
                                       padding:5px;"
-                                          @bind-Value="TextValue" Label="City" Variant="Variant.Text"></MudTextField>
+                                           @bind-Value="oModel.City" Label="City" Variant="Variant.Text"></MudTextField>
 
                             <MudGrid Justify="Justify.Center" Style="margin-top:2px">
 
@@ -85,8 +84,7 @@
                             <MudGrid Justify="Justify.Center">
 
                                 <MudItem xs="8">
-                                    <MudButton Class="button-styl" Style="margin-top:5px;color:#5D8082" Variant="Variant.Filled" Color="Color.Secondary" OnClick="Navigatetoverify">Next</MudButton>
-
+                                    <MudButton Class="button-styl" Style="margin-top:5px;color:#5D8082" Variant="Variant.Filled" Color="Color.Secondary" OnClick="Save">Next</MudButton>
                                 </MudItem>
 
                             </MudGrid>
@@ -108,8 +106,8 @@
 </MudGrid>
 
 
-@code {
-    public string TextValue { get; set; }
+ @code {
+    public string TextValue { get; set; } = "";
     public string password { get; set; }
     bool isShow;
     InputType PasswordInput = InputType.Password;

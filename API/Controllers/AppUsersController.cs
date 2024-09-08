@@ -1,108 +1,174 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using API.Data;
-using Models;
+﻿namespace API.Controllers;
 
-namespace API.Controllers
+[Route("api/[controller]")]
+[ApiController]
+public class AppUsersController : ControllerBase
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class AppUsersController : ControllerBase
+    private readonly IAppUsersRepo _AppUsersRepo;
+
+    public AppUsersController(IAppUsersRepo AppUsersRepo)
     {
-        private readonly ESawabContext _context;
+        _AppUsersRepo = AppUsersRepo;
+    }
 
-        public AppUsersController(ESawabContext context)
+    [Route("GetAllUsers")]
+    [HttpGet]
+    public async Task<ActionResult<List<AppUsers>>> GetAllUsers()
+    {
+        try
         {
-            _context = context;
+            return await _AppUsersRepo.GetAll().ToListAsync();
         }
-
-        // GET: api/AppUsers
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<AppUsers>>> GetAppUsers()
+        catch (Exception ex)
         {
-            return await _context.AppUsers.ToListAsync();
-        }
-
-        // GET: api/AppUsers/5
-        [HttpGet("{id}")]
-        public async Task<ActionResult<AppUsers>> GetAppUsers(int id)
-        {
-            var appUsers = await _context.AppUsers.FindAsync(id);
-
-            if (appUsers == null)
-            {
-                return NotFound();
-            }
-
-            return appUsers;
-        }
-
-        // PUT: api/AppUsers/5
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-        [HttpPut("{id}")]
-        public async Task<IActionResult> PutAppUsers(int id, AppUsers appUsers)
-        {
-            if (id != appUsers.Id)
-            {
-                return BadRequest();
-            }
-
-            _context.Entry(appUsers).State = EntityState.Modified;
-
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!AppUsersExists(id))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-
-            return NoContent();
-        }
-
-        // POST: api/AppUsers
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-        [HttpPost]
-        public async Task<ActionResult<AppUsers>> PostAppUsers(AppUsers appUsers)
-        {
-            _context.AppUsers.Add(appUsers);
-            await _context.SaveChangesAsync();
-
-            return CreatedAtAction("GetAppUsers", new { id = appUsers.Id }, appUsers);
-        }
-
-        // DELETE: api/AppUsers/5
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteAppUsers(int id)
-        {
-            var appUsers = await _context.AppUsers.FindAsync(id);
-            if (appUsers == null)
-            {
-                return NotFound();
-            }
-
-            _context.AppUsers.Remove(appUsers);
-            await _context.SaveChangesAsync();
-
-            return NoContent();
-        }
-
-        private bool AppUsersExists(int id)
-        {
-            return _context.AppUsers.Any(e => e.Id == id);
+            APILogger.WriteLog(ex);
+            return new List<AppUsers>();
         }
     }
+
+    [HttpGet("GetAppUsersById")]
+    public async Task<ActionResult<AppUsers>> GetAppUsersById(int id)
+    {
+        try
+        {
+            return await _AppUsersRepo.GetById(id) ?? new AppUsers();
+        }
+        catch (Exception ex)
+        {
+            APILogger.WriteLog(ex);
+            return new AppUsers();
+        }
+    }
+
+
+    [HttpPost("Create")]
+    public async Task<ActionResult<AppUsers>> Create(AppUsers appUsers)
+    {
+        try
+        {
+            if (appUsers == null)
+            {
+                return Problem("Entity set 'PTSContext.AppUsers'  is null.");
+            }
+
+            await _AppUsersRepo.Create(appUsers);
+
+            return CreatedAtAction("GetAppUsersById", new { id = appUsers.Id }, appUsers);
+        }
+        catch (Exception ex)
+        {
+            APILogger.WriteLog(ex);
+            return new AppUsers();
+        }
+    }
+
+    [HttpPost("Update")]
+    public async Task<ActionResult<AppUsers>> Update(AppUsers appUsers)
+    {
+        try
+        {
+            if (appUsers == null)
+            {
+                return Problem("Entity set 'PTSContext.AppUsers'  is null.");
+            }
+
+            await _AppUsersRepo.Update(appUsers);
+
+            return CreatedAtAction("GetAppUsersById", new { id = appUsers.Id }, appUsers);
+        }
+        catch (Exception ex) { APILogger.WriteLog(ex); return new AppUsers(); }
+    }
+
+    //[HttpGet("IsUserDuplicate")]
+    //public ActionResult<bool> IsUserDuplicate(string UserCode)
+    //{
+    //    try
+    //    {
+    //        return _AppUsersRepo.IsUserDuplicate(UserCode);
+    //    }
+    //    catch (Exception ex) { APILogger.WriteLog(ex); return false; }
+    //}
+
+    [HttpGet("GetAllActiveUsers")]
+    public async Task<ActionResult<List<AppUsers>>> GetAllActiveUsers()
+    {
+        try
+        {
+            return await _AppUsersRepo.GetAllActiveUsers() ?? new List<AppUsers>();
+        }
+        catch (Exception ex)
+        {
+            APILogger.WriteLog(ex);
+            return new List<AppUsers>();
+        }
+    }
+
+    //[HttpPost("ValidateLogin")]
+    //public async Task<ActionResult<AppUsers>> ValidateLogin(AppUsers UserDetails)
+    //{
+    //    try
+    //    {
+    //        if (UserDetails == null || string.IsNullOrEmpty(UserDetails.UserName) || string.IsNullOrEmpty(UserDetails.Password))
+    //            return Problem("Please provide Usercode & Password both");
+
+    //        return await _AppUsersRepo.ValidateLogin(UserDetails);
+    //    }
+    //    catch (Exception ex) { APILogger.WriteLog(ex); return new AppUsers(); }
+    //}
+    
+    // PUT: api/AppUsers/5
+    //[HttpPut("{id}")]
+    //public async Task<IActionResult> PutAppUsers(int id, AppUsers AppUsers)
+    //{
+    //    if (id != AppUsers.Id)
+    //    {
+    //        return BadRequest();
+    //    }
+
+    //    _context.Entry(AppUsers).State = EntityState.Modified;
+
+    //    try
+    //    {
+    //        await _context.SaveChangesAsync();
+    //    }
+    //    catch (DbUpdateConcurrencyException)
+    //    {
+    //        if (!AppUsersExists(id))
+    //        {
+    //            return NotFound();
+    //        }
+    //        else
+    //        {
+    //            throw;
+    //        }
+    //    }
+
+    //    return NoContent();
+    //}
+
+    // DELETE: api/AppUsers/5
+    //[HttpDelete("{id}")]
+    //public async Task<IActionResult> DeleteAppUsers(int id)
+    //{
+    //    if (_context.AppUsers == null)
+    //    {
+    //        return NotFound();
+    //    }
+    //    var AppUsers = await _context.AppUsers.FindAsync(id);
+    //    if (AppUsers == null)
+    //    {
+    //        return NotFound();
+    //    }
+
+    //    _context.AppUsers.Remove(AppUsers);
+    //    await _context.SaveChangesAsync();
+
+    //    return NoContent();
+    //}
+
+    //private bool AppUsersExists(int id)
+    //{
+    //    return (_context.AppUsers?.Any(e => e.Id == id)).GetValueOrDefault();
+    //}
+
 }

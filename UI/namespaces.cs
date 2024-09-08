@@ -1,0 +1,12 @@
+﻿global using Models;
+global using System.Net.Http.Json;
+global using System.Security.Cryptography;
+global using System.Text;
+global using UI.Data;
+global using UI.Repositories;
+global using System.Security.Claims;
+global using System.Text.Json;
+global using Blazored.LocalStorage;
+global using Microsoft.AspNetCore.Components.Authorization;
+global using UI.Authentication;
+global using Microsoft.AspNetCore.Components;
