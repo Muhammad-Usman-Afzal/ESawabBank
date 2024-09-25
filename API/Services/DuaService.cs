@@ -5,11 +5,11 @@ using System.Text;
 
 namespace API.Services
 {
-    public class Duaervice : BaseService<Dua>, IDuaRepository
+    public class DuaService : BaseService<Dua>, IDuaRepository
     {
         private readonly IBaseRepository<Dua> _ibaseRepository;
 
-        public Duaervice(ESawabContext cmsContext, IBaseRepository<Dua> ibaseRepository)
+        public DuaService(ESawabContext cmsContext, IBaseRepository<Dua> ibaseRepository)
             : base(cmsContext)
         {
             _ibaseRepository = ibaseRepository;

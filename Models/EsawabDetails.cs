@@ -9,31 +9,9 @@ namespace Models
     public class EsawabDetails : BaseEntity
     {
         public string Name { get; set; }
-        public Category Category { get; set; }
-        public SubCategory SubCategory { get; set; }
+        public int SubCatId { get; set; }
+        public EsawabSubCategory SubCat { get; set; }
+        public int CatId { get; set; }
+        public EsawabCategory Cat { get; set; }
     }
-
-    public enum Category
-    {
-        Quran=1,
-        Wazaif,
-        SilsilaAsbaq
-    }
-    public enum SubCategory
-    {
-        Quran = 1,
-        Para,
-        Surah,
-        Rukoo,
-        Manzil,
-        Kalma,
-        Durood,
-        Ayat,
-        Dua,
-        Naqshbandia,
-        Chishtia,
-        Qadria,
-        Soharwardia
-    }
-
 }

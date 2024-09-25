@@ -34,6 +34,38 @@ namespace UI
             {
                 client.BaseAddress = new Uri(APIBaseUrl);
             });
+            builder.Services.AddHttpClient<IDuaRepoUI, DuaServiceUI>(client =>
+            {
+                client.BaseAddress = new Uri(APIBaseUrl);
+            });
+            builder.Services.AddHttpClient<IEsawabDetailsRepoUI, EsawabDetailsServiceUI>(client =>
+            {
+                client.BaseAddress = new Uri(APIBaseUrl);
+            });
+            builder.Services.AddHttpClient<IEssaleSawabRepoUI, EssaleSawabServiceUI>(client =>
+            {
+                client.BaseAddress = new Uri(APIBaseUrl);
+            });
+            builder.Services.AddHttpClient<ILawahikeenRepoUI, LawahikeenServiceUI>(client =>
+            {
+                client.BaseAddress = new Uri(APIBaseUrl);
+            });
+            builder.Services.AddHttpClient<ISawabRequestRepoUI, SawabRequestServiceUI>(client =>
+            {
+                client.BaseAddress = new Uri(APIBaseUrl);
+            });
+            builder.Services.AddHttpClient<IUserTaskRepoUI, UserTaskServiceUI>(client =>
+            {
+                client.BaseAddress = new Uri(APIBaseUrl);
+            });
+            builder.Services.AddHttpClient<IEsawabCategoryRepoUI, EsawabCategoryServiceUI>(client =>
+            {
+                client.BaseAddress = new Uri(APIBaseUrl);
+            });
+            builder.Services.AddHttpClient<IEsawabSubCategoryRepoUI, EsawabSubCategoryServiceUI>(client =>
+            {
+                client.BaseAddress = new Uri(APIBaseUrl);
+            });
 
 #if DEBUG
             builder.Services.AddBlazorWebViewDeveloperTools();

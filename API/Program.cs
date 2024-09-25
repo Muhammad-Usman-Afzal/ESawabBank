@@ -9,6 +9,14 @@ builder.Services.AddDbContext<ESawabContext>(options =>
 // Add services to the container.
 builder.Services.AddScoped(typeof(IBaseRepository<>), typeof(BaseService<>));
 builder.Services.AddScoped<IAppUsersRepo, AppUsersService>();
+builder.Services.AddScoped<ISawabRequestRepository, SawabRequetService>();
+builder.Services.AddScoped<IEsawabDetailsRepository, EsawabDetailService>();
+builder.Services.AddScoped<IEssaleSawabRepository, EssaleSawabService>();
+builder.Services.AddScoped<IDuaRepository, DuaService>();
+builder.Services.AddScoped<IUserTaskRepository, UserTaskService>();
+builder.Services.AddScoped<ILawahikeenRepository, LawahikeenService>();
+builder.Services.AddScoped<IEsawabCategoryRepository, EsawabCategoryService>();
+builder.Services.AddScoped<IEsawabSubCategoryRepository, EsawabSubCategoryService>();
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

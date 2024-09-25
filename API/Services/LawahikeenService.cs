@@ -5,11 +5,11 @@ using System.Text;
 
 namespace API.Services
 {
-    public class Lawahikeenervice : BaseService<Lawahikeen>, ILawahikeenRepository
+    public class LawahikeenService : BaseService<Lawahikeen>, ILawahikeenRepository
     {
         private readonly IBaseRepository<Lawahikeen> _ibaseRepository;
 
-        public Lawahikeenervice(ESawabContext cmsContext, IBaseRepository<Lawahikeen> ibaseRepository)
+        public LawahikeenService(ESawabContext cmsContext, IBaseRepository<Lawahikeen> ibaseRepository)
             : base(cmsContext)
         {
             _ibaseRepository = ibaseRepository;

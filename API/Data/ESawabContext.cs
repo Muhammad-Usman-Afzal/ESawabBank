@@ -29,12 +29,19 @@ namespace API.Data
             modelBuilder.Entity<EssaleSawab>().Navigation(x => x.Esawab).AutoInclude();
             modelBuilder.Entity<EssaleSawab>().Navigation(x => x.CreatedBy).AutoInclude();
 
+            modelBuilder.Entity<EsawabSubCategory>().Navigation(x => x.Cat).AutoInclude();
+            
+            modelBuilder.Entity<EsawabDetails>().Navigation(x => x.Cat).AutoInclude();
+            modelBuilder.Entity<EsawabDetails>().Navigation(x => x.SubCat).AutoInclude();
+
 
         }
 
         public DbSet<Models.AppUsers> AppUsers { get; set; } = default!;
         public DbSet<Models.Dua> Dua { get; set; } = default!;
         public DbSet<Models.EsawabDetails> EsawabDetails { get; set; } = default!;
+        public DbSet<Models.EsawabCategory> EsawabCategories { get; set; } = default!;
+        public DbSet<Models.EsawabSubCategory> EsawabSubCategories { get; set; } = default!;
         public DbSet<Models.EssaleSawab> EssaleSawab{ get; set; } = default!;
         public DbSet<Models.Lawahikeen> Lawahikeen { get; set; } = default!;
         public DbSet<Models.SawabRequest> SawabRequest { get; set; } = default!;

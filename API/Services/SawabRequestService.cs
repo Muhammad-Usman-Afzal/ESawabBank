@@ -5,11 +5,11 @@ using System.Text;
 
 namespace API.Services
 {
-    public class SawabRequestervice : BaseService<SawabRequest>, ISawabRequestRepository
+    public class SawabRequetService : BaseService<SawabRequest>, ISawabRequestRepository
     {
         private readonly IBaseRepository<SawabRequest> _ibaseRepository;
 
-        public SawabRequestervice(ESawabContext cmsContext, IBaseRepository<SawabRequest> ibaseRepository)
+        public SawabRequetService(ESawabContext cmsContext, IBaseRepository<SawabRequest> ibaseRepository)
             : base(cmsContext)
         {
             _ibaseRepository = ibaseRepository;

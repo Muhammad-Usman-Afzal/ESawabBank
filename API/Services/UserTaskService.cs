@@ -5,11 +5,11 @@ using System.Text;
 
 namespace API.Services
 {
-    public class UserTaskervice : BaseService<UserTask>, IUserTaskRepository
+    public class UserTaskService : BaseService<UserTask>, IUserTaskRepository
     {
         private readonly IBaseRepository<UserTask> _ibaseRepository;
 
-        public UserTaskervice(ESawabContext cmsContext, IBaseRepository<UserTask> ibaseRepository)
+        public UserTaskService(ESawabContext cmsContext, IBaseRepository<UserTask> ibaseRepository)
             : base(cmsContext)
         {
             _ibaseRepository = ibaseRepository;
