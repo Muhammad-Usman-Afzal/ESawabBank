@@ -27,14 +27,15 @@
     }
 
 .home-container {
-    height: 62%;
+    /*height: 62%;*/
+    height: 430px;
     width: 100vw;
     background-color: white;
     border-radius: 30px 30px 0 0;
     position: fixed;
     justify-content: center;
     align-items: center;
-    top: 38%;
+    top: 42%;
     scrollbar-width: none;
     left: 0;
     right: 0;

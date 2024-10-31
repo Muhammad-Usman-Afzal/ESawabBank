@@ -5,11 +5,16 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    margin-left: 50px;
-    margin-right:30px;
+    margin: 10px 0px 0px 0px;
+    /*margin-left: 50px;
+    margin-right: 30px;*/
+    padding-left: 30px;
+    padding-right: 30px;
     overflow: hidden;
-    
-
+    background-color: #8fc9f32e;
+    border-radius: 10px;
+    box-shadow: rgb(184 223 235) 0px 10px 35px -20px;
+    height: 70px;
 }
 
     .header .avatar {

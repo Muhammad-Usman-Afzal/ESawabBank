@@ -12,6 +12,10 @@
         color: #F6AF58 /* Adjust spacing between the button and the label */
     }
 
+    .Topheader {
+        background-color: #26A69A;
+    }
+
 </style>
 
 <MudThemeProvider Theme="@MyCustomTheme" />
@@ -30,24 +34,31 @@
 
     <MudGrid Justify="Justify.Center">
         <MudItem xs="12">
+            @* Page Header *@
             <MudGrid Justify="Justify.Center">
-                <div class="header">
-                    <div class="avatar">
-                        <MudButton OnClick="@(() => OpenDrawer(Anchor.Start))">
-
-                            <MudAvatar Color="Color.Secondary">M</MudAvatar>
-                        </MudButton>
-                        <h6 Style="font-size:18px; font-weight:normal;margin-top:10px"> Assalamualikum <span style="font-size:14px; font-weight:lighter;"> <br />Welcome Back</span></h6>
+                <MudItem xs="12">
+                    <div class="header">
+                        <div class="avatar">
+                            <MudButton OnClick="@(() => OpenDrawer(Anchor.Start))">
+                                <MudAvatar Color="Color.Secondary">M</MudAvatar>
+                            </MudButton>
+                            @* <h6 Style="font-size:18px; font-weight:normal;margin-top:10px"> Assalamualikum <span style="font-size:14px; font-weight:lighter;"> <br />Welcome Back</span></h6> *@
+                            <MudGrid Justify="Justify.Center">
+                                <MudItem>
+                                    <MudText Typo="Typo.h6">E-Sawab Bank</MudText>
+                                </MudItem>
+                            </MudGrid>
+                        </div>
+                        <MudIconButton Icon="@Icons.Material.Filled.Notifications" OnClick="NavigateToNoti" Color="Color.Secondary" Size="Size.Small"></MudIconButton>
                     </div>
-                    <MudIconButton Icon="@Icons.Material.Filled.Notifications" OnClick="NavigateToNoti" Color="Color.Secondary" Size="Size.Small"></MudIconButton>
-                </div>
+                </MudItem>
             </MudGrid>
 
             <MudMainContent>
                 @Body
             </MudMainContent>
 
-
+            @* Page Footer *@
             <MudGrid Justify="Justify.Center">
                 <MudItem xs="12">
 
@@ -78,7 +89,6 @@
             </MudGrid>
 
         </MudItem>
-
     </MudGrid>
     <MudDrawer @bind-Open="@_open" Anchor="@_anchor" Style="padding-top:3vh" Elevation="1" Variant="@DrawerVariant.Temporary" Width="100vw" Height="100vh" Color="Color.Primary" OverlayAutoClose="@_overlayAutoClose">
         <MudDrawerHeader>
@@ -145,28 +155,28 @@
         _open = true;
         _anchor = anchor;
     }
-    
-        IList<IBrowserFile> _files = new List<IBrowserFile>();
-        private string imageSrc = "images/profile.png"; // Default avatar image path
 
-        private async Task UploadFiles(IBrowserFile file)
-        {
-            _files.Add(file);
+    IList<IBrowserFile> _files = new List<IBrowserFile>();
+    private string imageSrc = "images/profile.png"; // Default avatar image path
 
-            // Read the image file and convert it to a base64 string to display in the image source
-            var buffer = new byte[file.Size];
-            await file.OpenReadStream().ReadAsync(buffer);
-            imageSrc = $"data:image/png;base64,{Convert.ToBase64String(buffer)}";
+    private async Task UploadFiles(IBrowserFile file)
+    {
+        _files.Add(file);
 
-            // TODO: upload the files to the server
-        }
+        // Read the image file and convert it to a base64 string to display in the image source
+        var buffer = new byte[file.Size];
+        await file.OpenReadStream().ReadAsync(buffer);
+        imageSrc = $"data:image/png;base64,{Convert.ToBase64String(buffer)}";
+
+        // TODO: upload the files to the server
+    }
 
 
 
     private string CurrentUrl => NavigationManager.Uri;
 
     private bool IsActive(string path) => CurrentUrl.Contains(path, StringComparison.OrdinalIgnoreCase);
-    
+
 
 
 

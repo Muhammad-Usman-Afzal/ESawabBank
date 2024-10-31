@@ -66,82 +66,22 @@
                 <MudItem xs="12">
                     <MudGrid Justify="Justify.Center">
                         <MudItem xs="12" Style="margin:20px; margin-bottom:20%;">
-                            <MudItem xs="12">
+                            <MudText Align="Align.Center" Class="Main-heading">My Dua</MudText>
 
-                                <MudText Align="Align.Center" Class="Main-heading">My Dua</MudText>
-                            </MudItem>
-                            <MudItem xs="12" Style="margin-top:20px">
-                                <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
-                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-
-                                          border-radius: 10px;
+                            @foreach(var Dua in dualist)
+                            {
+                            <MudExpansionPanel Text="@Dua.DuaSubject" Style="background-color: #5D8082; box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);                                          border-radius: 10px;
                                           color:white;
                                           padding:5px"
-                                                   MaxHeight="150">
-                                    Panel One Content
-                                </MudExpansionPanel>
-                            </MudItem>
-                            <MudItem xs="12" Style="margin-top:20px">
-                                <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
-                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-
-                                          border-radius: 10px;
-                                          color:white;
-                                          padding:5px"
-                                                   MaxHeight="150">
-                                    Panel One Content
-                                </MudExpansionPanel>
-                            </MudItem>
-                            <MudItem xs="12" Style="margin-top:20px">
-                                <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
-                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-
-                                          border-radius: 10px;
-                                          color:white;
-                                          padding:5px"
-                                                   MaxHeight="150">
-                                    Panel One Content
-                                </MudExpansionPanel>
-                            </MudItem>
-                            <MudItem xs="12" Style="margin-top:20px">
-                                <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
-                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-
-                                          border-radius: 10px;
-                                          color:white;
-                                          padding:5px"
-                                                   MaxHeight="150">
-                                    Panel One Content
-                                </MudExpansionPanel>
-                            </MudItem>
-                            <MudItem xs="12" Style="margin-top:20px">
-                                <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
-                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-
-                                          border-radius: 10px;
-                                          color:white;
-                                          padding:5px"
-                                                   MaxHeight="150">
-                                    Panel One Content
-                                </MudExpansionPanel>
-                            </MudItem>
-                            <MudItem xs="12" Style="margin-top:20px">
-                                <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
-                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-
-                                          border-radius: 10px;
-                                          color:white;
-                                          padding:5px"
-                                                   MaxHeight="150">
-                                    Panel One Content
-                                </MudExpansionPanel>
-                            </MudItem>
+                                               MaxHeight="150">
+                                @Dua.DuaDetails
+                            </MudExpansionPanel>
+                            }
 
 
+                            @* <MudItem xs="12" Style="margin-top:20px">
+                            </MudItem> *@
                         </MudItem>
-
-
-
                     </MudGrid>
 
                 </MudItem>
