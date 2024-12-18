@@ -17,45 +17,36 @@
 
 
                     <MudItem xs="12" Style="margin-top:20px">
-                        <MudSelect Margin="Margin.Dense" T="string" Label="Popups Of Request" Variant="Variant.Text"
+                        <MudSelect Margin="Margin.Dense" T="string" Placeholder="Popups Of Request" Variant="Variant.Text"
                                    Style="background-color: #5D8082;
                                          color:white;
                                           box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
                                           border-radius: 5px;
                                           padding:5px">
-                            <MudSelectItem Value="@("Tyrannosaur")" />
-                            <MudSelectItem Value="@("Triceratops")" />
-                            <MudSelectItem Value="@("Henon Rex")" />
+                            <MudSelectItem Value="@("Death Ceremony")" />
+                            <MudSelectItem Value="@("Soyam fatiha")" />
+                            <MudSelectItem Value="@("40th day Fatiha")" />
+                            <MudSelectItem Value="@("Anniversary")" />
                         </MudSelect>
 
                     </MudItem>
 
 
                     <MudItem xs="12" Style="margin-top:20px">
-                        <MudTextField ShrinkLabel
-                                      Style="background-color: #5D8082;
-                                      box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-
-                                      border-radius: 5px;
-                                      color:white;
-                                      padding:5px"
-                                      @bind-Value="MarhoomName" Label="Marhoom Name" Variant="Variant.Text"></MudTextField>
-
+                        <MudTextField Style="background-color: #5D8082; box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);border-radius: 5px;
+                                      color:white; padding:5px" T="string"
+                                       @bind-Value="MarhoomName" Placeholder="Marhoom Name" Variant="Variant.Text"></MudTextField>
                     </MudItem>
-                    <MudItem xs="12" Style="margin-top:20px">
-                        <MudTextField ShrinkLabel
-                                      Style="background-color: #5D8082;
-                                      box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
 
-                                      border-radius: 5px;
-                                      color:white;
-                                      padding:5px"
-                                      @bind-Value="Relation" Label="Relation" Variant="Variant.Text"></MudTextField>
+                    <MudItem xs="12" Style="margin-top:20px">
+                        <MudTextField Style="background-color: #5D8082; box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2); border-radius: 5px;
+                                      color:white; padding:5px" T="string"
+                                      @bind-Value="Relation" Placeholder="Relation" Variant="Variant.Text"></MudTextField>
 
                     </MudItem>
                     <MudItem xs="12" Style="margin-top:20px">
                         
-                        <MudDatePicker Label="Date Of Event" @bind-Date="_date" Style="background-color: #5D8082;
+                        <MudDatePicker Placeholder="Date Of Event" @bind-Date="_date" Style="background-color: #5D8082;
                                       box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
                                       border-radius: 5px;
                                       color:white;

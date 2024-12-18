@@ -14,7 +14,8 @@
                 <MudIconButton OnClick="back" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small"></MudIconButton>
             </MudItem>
             <MudItem xs="8">
-                <MudText Align="Align.Center" Class="MudText-heading">Login</MudText>
+                @* Class="MudText-heading" *@
+                <MudText Align="Align.Center" Color="Color.Secondary" Typo="Typo.h2">Login</MudText>
             </MudItem>
             <MudItem xs="2"> </MudItem>
         </MudGrid>
@@ -26,21 +27,23 @@
                     <MudGrid Justify="Justify.Center">
 
                         <MudItem xs="10">
-                            <h6>Welcome</h6>
-                            <p class="text-start">Lorem ipsum dolor sit amet, consectetur adipiscing elit,sed do eiusmod tempor .</p>
-
+                            <h6>Welcome to ESawab Bank</h6>
+                            <p class="text-start">Join us in sending rewards (Sawab) to your loved ones and building a legacy of blessings.</p>
+                            <b>
+                                Login to begin your journey.
+                            </b>
                         </MudItem>
+                        <br />
                     </MudGrid>
-                    <MudGrid Justify="Justify.Center">
+                    <MudGrid Justify="Justify.Center" Style="margin-top:10px">
                         <MudItem xs="10">
                             <MudTextField ShrinkLabel
                                           Style="background-color: #5D8082;
                                       box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-
                                       border-radius: 5px;
                                       color:white;
                                       padding:5px"
-                                          @bind-Value="TextValue" Label="Email or Mobile Number" Variant="Variant.Text"></MudTextField>
+                                           @bind-Value="TextValue" Label="Email or Mobile Number" Variant="Variant.Text" Text="Aamir Saifi"></MudTextField>
 
                         </MudItem>
                         <MudItem xs="10">
@@ -51,7 +54,7 @@
                                       color:white;
                                       padding:5px"
                                           @bind-Value="password" Label="Password" Variant="Variant.Text"
-                                          InputType="@PasswordInput" Adornment="Adornment.End" AdornmentIcon="@PasswordInputIcon" OnAdornmentClick="ButtonTestclick" AdornmentAriaLabel="Show Password"></MudTextField>
+                                           InputType="@PasswordInput" Adornment="Adornment.End" AdornmentIcon="@PasswordInputIcon" OnAdornmentClick="ButtonTestclick" AdornmentAriaLabel="Show Password" Text="12345678"></MudTextField>
 
                         </MudItem>
 

@@ -7,55 +7,56 @@
     <MudGrid Justify="Justify.Center">
         <MudItem xs="12">
             #<!-- #Carousal -->
-            <MudGrid Justify="Justify.Center">
-                <MudItem xs="12" Style="margin:20px; margin-top:-5%">
-                    <MudCarousel Class="mud-width-full CustomCarousal" Style="" TData="object" AutoCycle="true" ShowArrows="false" ShowBullets="false">
-                        <MudCarouselItem Color="@Color.Secondary" Transition="Transition.Slide">
-                            <div style="height:100%;" class="carousal-first">
-                                <MudCard Class="Card">
+            @* <MudGrid Justify="Justify.Center">
+            <MudItem xs="12" Style="margin:20px; margin-top:-5%">
+            <MudCarousel Class="mud-width-full CustomCarousal" Style="" TData="object" AutoCycle="true" ShowArrows="false" ShowBullets="false">
+            <MudCarouselItem Color="@Color.Secondary" Transition="Transition.Slide">
+            <div style="height:100%;" class="carousal-first">
+            <MudCard Class="Card">
 
 
-                                    <MudCardContent>
-                                        <MudText Typo="Typo.h2" Class="Card-Number" Align="Align.Center">
-                                            0 <MudText Class="Card-Text">
-                                                Total
-                                            </MudText>
-                                        </MudText>
-                                    </MudCardContent>
-                                </MudCard>
-                                <MudCard Class="Card">
-                                    <MudCardContent>
-                                        <MudText Typo="Typo.h2" Class="Card-Number" Align="Align.Center">
-                                            0 <MudText Class="Card-Text">
-                                                Remaining
-                                            </MudText>
-                                        </MudText>
-                                    </MudCardContent>
+            <MudCardContent>
+            <MudText Typo="Typo.h2" Class="Card-Number" Align="Align.Center">
+            0 <MudText Class="Card-Text">
+            Total
+            </MudText>
+            </MudText>
+            </MudCardContent>
+            </MudCard>
+            <MudCard Class="Card">
+            <MudCardContent>
+            <MudText Typo="Typo.h2" Class="Card-Number" Align="Align.Center">
+            0 <MudText Class="Card-Text">
+            Remaining
+            </MudText>
+            </MudText>
+            </MudCardContent>
 
-                                </MudCard>
-                                <MudCard Class="Card">
-                                    <MudCardContent>
-                                        <MudText Typo="Typo.h2" Class="Card-Number" Align="Align.Center">
-                                            0
-                                            <MudText Class="Card-Text" Align="Align.Center">
-                                                Completed
-                                            </MudText>
-                                        </MudText>
-                                    </MudCardContent>
+            </MudCard>
+            <MudCard Class="Card">
+            <MudCardContent>
+            <MudText Typo="Typo.h2" Class="Card-Number" Align="Align.Center">
+            0
+            <MudText Class="Card-Text" Align="Align.Center">
+            Completed
+            </MudText>
+            </MudText>
+            </MudCardContent>
 
-                                </MudCard>
-                            </div>
-                        </MudCarouselItem>
+            </MudCard>
+            </div>
+            </MudCarouselItem>
 
-                    </MudCarousel>
-                </MudItem>
+            </MudCarousel>
+            </MudItem>
 
-
-
-            </MudGrid>
+            margin-right:20px;
+            color: #5D8082;width:100%;margin-top:-3%;
+            Class="App-btn"
+            </MudGrid> *@
             <MudGrid Justify="Justify.FlexEnd">
-                <MudItem xs="5" Style="margin-right:20px;">
-                    <MudButton Style="color: #5D8082;width:100%;margin-top:-3%; " Class="App-btn" OnClick="NavigateToAddform" Variant="Variant.Filled" Color="Color.Secondary">
+                <MudItem xs="5" Style="">
+                    <MudButton Style="top:-64px" OnClick="NavigateToAddform" Variant="Variant.Filled" Color="Color.Secondary">
                         Add task
                     </MudButton>
 
@@ -72,73 +73,122 @@
 
                                     <MudText Align="Align.Center" Class="Main-heading">Todo List (wazaif)</MudText>
                                 </MudItem>
+
                                 <MudItem xs="12" Style="margin-top:20px">
-                                    <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
-                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-
-                                          border-radius: 10px;
-                                          color:white;
-                                          padding:5px"
-                                         MaxHeight="150" >
-                                        Panel One Content
-                                    </MudExpansionPanel>
-                                </MudItem>
-                                 <MudItem xs="12" Style="margin-top:20px">
-                                    <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
-                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-
-                                          border-radius: 10px;
-                                          color:white;
-                                          padding:5px"
+                                    <MudExpansionPanel Text="Nafiasbat" Style="background-color: #5D8082;
+                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2); border-radius: 10px; color:white; padding:5px"
                                                        MaxHeight="150">
-                                        Panel One Content
+                                        <MudGrid>
+                                            <MudItem xs="4">
+                                                Detail :
+                                            </MudItem>
+                                            <MudItem xs="8">
+                                                have to do 10,000 Nafiasbat daily
+                                            </MudItem>
+                                        </MudGrid>
+                                        <MudGrid>
+                                            <MudItem xs="4">
+                                                Time :
+                                            </MudItem>
+                                            <MudItem xs="8">
+                                                10:00 PM
+                                            </MudItem>
+                                        </MudGrid>
+                                        <MudGrid>
+                                            <MudItem xs="4">
+                                                Frequency :
+                                            </MudItem>
+                                            <MudItem xs="8">
+                                                Daily
+                                            </MudItem>
+                                        </MudGrid>
                                     </MudExpansionPanel>
                                 </MudItem>
+
                                 <MudItem xs="12" Style="margin-top:20px">
-                                    <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
-                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
+                                    <MudExpansionPanel Text="Nafiasbat" Style="background-color: #5D8082;
+                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2); border-radius: 10px; color:white; padding:5px"
+                                                       MaxHeight="350">
+                                        <MudGrid>
+                                            <MudItem xs="12">
+                                                <MudTextField T="string" Style="color:white" Label="Title" ReadOnly="true" Variant="Variant.Text" Margin="Margin.Dense"></MudTextField>
+                                                <MudTextField T="string" Style="color:white" Label="Description" ReadOnly="true" Variant="Variant.Text" Margin="Margin.Dense"></MudTextField>
 
-                                          border-radius: 10px;
-                                          color:white;
-                                          padding:5px"
-                                                       MaxHeight="150">
-                                        Panel One Content
+                                                <MudGrid Justify="Justify.SpaceBetween" Style="align-items:center;">
+                                                    <MudItem xs="6">
+                                                        <MudTextField T="string" Style="color:white" ReadOnly="true" Label="Time" Variant="Variant.Text" Margin="Margin.Dense"></MudTextField>
+                                                    </MudItem>
+                                                    <MudItem xs="6">
+                                                        <MudTextField T="string" Style="color:white" ReadOnly="true" Label="Frequency" Variant="Variant.Text" Margin="Margin.Dense"></MudTextField>
+                                                    </MudItem>
+                                                </MudGrid>
+                                                <MudGrid Justify="Justify.SpaceBetween">
+
+                                                    <MudItem xs="12" Style="margin:20px;">
+                                                        <div class="Days">
+                                                            <div class="checkbox-container">
+                                                                <input type="checkbox" id="Monday" class="custom-checkbox" />
+                                                                <label for="Monday" class="custom-label">
+                                                                    <div class="avatar unchecked-avatar">M</div>
+                                                                    <div class="avatar checked-avatar">M</div>
+                                                                </label>
+                                                            </div>
+
+                                                            <div class="checkbox-container">
+
+                                                                <input type="checkbox" id="Tuesday" class="custom-checkbox" />
+                                                                <label for="Tuesday" class="custom-label">
+                                                                    <div class="avatar unchecked-avatar">T</div>
+                                                                    <div class="avatar checked-avatar">T</div>
+                                                                </label>
+                                                            </div>
+
+                                                            <div class="checkbox-container">
+                                                                <input type="checkbox" id="Wednesday" class="custom-checkbox" />
+                                                                <label for="Wednesday" class="custom-label">
+                                                                    <div class="avatar unchecked-avatar">W</div>
+                                                                    <div class="avatar checked-avatar">W</div>
+                                                                </label>
+                                                            </div>
+
+                                                            <div class="checkbox-container">
+                                                                <input type="checkbox" id="Thursday" class="custom-checkbox" />
+                                                                <label for="Thursday" class="custom-label">
+                                                                    <div class="avatar unchecked-avatar">T</div>
+                                                                    <div class="avatar checked-avatar">T</div>
+                                                                </label>
+                                                            </div>
+
+                                                            <div class="checkbox-container">
+                                                                <input type="checkbox" id="Friday" class="custom-checkbox" />
+                                                                <label for="Friday" class="custom-label">
+                                                                    <div class="avatar unchecked-avatar">F</div>
+                                                                    <div class="avatar checked-avatar">F</div>
+                                                                </label>
+                                                            </div>
+
+                                                            <div class="checkbox-container">
+                                                                <input type="checkbox" id="Saturday" class="custom-checkbox" />
+                                                                <label for="Saturday" class="custom-label">
+                                                                    <div class="avatar unchecked-avatar">S</div>
+                                                                    <div class="avatar checked-avatar">S</div>
+                                                                </label>
+                                                            </div>
+
+                                                            <div class="checkbox-container">
+                                                                <input type="checkbox" id="Sunday" class="custom-checkbox" />
+                                                                <label for="Sunday" class="custom-label">
+                                                                    <div class="avatar unchecked-avatar">S</div>
+                                                                    <div class="avatar checked-avatar">S</div>
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                    </MudItem>
+                                                </MudGrid>
+                                            </MudItem>
+                                        </MudGrid>
                                     </MudExpansionPanel>
                                 </MudItem>
-                                <MudItem xs="12" Style="margin-top:20px">
-                                    <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
-                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-
-                                          border-radius: 10px;
-                                          color:white;
-                                          padding:5px"
-                                                       MaxHeight="150">
-                                        Panel One Content
-                                    </MudExpansionPanel>
-                                </MudItem>
-                                 <MudItem xs="12" Style="margin-top:20px">
-                                    <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
-                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-
-                                          border-radius: 10px;
-                                          color:white;
-                                          padding:5px"
-                                                       MaxHeight="150">
-                                        Panel One Content
-                                    </MudExpansionPanel>
-                                </MudItem>
-                                <MudItem xs="12" Style="margin-top:20px">
-                                    <MudExpansionPanel Text="Remainder Details" Style="background-color: #5D8082;
-                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-
-                                          border-radius: 10px;
-                                          color:white;
-                                          padding:5px"
-                                                       MaxHeight="150">
-                                        Panel One Content
-                                    </MudExpansionPanel>
-                                </MudItem>
-
 
                             </MudItem>
 
