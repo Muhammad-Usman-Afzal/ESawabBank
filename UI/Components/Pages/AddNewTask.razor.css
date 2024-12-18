@@ -23,7 +23,7 @@
 .Days {
     display: flex;
     flex-direction: row; /* Keep the checkboxes in a single row */
-    gap: 50px; /* Adjust the gap between the checkboxes */
+    gap: 45px; /* Adjust the gap between the checkboxes */
 
     margin-top: 20px;
     position: fixed;

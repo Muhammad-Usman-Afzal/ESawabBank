@@ -40,7 +40,7 @@
                     <div class="header">
                         <div class="avatar">
                             <MudButton OnClick="@(() => OpenDrawer(Anchor.Start))">
-                                <MudAvatar Color="Color.Secondary">M</MudAvatar>
+                                <MudAvatar Color="Color.Secondary">A</MudAvatar>
                             </MudButton>
                             @* <h6 Style="font-size:18px; font-weight:normal;margin-top:10px"> Assalamualikum <span style="font-size:14px; font-weight:lighter;"> <br />Welcome Back</span></h6> *@
                             <MudGrid Justify="Justify.Center">
@@ -72,10 +72,13 @@
                             <img src="images/NavIcon/Ereq.png" />
                             <span>Esawab req</span>
                         </a>
-                        <a href="/addesawab" class="icon add ">
+                        <a href="/addesawab">
+                            <MudIconButton Icon="@Icons.Material.Filled.Add" Variant="Variant.Filled" Style="border-radius:24px;" Color="Color.Secondary" Size="Size.Large" />
+                        </a>
+                        @* <a href="/addesawab" class="icon add ">
                             <img src="images/NavIcon/Add.png" />
 
-                        </a>
+                        </a> *@
                         <a href="/task" class="icon @(IsActive("/task") ? "active" : "")">
                             <img src="images/NavIcon/Task.png" />
                             <span>Task</span>
@@ -90,7 +93,7 @@
 
         </MudItem>
     </MudGrid>
-    <MudDrawer @bind-Open="@_open" Anchor="@_anchor" Style="padding-top:3vh" Elevation="1" Variant="@DrawerVariant.Temporary" Width="100vw" Height="100vh" Color="Color.Primary" OverlayAutoClose="@_overlayAutoClose">
+    <MudDrawer @bind-Open="@_open" Anchor="@_anchor" Style="padding-top:3vh" Elevation="1" Variant="@DrawerVariant.Temporary" Width="100vw" Height="120vh" Color="Color.Primary" OverlayAutoClose="@_overlayAutoClose">
         <MudDrawerHeader>
             <MudGrid Justify="Justify.Center">
 
@@ -101,22 +104,22 @@
                     <MudText Align="Align.Center" Class="MudText-heading">My Profile</MudText>
                 </MudItem>
                 <MudItem xs="2"> </MudItem>
+            
                 <MudItem Style="margin-top:-20px;">
                     <MudFileUpload T="IBrowserFile" FilesChanged="UploadFiles">
                         <ActivatorContent>
-                            <MudImage Src="@imageSrc" Alt="Prifile pic" Elevation="25" Style="border-radius:50%;height:120px; width:120px; justify-content:center" />
+                            <MudImage Src="@imageSrc" Alt="Prifile pic" Elevation="25" Style="border-radius:50%;height:100px; width:100px; justify-content:center" />
                         </ActivatorContent>
                     </MudFileUpload>
-
                 </MudItem>
-
+           
                 <MudItem xs="12" Style="margin-top:-20px;">
-                    <MudText Align="Align.Center" Style="font-size: 14px; color:#F6AF58; font-weight:800">Mahnoor</MudText>
+                    <MudText Align="Align.Center" Style="font-size: 14px; color:#F6AF58; font-weight:800">Aamir Saifi</MudText>
                 </MudItem>
-
-
-
             </MudGrid>
+
+
+
         </MudDrawerHeader>
         <NavMenu />
 

@@ -13,7 +13,7 @@
                 <MudIconButton OnClick="back" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small"></MudIconButton>
             </MudItem>
             <MudItem xs="8">
-                <MudText Align="Align.Center"  Style=" font-size:16px; color:#F6AF58; font-weight:800">My Profile</MudText>
+                <MudText Align="Align.Center" Style=" font-size:16px; color:#F6AF58; font-weight:800">My Profile</MudText>
             </MudItem>
             <MudItem xs="2"> </MudItem>
             <MudItem Style="margin-top:-20px;">
@@ -22,35 +22,57 @@
                         <MudImage Src="@imageSrc" Alt="Prifile pic" Elevation="25" Style="border-radius:50%;height:120px; width:120px; justify-content:center" />
                     </ActivatorContent>
                 </MudFileUpload>
-
             </MudItem>
 
             <MudItem xs="12" Style="margin-top:-20px;">
-                <MudText Align="Align.Center" Style="font-size: 14px; color:#F6AF58; font-weight:800">Mahnoor</MudText>
+                <MudText Align="Align.Center" Style="font-size: 14px; color:#F6AF58; font-weight:800">Aamir Saifi</MudText>
             </MudItem>
-
-
-
         </MudGrid>
+
         <MudGrid Justify="Justify.Center">
             <div class="home-container">
 
                 <MudItem xs="12" Style="margin:20px">
                     <MudGrid Justify="Justify.Center">
                         <MudItem xs="12">
-                            <MudText Class="MudText">Name</MudText>
-                            <MudText Class="MudText">Email</MudText>
-                            <MudText Class="MudText">Mobile Number</MudText>
-                            <MudText Class="MudText">date of Birth</MudText>
+                            <MudGrid>
+                                <MudItem>
+                                    <MudTextField T="string" Placeholder="Name" Text="Aamir Saifi" Variant="Variant.Outlined"></MudTextField>
+
+                                </MudItem>
+                            </MudGrid>
+                            <MudGrid>
+                                <MudItem>
+                                    <MudTextField T="string" Placeholder="Email" Text="saifiaamir@gmial.com" Variant="Variant.Outlined"></MudTextField>
+
+                                </MudItem>
+                            </MudGrid>
+                            <MudGrid>
+                                <MudItem>
+                                    <MudTextField T="string" Placeholder="Mobile Number" Text="03313561234" Variant="Variant.Outlined"></MudTextField>
+
+                                </MudItem>
+                            </MudGrid>
+                            <MudGrid>
+                                <MudItem>
+                                    <MudTextField T="string" Placeholder="Date of Birth" Text="Aamir Saifi" Variant="Variant.Outlined"></MudTextField>
+
+                                </MudItem>
+                            </MudGrid>
                             @if (_showFullDetails)
                             {
-                                <MudText Class="MudText">Country</MudText>
-                                <MudText Class="MudText">City</MudText>
-                                
-                                
+                                <MudGrid>
+                                    <MudItem>
+                                        <MudTextField T="string" Placeholder="Country" Text="Pakistan" Variant="Variant.Outlined"></MudTextField>
+                                    </MudItem>
+                                </MudGrid>
+                                <MudGrid>
+                                    <MudItem>
+                                        <MudTextField T="string" Placeholder="City" Text="Karachi" Variant="Variant.Outlined"></MudTextField>
+                                    </MudItem>
+                                </MudGrid>
                             }
                         </MudItem>
-
                     </MudGrid>
                     <MudGrid Justify="Justify.FlexEnd">
                         <MudItem>
@@ -62,18 +84,19 @@
                         </MudItem>
 
                     </MudGrid>
+
                     <MudDivider Style="margin-top:7px; height:3px;"></MudDivider>
                     <MudGrid Justify="Justify.Center">
                         <MudItem xs="12" Style="margin-top:5px">
-                            <MudSelect Margin="Margin.Dense" T="string" Label="Popups Of Request" Variant="Variant.Text"
+                            <MudSelect Margin="Margin.Dense" T="string" Label="My Recoards" Variant="Variant.Text"
                                        Style="background-color: #5D8082;
                                           box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
                                           border-radius: 10px;
                                           color:white;
                                           padding:5px; ">
-                                <MudSelectItem Value="@("Tyrannosaur")" />
-                                <MudSelectItem Value="@("Triceratops")" />
-                                <MudSelectItem Value="@("Henon Rex")" />
+                                <MudSelectItem Value="@("Essal e Sawab")" />
+                                <MudSelectItem Value="@("Dua Request")" />
+                                <MudSelectItem Value="@("My Relatives")" />
                             </MudSelect>
 
                         </MudItem>
@@ -90,12 +113,10 @@
                             <MudButton Style="border-radius:20px;width:100%;margin-top:5px;font-weight:300; font-size:14px;color:#5D8082;text-transform:initial;"
                                        Variant="Variant.Filled" Color="Color.Secondary">
                                 <MudGrid Justify="Justify.SpaceBetween">
-                                    <MudItem >
-
-                                        <MudText >Relatives</MudText>
+                                    <MudItem>
+                                        <MudText>Relatives</MudText>
                                     </MudItem>
                                     <MudItem>
-
                                         <MudIcon Icon="@Icons.Material.Filled.Add"
                                                  Size="Size.Medium" Color="Color.Tertiary" />
                                     </MudItem>
@@ -112,7 +133,6 @@
                                         <MudText>Dua</MudText>
                                     </MudItem>
                                     <MudItem>
-
                                         <MudIcon Icon="@Icons.Material.Filled.Add"
                                                  Size="Size.Medium" Color="Color.Tertiary" />
                                     </MudItem>

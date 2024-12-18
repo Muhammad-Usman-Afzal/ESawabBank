@@ -19,7 +19,7 @@
                     <MudItem xs="12" Style="margin-top:20px">
 
                         <MudPaper Style="height:180px; background-color:#F6AF58; border-radius:20px;  width:100%; padding:20px" Outlined="true" >
-                            <MudCard Elevation="3" Class="add-Esswab-card" Style="" @onclick="NavigateToSawabCat">
+                            <MudCard Elevation="3" Class="add-Esswab-card" Style="" @onclick="NavigateToTasbih">
                                 <MudImage Src="images/Home/Tasbih.png" Width="80" Height="80" Style="margin-left:20px;"/>
                                 <MudText Typo="Typo.h4" Align="Align.Left" Style="width:100%; margin-left:20px;"> Tasbih </MudText>
 
@@ -41,9 +41,9 @@
                     <MudItem xs="12" Style="margin-top:20px">
 
                         <MudPaper Style="height:180px; background-color:#F6AF58; border-radius:20px;  width:100%; padding:20px" Outlined="true" >
-                            <MudCard Elevation="3" Class="add-Esswab-card" @onclick="NavigateToSawabCat">
-                                <MudImage Src="images/Home/Quran.png" Width="80" Height="80" Style="margin-left:20px;" />
-                                <MudText Typo="Typo.h4" Align="Align.Left" Style="width:100%; margin-left:20px;"> Quran </MudText>
+                            <MudCard Elevation="3" Class="add-Esswab-card" @onclick="NavigateToWazaif">
+                                <MudImage Src="images/Home/Wazaif.png" Width="80" Height="80" Style="margin-left:20px;" />
+                                <MudText Typo="Typo.h4" Align="Align.Left" Style="width:100%; margin-left:20px;"> Wazaif </MudText>
 
                             </MudCard>
                         </MudPaper>
@@ -66,6 +66,16 @@
     private void NavigateToSawabCat()
     {
         Navigation.NavigateTo("/addSawabCategories");
+    }
+
+    private void NavigateToTasbih()
+    {
+        Navigation.NavigateTo("/Tasbeeh");
+    }
+
+    private void NavigateToWazaif()
+    {
+        Navigation.NavigateTo("/addwazaifCategories");
     }
 
 }
