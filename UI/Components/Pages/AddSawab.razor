@@ -10,45 +10,37 @@
 
 
                     <MudItem xs="12">
-
                         <MudText  Align="Align.Center" Class="Main-heading ">Add Essal e Sawab</MudText>
                     </MudItem>
 
+                    <MudGrid Justify="Justify.Center">
+                            <MudItem xs="12">
+                                <div class="card-menue">
+                                    <MudCard Class="Card-with-Image">
+                                        <MudButton Href="Tasbeeh">
+                                            <MudImage Src="images/Home/Tasbih.png" Class="Card-Image" />
+                                        </MudButton>
+                                        <MudText Class="Card-Image-Text">Tasbih</MudText>
+                                    </MudCard>
+                                   
+                                    <MudCard Class="Card-with-Image">
+                                        <MudButton>
+                                            <MudImage Src="images/Home/Wazaif.png" Class="Card-Image" />
+                                        </MudButton>
+                                        <MudText Class="Card-Image-Text">Hadist</MudText>
+                                    </MudCard>
+                                    
+                                    <MudCard Class="Card-with-Image">
+                                        <MudButton>
+                                            <MudImage Src="images/Home/Quran.png" Class="Card-Image" />
+                                        </MudButton>
+                                        <MudText Class="Card-Image-Text">Quran</MudText>
+                                    </MudCard>
+                                   
+                                </div>
+                            </MudItem>
+                        </MudGrid>
 
-
-                    <MudItem xs="12" Style="margin-top:20px">
-
-                        <MudPaper Style="height:180px; background-color:#F6AF58; border-radius:20px;  width:100%; padding:20px" Outlined="true" >
-                            <MudCard Elevation="3" Class="add-Esswab-card" Style="" @onclick="NavigateToTasbih">
-                                <MudImage Src="images/Home/Tasbih.png" Width="80" Height="80" Style="margin-left:20px;"/>
-                                <MudText Typo="Typo.h4" Align="Align.Left" Style="width:100%; margin-left:20px;"> Tasbih </MudText>
-
-                            </MudCard>
-                        </MudPaper>
-                    </MudItem>
-
-
-                    <MudItem xs="12" Style="margin-top:20px">
-
-                        <MudPaper Style="height:180px; background-color:#F6AF58; border-radius:20px;  width:100%; padding:20px" Outlined="true" >
-                            <MudCard Elevation="3" Class="add-Esswab-card" @onclick="NavigateToSawabCat">
-                                <MudImage Src="images/Home/Quran.png" Width="80" Height="80"  Style="margin-left:20px;"/>
-                                <MudText Typo="Typo.h4" Align="Align.Left" Style="width:100%; margin-left:20px;"> Quran </MudText>
-
-                            </MudCard>
-                        </MudPaper>
-                    </MudItem>
-                    <MudItem xs="12" Style="margin-top:20px">
-
-                        <MudPaper Style="height:180px; background-color:#F6AF58; border-radius:20px;  width:100%; padding:20px" Outlined="true" >
-                            <MudCard Elevation="3" Class="add-Esswab-card" @onclick="NavigateToWazaif">
-                                <MudImage Src="images/Home/Wazaif.png" Width="80" Height="80" Style="margin-left:20px;" />
-                                <MudText Typo="Typo.h4" Align="Align.Left" Style="width:100%; margin-left:20px;"> Wazaif </MudText>
-
-                            </MudCard>
-                        </MudPaper>
-                    </MudItem>
-     
                 </MudItem>
             </MudGrid>
 
@@ -79,3 +71,42 @@
     }
 
 }
+
+
+
+
+
+
+
+@*                     <MudItem xs="12" Style="margin-top:20px">
+
+                        <MudPaper Style="height:180px; background-color:#F6AF58; border-radius:20px;  width:100%; padding:20px" Outlined="true" >
+                            <MudCard Elevation="3" Class="add-Esswab-card" Style="" @onclick="NavigateToTasbih">
+                                <MudImage Src="images/Home/Tasbih.png" Width="80" Height="80" Style="margin-left:20px;"/>
+                                <MudText Typo="Typo.h4" Align="Align.Left" Style="width:100%; margin-left:20px;"> Tasbih </MudText>
+
+                            </MudCard>
+                        </MudPaper>
+                    </MudItem>
+
+                    <MudItem xs="12" Style="margin-top:20px">
+
+                        <MudPaper Style="height:180px; background-color:#F6AF58; border-radius:20px;  width:100%; padding:20px" Outlined="true" >
+                            <MudCard Elevation="3" Class="add-Esswab-card" @onclick="NavigateToSawabCat">
+                                <MudImage Src="images/Home/Quran.png" Width="80" Height="80"  Style="margin-left:20px;"/>
+                                <MudText Typo="Typo.h4" Align="Align.Left" Style="width:100%; margin-left:20px;"> Quran </MudText>
+
+                            </MudCard>
+                        </MudPaper>
+                    </MudItem>
+                    <MudItem xs="12" Style="margin-top:20px">
+
+                        <MudPaper Style="height:180px; background-color:#F6AF58; border-radius:20px;  width:100%; padding:20px" Outlined="true" >
+                            <MudCard Elevation="3" Class="add-Esswab-card" @onclick="NavigateToWazaif">
+                                <MudImage Src="images/Home/Wazaif.png" Width="80" Height="80" Style="margin-left:20px;" />
+                                <MudText Typo="Typo.h4" Align="Align.Left" Style="width:100%; margin-left:20px;"> Wazaif </MudText>
+
+                            </MudCard>
+                        </MudPaper>
+                    </MudItem>
+ *@     
