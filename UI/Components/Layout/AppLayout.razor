@@ -2,186 +2,213 @@
 @inject NavigationManager NavigationManager
 <style>
 
-    .icon-button-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
+	.icon-button-container {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
 
-    .icon-label {
-        color: #F6AF58 /* Adjust spacing between the button and the label */
-    }
+	.icon-label {
+		color: #F6AF58 /* Adjust spacing between the button and the label */
+	}
 
-    .Topheader {
-        background-color: #26A69A;
-    }
+	.Topheader {
+		background-color: #26A69A;
+	}
 
 </style>
 
 <MudThemeProvider Theme="@MyCustomTheme" />
 <MudPopoverProvider />
 <MudDialogProvider FullWidth="true"
-                   MaxWidth="MaxWidth.ExtraSmall"
-                   CloseButton="true"
-                   BackdropClick="false"
-                   NoHeader="true"
-                   Position="DialogPosition.BottomCenter"
-                   CloseOnEscapeKey="true"
-                   BackgroundClass="my-custom-class" />
+				   MaxWidth="MaxWidth.ExtraSmall"
+				   CloseButton="true"
+				   BackdropClick="false"
+				   NoHeader="true"
+				   Position="DialogPosition.BottomCenter"
+				   CloseOnEscapeKey="true"
+				   BackgroundClass="my-custom-class" />
 <MudSnackbarProvider />
 <MudLayout>
 
 
-    <MudGrid Justify="Justify.Center">
-        <MudItem xs="12">
-            @* Page Header *@
-            <MudGrid Justify="Justify.Center">
-                <MudItem xs="12">
-                    <div class="header">
-                        <div class="avatar">
-                            <MudButton OnClick="@(() => OpenDrawer(Anchor.Start))">
-                                <MudAvatar Color="Color.Secondary">A</MudAvatar>
-                            </MudButton>
-                            @* <h6 Style="font-size:18px; font-weight:normal;margin-top:10px"> Assalamualikum <span style="font-size:14px; font-weight:lighter;"> <br />Welcome Back</span></h6> *@
-                            <MudGrid Justify="Justify.Center">
-                                <MudItem>
-                                    <MudText Typo="Typo.h6">E-Sawab Bank</MudText>
-                                </MudItem>
-                            </MudGrid>
-                        </div>
-                        <MudIconButton Icon="@Icons.Material.Filled.Notifications" OnClick="NavigateToNoti" Color="Color.Secondary" Size="Size.Small"></MudIconButton>
-                    </div>
-                </MudItem>
-            </MudGrid>
+	<MudGrid Justify="Justify.Center">
+		<MudItem xs="12">
+			@* Page Header *@
+			<MudGrid Justify="Justify.Center">
+				<MudItem xs="12">
+					<div class="header">
+						<div class="avatar">
+							<MudIconButton OnClick="GoBack" Icon="@Icons.Material.Filled.ArrowBack" aria-label="delete" />
+							<MudButton OnClick="@(() => OpenDrawer(Anchor.Start))">
+								<MudAvatar Color="Color.Secondary">A</MudAvatar>
+							</MudButton>
+							@* <h6 Style="font-size:18px; font-weight:normal;margin-top:10px"> Assalamualikum <span style="font-size:14px; font-weight:lighter;"> <br />Welcome Back</span></h6> *@
+							<MudGrid Justify="Justify.Center">
+								<MudItem>
+									<MudText Typo="Typo.h6">E-Sawab Bank</MudText>
+								</MudItem>
+							</MudGrid>
+						</div>
+						<MudIconButton Icon="@Icons.Material.Filled.Notifications" OnClick="NavigateToNoti" Color="Color.Secondary" Size="Size.Small"></MudIconButton>
+					</div>
+				</MudItem>
+			</MudGrid>
 
-            <MudMainContent>
-                @Body
-            </MudMainContent>
+			<MudMainContent>
+				@Body
+			</MudMainContent>
 
-            @* Page Footer *@
-            <MudGrid Justify="Justify.Center">
-                <MudItem xs="12">
+			@* Page Footer *@
+			<MudGrid Justify="Justify.Center">
+				<MudItem xs="12">
 
 
-                    <div class="bottom-nav">
-                        <a href="/home" class="icon @(IsActive("/home") ? "active" : "")">
-                            <img src="images/NavIcon/Home.png" />
-                            <span>Home</span>
-                        </a>
-                        <a href="/Esawabreq" class="icon @(IsActive("/Esawabreq") ? "active" : "")">
-                            <img src="images/NavIcon/Ereq.png" />
-                            <span>Esawab req</span>
-                        </a>
-                        <a href="/addesawab">
-                            <MudIconButton Icon="@Icons.Material.Filled.Add" Variant="Variant.Filled" Style="border-radius:24px;" Color="Color.Secondary" Size="Size.Large" />
-                        </a>
-                        @* <a href="/addesawab" class="icon add ">
+					<div class="bottom-nav">
+						<a href="/home" class="icon @(IsActive("/home") ? "active" : "")">
+							<img src="images/NavIcon/Home.png" />
+							<span>Home</span>
+						</a>
+						<a href="/Esawabreq" class="icon @(IsActive("/Esawabreq") ? "active" : "")">
+							<img src="images/NavIcon/Ereq.png" />
+							<span>Esawab req</span>
+						</a>
+						<a href="/addesawab">
+							<MudIconButton Icon="@Icons.Material.Filled.Add" Variant="Variant.Filled" Style="border-radius:24px;" Color="Color.Secondary" Size="Size.Large" />
+						</a>
+						@* <a href="/addesawab" class="icon add ">
                             <img src="images/NavIcon/Add.png" />
 
                         </a> *@
-                        <a href="/task" class="icon @(IsActive("/task") ? "active" : "")">
-                            <img src="images/NavIcon/Task.png" />
-                            <span>Task</span>
-                        </a>
-                        <a href="/dua" class="icon @(IsActive("/dua") ? "active" : "")">
-                            <img src="images/NavIcon/Dua.png" />
-                            <span>Add dua</span>
-                        </a>
-                    </div>
-                </MudItem>
-            </MudGrid>
+						<a href="/task" class="icon @(IsActive("/task") ? "active" : "")">
+							<img src="images/NavIcon/Task.png" />
+							<span>Task</span>
+						</a>
+						<a href="/dua" class="icon @(IsActive("/dua") ? "active" : "")">
+							<img src="images/NavIcon/Dua.png" />
+							<span>Add dua</span>
+						</a>
+					</div>
+				</MudItem>
+			</MudGrid>
 
-        </MudItem>
-    </MudGrid>
-    <MudDrawer @bind-Open="@_open" Anchor="@_anchor" Style="padding-top:3vh" Elevation="1" Variant="@DrawerVariant.Temporary" Width="100vw" Height="120vh" Color="Color.Primary" OverlayAutoClose="@_overlayAutoClose">
-        <MudDrawerHeader>
-            <MudGrid Justify="Justify.Center">
+		</MudItem>
+	</MudGrid>
+	<MudDrawer @bind-Open="@_open" Anchor="@_anchor" Style="padding-top:3vh" Elevation="1" Variant="@DrawerVariant.Temporary" Width="100vw" Height="120vh" Color="Color.Primary" OverlayAutoClose="@_overlayAutoClose">
+		<MudDrawerHeader>
+			<MudGrid Justify="Justify.Center">
 
-                <MudItem xs="2">
-                    <MudIconButton OnClick="_ => _open = false" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
-                </MudItem>
-                <MudItem xs="8">
-                    <MudText Align="Align.Center" Class="MudText-heading">My Profile</MudText>
-                </MudItem>
-                <MudItem xs="2"> </MudItem>
-            
-                <MudItem Style="margin-top:-20px;">
-                    <MudFileUpload T="IBrowserFile" FilesChanged="UploadFiles">
-                        <ActivatorContent>
-                            <MudImage Src="@imageSrc" Alt="Prifile pic" Elevation="25" Style="border-radius:50%;height:100px; width:100px; justify-content:center" />
-                        </ActivatorContent>
-                    </MudFileUpload>
-                </MudItem>
-           
-                <MudItem xs="12" Style="margin-top:-20px;">
-                    <MudText Align="Align.Center" Style="font-size: 14px; color:#F6AF58; font-weight:800">Aamir Saifi</MudText>
-                </MudItem>
-            </MudGrid>
+				<MudItem xs="2">
+					<MudIconButton OnClick="_ => _open = false" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small" aria-label="delete"></MudIconButton>
+				</MudItem>
+				<MudItem xs="8">
+					<MudText Align="Align.Center" Class="MudText-heading">My Profile</MudText>
+				</MudItem>
+				<MudItem xs="2"> </MudItem>
 
+				<MudItem Style="margin-top:-20px;">
+					<MudFileUpload T="IBrowserFile" FilesChanged="UploadFiles">
+						<ActivatorContent>
+							<MudImage Src="@imageSrc" Alt="Prifile pic" Elevation="25" Style="border-radius:50%;height:100px; width:100px; justify-content:center" />
+						</ActivatorContent>
+					</MudFileUpload>
+				</MudItem>
 
-
-        </MudDrawerHeader>
-        <NavMenu />
+				<MudItem xs="12" Style="margin-top:-20px;">
+					<MudText Align="Align.Center" Style="font-size: 14px; color:#F6AF58; font-weight:800">Aamir Saifi</MudText>
+				</MudItem>
+			</MudGrid>
 
 
 
-    </MudDrawer>
+		</MudDrawerHeader>
+		<NavMenu />
+
+
+
+	</MudDrawer>
 
 </MudLayout>
 @code {
-    MudTheme MyCustomTheme = new MudTheme()
-        {
-            PaletteLight = new PaletteLight()
-            {
-                Primary = "#102A2B",
-                Secondary = "#F6AF58",
-                Tertiary = "#5D8082",
-                Info = "#2260FF",
-            }
-        };
+	MudTheme MyCustomTheme = new MudTheme()
+		{
+			PaletteLight = new PaletteLight()
+			{
+				Primary = "#102A2B",
+				Secondary = "#F6AF58",
+				Tertiary = "#5D8082",
+				Info = "#2260FF",
+			}
+		};
 
-    [Inject]
-    private NavigationManager Navigation { get; set; }
-
-
-
-    private void NavigateToNoti()
-    {
-        Navigation.NavigateTo("/notification");
-    }
-    private bool _open;
-    private Anchor _anchor;
-    private bool _overlayAutoClose = true;
-
-    private void OpenDrawer(Anchor anchor)
-    {
-        _open = true;
-        _anchor = anchor;
-    }
-
-    IList<IBrowserFile> _files = new List<IBrowserFile>();
-    private string imageSrc = "images/profile.png"; // Default avatar image path
-
-    private async Task UploadFiles(IBrowserFile file)
-    {
-        _files.Add(file);
-
-        // Read the image file and convert it to a base64 string to display in the image source
-        var buffer = new byte[file.Size];
-        await file.OpenReadStream().ReadAsync(buffer);
-        imageSrc = $"data:image/png;base64,{Convert.ToBase64String(buffer)}";
-
-        // TODO: upload the files to the server
-    }
+	[Inject]
+	private NavigationManager Navigation { get; set; }
 
 
+	#region Variables
 
-    private string CurrentUrl => NavigationManager.Uri;
+	private bool _open;
+	private Anchor _anchor;
+	private bool _overlayAutoClose = true;
+	private string imageSrc = "images/profile.png"; // Default avatar image path
+	private string CurrentUrl => NavigationManager.Uri;
 
-    private bool IsActive(string path) => CurrentUrl.Contains(path, StringComparison.OrdinalIgnoreCase);
+	private bool IsActive(string path) => CurrentUrl.Contains(path, StringComparison.OrdinalIgnoreCase);
+
+	#endregion
 
 
+	#region List
+	IList<IBrowserFile> _files = new List<IBrowserFile>();
+	private Stack<string> NavigationStack = new Stack<string>();
 
+	#endregion
+	#region Functions / Methods
 
+	protected override void OnInitialized()
+	{
+		// Add the current URL to the stack on page load
+		NavigationStack.Push(Navigation.Uri);
+	}
 
+	private void GoBack()
+	{
+		if (NavigationStack.Count > 1)
+		{
+			// Pop the current page
+			NavigationStack.Pop();
+			// Navigate to the previous page
+			Navigation.NavigateTo(NavigationStack.Peek());
+		}
+		else
+		{
+			// Default navigation or behavior if no previous page
+			Navigation.NavigateTo("/");
+		}
+	}
+
+	private void OpenDrawer(Anchor anchor)
+	{
+		_open = true;
+		_anchor = anchor;
+	}
+
+	private async Task UploadFiles(IBrowserFile file)
+	{
+		_files.Add(file);
+
+		// Read the image file and convert it to a base64 string to display in the image source
+		var buffer = new byte[file.Size];
+		await file.OpenReadStream().ReadAsync(buffer);
+		imageSrc = $"data:image/png;base64,{Convert.ToBase64String(buffer)}";
+
+		// TODO: upload the files to the server
+	}
+
+	private void NavigateToNoti()
+	{
+		Navigation.NavigateTo("/notification");
+	}
+
+	#endregion
 }

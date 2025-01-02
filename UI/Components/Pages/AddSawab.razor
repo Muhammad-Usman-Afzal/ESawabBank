@@ -3,72 +3,76 @@
 
 
 <MudGrid Justify="Justify.Center">
-    <div class="home-container">
-        <MudItem xs="12">
-            <MudGrid Justify="Justify.Center">
-                <MudItem xs="12" Style="margin:20px; margin-bottom:20%;">
+	<div class="home-container">
+		<MudItem xs="12">
+			<MudGrid Justify="Justify.Center">
+				<MudItem xs="12" Style="margin:20px; margin-bottom:20%;">
 
 
-                    <MudItem xs="12">
-                        <MudText  Align="Align.Center" Class="Main-heading ">Add Essal e Sawab</MudText>
-                    </MudItem>
+					<MudItem xs="12">
+						<MudText Align="Align.Center" Style="margin-bottom:10px" Class="Main-heading">Add Essal e Sawab</MudText>
+					</MudItem>
 
-                    <MudGrid Justify="Justify.Center">
-                            <MudItem xs="12">
-                                <div class="card-menue">
-                                    <MudCard Class="Card-with-Image">
-                                        <MudButton Href="Tasbeeh">
-                                            <MudImage Src="images/Home/Tasbih.png" Class="Card-Image" />
-                                        </MudButton>
-                                        <MudText Class="Card-Image-Text">Tasbih</MudText>
-                                    </MudCard>
-                                   
-                                    <MudCard Class="Card-with-Image">
-                                        <MudButton>
-                                            <MudImage Src="images/Home/Wazaif.png" Class="Card-Image" />
-                                        </MudButton>
-                                        <MudText Class="Card-Image-Text">Hadist</MudText>
-                                    </MudCard>
-                                    
-                                    <MudCard Class="Card-with-Image">
-                                        <MudButton>
-                                            <MudImage Src="images/Home/Quran.png" Class="Card-Image" />
-                                        </MudButton>
-                                        <MudText Class="Card-Image-Text">Quran</MudText>
-                                    </MudCard>
-                                   
-                                </div>
-                            </MudItem>
-                        </MudGrid>
+					<MudGrid Justify="Justify.Center">
+							@* <div class="card-menue"> *@
+						<MudItem xs="4">
+							<MudCard Class="Card-with-Image">
+								<MudButton Href="Tasbeeh">
+									<MudImage Src="images/Home/Tasbih.png" Class="Card-Image" />
+								</MudButton>
+								<MudText Class="Card-Image-Text">Tasbih</MudText>
+							</MudCard>
+						</MudItem>
 
-                </MudItem>
-            </MudGrid>
+						<MudItem xs="4">
+							<MudCard Class="Card-with-Image">
+								<MudButton Href="addSawabCategories">
+									<MudImage Src="images/Home/Quran.png" Class="Card-Image" />
+								</MudButton>
+								<MudText Class="Card-Image-Text">Quran</MudText>
+							</MudCard>
+						</MudItem>
+
+						<MudItem xs="4">
+							<MudCard Class="Card-with-Image">
+								<MudButton Href="addwazaifCategories">
+									<MudImage Src="images/Home/Wazaif.png" Class="Card-Image" />
+								</MudButton>
+								<MudText Class="Card-Image-Text">Wazaif</MudText>
+							</MudCard>
+						</MudItem>
+
+						@* </div> *@
+					</MudGrid>
+
+				</MudItem>
+			</MudGrid>
 
 
-        </MudItem>
-    </div>
+		</MudItem>
+	</div>
 </MudGrid>
 
 
 
 @code {
-    [Inject]
-    private NavigationManager Navigation { get; set; }
+	[Inject]
+	private NavigationManager Navigation { get; set; }
 
-    private void NavigateToSawabCat()
-    {
-        Navigation.NavigateTo("/addSawabCategories");
-    }
+	private void NavigateToSawabCat()
+	{
+		Navigation.NavigateTo("/addSawabCategories");
+	}
 
-    private void NavigateToTasbih()
-    {
-        Navigation.NavigateTo("/Tasbeeh");
-    }
+	private void NavigateToTasbih()
+	{
+		Navigation.NavigateTo("/Tasbeeh");
+	}
 
-    private void NavigateToWazaif()
-    {
-        Navigation.NavigateTo("/addwazaifCategories");
-    }
+	private void NavigateToWazaif()
+	{
+		Navigation.NavigateTo("/addwazaifCategories");
+	}
 
 }
 
