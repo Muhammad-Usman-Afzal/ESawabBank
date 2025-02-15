@@ -18,8 +18,8 @@ namespace UI
                     
                 });
 
-            //string APIBaseUrl = "https://localhost:7241/api/"; //builder.Configuration.GetSection("APIBaseUrl").Value ?? "";
-            string APIBaseUrl = "http://192.168.1.133:7241/api/"; //builder.Configuration.GetSection("APIBaseUrl").Value ?? "";
+            string APIBaseUrl = "https://localhost:7241/api/"; //builder.Configuration.GetSection("APIBaseUrl").Value ?? "";
+            //string APIBaseUrl = "http://192.168.1.133:7241/api/"; //builder.Configuration.GetSection("APIBaseUrl").Value ?? "";
 
             // Add services to the container.
             builder.Services.AddMauiBlazorWebView();

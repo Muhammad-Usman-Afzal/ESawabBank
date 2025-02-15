@@ -26,7 +26,7 @@
 
 						<MudItem xs="4">
 							<MudCard Class="Card-with-Image">
-								<MudButton Href="addSawabCategories">
+								<MudButton OnClick="@(()=>NavigateToSawabCat(1))">
 									<MudImage Src="images/Home/Quran.png" Class="Card-Image" />
 								</MudButton>
 								<MudText Class="Card-Image-Text">Quran</MudText>
@@ -35,7 +35,7 @@
 
 						<MudItem xs="4">
 							<MudCard Class="Card-with-Image">
-								<MudButton Href="addwazaifCategories">
+								<MudButton OnClick="@(()=>NavigateToSawabCat(2))">
 									<MudImage Src="images/Home/Wazaif.png" Class="Card-Image" />
 								</MudButton>
 								<MudText Class="Card-Image-Text">Wazaif</MudText>
@@ -59,9 +59,9 @@
 	[Inject]
 	private NavigationManager Navigation { get; set; }
 
-	private void NavigateToSawabCat()
+	void NavigateToSawabCat(int id)
 	{
-		Navigation.NavigateTo("/addSawabCategories");
+		Navigation.NavigateTo($"/addSawabCategories/{id}");
 	}
 
 	private void NavigateToTasbih()

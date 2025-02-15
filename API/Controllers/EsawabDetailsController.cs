@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using API.Repositories;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -48,6 +49,22 @@ public class EsawabDetailsController : ControllerBase
         {
             APILogger.WriteLog(ex); 
             return new EsawabDetails();
+        }
+    }
+
+    [HttpGet("GetEsawabDetailsBySubCategory")]
+    public async Task<ActionResult<List<EsawabDetails>>> GetEsawabDetailsBySubCategory(int SubCatId)
+    {
+        var EsawabbySubCategory = await _EsawabDetailsRepository.GetByCondition(x => x.SubCatId == SubCatId).ToListAsync();
+        try
+        {
+            return Ok(EsawabbySubCategory);
+
+        }
+        catch (Exception ex)
+        {
+            APILogger.WriteLog(ex);
+            return new List<EsawabDetails>();
         }
     }
 

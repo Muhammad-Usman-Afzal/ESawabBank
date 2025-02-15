@@ -51,6 +51,22 @@ public class EsawabSubCategoryController : ControllerBase
         }
     }
 
+    [HttpGet("GetEsawabSubCategoryByCategory")]
+    public async Task<ActionResult<List<EsawabSubCategory>>> GetEsawabSubCategoryByCategory(int CatId)
+    {
+        var EsawabSubCategory = await _EsawabSubCategoryRepository.GetByCondition(x=>x.CatId == CatId).ToListAsync();
+        try
+        {
+            return Ok(EsawabSubCategory);
+
+        }
+        catch (Exception ex)
+        {
+            APILogger.WriteLog(ex);
+            return new List<EsawabSubCategory>();
+        }
+    }
+
     // PUT: api/EsawabSubCategory/5
     [HttpPost("Update")]
     public async Task<ActionResult<EsawabSubCategory>> Update(EsawabSubCategory EsawabSubCategory)

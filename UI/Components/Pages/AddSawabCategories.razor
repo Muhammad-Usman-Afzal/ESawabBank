@@ -1,64 +1,165 @@
-﻿
-@page "/addSawabCategories"
+﻿@page "/addSawabCategories/{Cat:int}"
 @layout UI.Components.Layout.AppLayout
 
 
 <MudGrid Justify="Justify.Center">
-    <div class="home-container">
-        <MudItem xs="12">
-            <MudGrid Justify="Justify.Center">
-                <MudItem xs="12" Style="margin:20px; margin-bottom:20%;">
+	<div class="home-container">
+		<MudItem xs="12">
+			<MudTabs Elevation="2" Rounded="true" Centered="true" ApplyEffectsToContainer="true" PanelClass="pa-6" Color="Color.Tertiary" Style="height:100vh">
 
+				<MudTabPanel Text="Category">
+					<MudStack Spacing="3">
+						@if (esawabSubCatList != null)
+						{
+							@foreach (var cat in esawabSubCatList)
+							{
+								<MudButton Style="border-radius:20px;width:100%; padding:10px; background-color:#5D8082;" OnClick="@(()=>NavigateToUpload(cat.Id))"
+										   Variant="Variant.Text" Color="Color.Secondary">@cat.SubCatName</MudButton>
+							}
+						}
+					</MudStack>
+					@* <MudGrid Justify="Justify.Center">
+						<MudItem xs="12" Style="margin:20px; margin-bottom:20%;">
 
-                    <MudItem xs="12" Style="margin:2px">
+							<MudItem xs="12" Style="margin:2px">
 
-                        <MudButton Style="border-radius:20px;width:100%; padding:10px; background-color:#5D8082;" OnClick="NavigateToUpload"
-                        Variant="Variant.Text" Color="Color.Secondary">Whole Quran</MudButton>
-                    </MudItem>
-                    <MudItem xs="12" Style="margin:2px">
+								<MudButton Style="border-radius:20px;width:100%; padding:10px; background-color:#5D8082;" OnClick="NavigateToUpload"
+										   Variant="Variant.Text" Color="Color.Secondary">Whole Quran</MudButton>
+							</MudItem>
+							<MudItem xs="12" Style="margin:2px">
 
-                        <MudButton Style="border-radius:20px;width:100%; padding:10px; background-color:#5D8082;" OnClick="NavigateToUpload"
-                                   Variant="Variant.Text" Color="Color.Secondary">Sipare</MudButton>
-                    </MudItem>
-                    <MudItem xs="12" Style="margin:2px">
+								<MudButton Style="border-radius:20px;width:100%; padding:10px; background-color:#5D8082;" OnClick="NavigateToUpload"
+										   Variant="Variant.Text" Color="Color.Secondary">Sipare</MudButton>
+							</MudItem>
+							<MudItem xs="12" Style="margin:2px">
 
-                        <MudButton Style="border-radius:20px;width:100%; padding:10px; background-color:#5D8082;" OnClick="NavigateToUpload"
-                                   Variant="Variant.Text" Color="Color.Secondary">Surat</MudButton>
-                    </MudItem>
-                    <MudItem xs="12" Style="margin:2px">
+								<MudButton Style="border-radius:20px;width:100%; padding:10px; background-color:#5D8082;" OnClick="NavigateToUpload"
+										   Variant="Variant.Text" Color="Color.Secondary">Surat</MudButton>
+							</MudItem>
+							<MudItem xs="12" Style="margin:2px">
 
-                        <MudButton Style="border-radius:20px;width:100%; padding:10px; background-color:#5D8082;" OnClick="NavigateToUpload"
-                                   Variant="Variant.Text" Color="Color.Secondary">Ruko</MudButton>
-                    </MudItem>
-                    <MudItem xs="12" Style="margin:2px">
+								<MudButton Style="border-radius:20px;width:100%; padding:10px; background-color:#5D8082;" OnClick="NavigateToUpload"
+										   Variant="Variant.Text" Color="Color.Secondary">Ruko</MudButton>
+							</MudItem>
+							<MudItem xs="12" Style="margin:2px">
 
-                        <MudButton Style="border-radius:20px;width:100%; padding:10px; background-color:#5D8082;" OnClick="NavigateToUpload"
-                                   Variant="Variant.Text" Color="Color.Secondary">Manzil</MudButton>
-                    </MudItem>
+								<MudButton Style="border-radius:20px;width:100%; padding:10px; background-color:#5D8082;" OnClick="NavigateToUpload"
+										   Variant="Variant.Text" Color="Color.Secondary">Manzil</MudButton>
+							</MudItem>
 
+						</MudItem>
+					</MudGrid> *@
+				</MudTabPanel>
 
+				<MudTabPanel Text="History">
+					<MudGrid Justify="Justify.Center">
+						<MudItem xs="10">
+							<MudCard>
+								<MudCardContent>
+									<MudGrid Justify="Justify.FlexStart">
+										<MudItem xs="12">
+											<MudText Typo="Typo.subtitle2">Category Name</MudText>
+										</MudItem>
+									</MudGrid>
+									<MudGrid Justify="Justify.Center">
+										<MudItem xs="10">
+											<MudText Typo="Typo.subtitle1">Details 1 : 000000</MudText>
 
-                    
+										</MudItem>
+									</MudGrid>
+									<MudGrid Justify="Justify.Center">
+										<MudItem xs="10">
+											<MudText Typo="Typo.subtitle1">Details 2 : 000000</MudText>
 
+										</MudItem>
+									</MudGrid>
+									<MudGrid Justify="Justify.Center">
+										<MudItem xs="10">
+											<MudText Typo="Typo.subtitle1">Details 3 : 000000</MudText>
 
-                </MudItem>
-            </MudGrid>
+										</MudItem>
+									</MudGrid>
+									<MudGrid Justify="Justify.Center">
+										<MudItem xs="10">
+											<MudText Typo="Typo.subtitle1">Details 4 : 000000</MudText>
 
+										</MudItem>
+									</MudGrid>
+								</MudCardContent>
+							</MudCard>
 
-        </MudItem>
-    </div>
+						</MudItem>
+					</MudGrid>
+				</MudTabPanel>
+
+			</MudTabs>
+		</MudItem>
+	</div>
 </MudGrid>
 
 
-
 @code {
-    [Inject]
-    NavigationManager Navigation { get; set; }
+	[Inject]
+	NavigationManager navigation { get; set; }
+	[Inject]
+	public IEsawabSubCategoryRepoUI _esawabSubCategoryRepoUI { get; set; }
+	[Inject]
+	public ILocalStorageService _localStorage { get; set; }
 
-    private void NavigateToUpload()
-    {
-        Navigation.NavigateTo("/uploadSawabFile");
+	AppUsers UserSession;
+	[Parameter]
+	public int Cat { get; set; }
+	private bool _processing = false;
+	List<EsawabSubCategory> esawabSubCatList = new List<EsawabSubCategory>();
 
-    }
+	protected override async Task OnAfterRenderAsync(bool firstRender)
+	{
+		try
+		{
+			await base.OnAfterRenderAsync(firstRender);
+
+			// if (false || firstRender)
+			// {
+			// 	UserSession = await _localStorage.GetItemAsync<AppUsers>("User");
+			// 	if (UserSession == null)
+			// 	{
+			// 		navigation.NavigateTo("/signin");
+			// 	}
+			// 	else
+			// 	{
+			// 		await OnInitializedAsync();
+			// 		StateHasChanged();
+			// 	}
+			//}
+		}
+		catch (Exception ex) { UILogger.WriteLog(ex); }
+	}
+
+	protected override async Task OnInitializedAsync()
+	{
+		try
+		{
+			_processing = true;
+			_ = InvokeAsync(StateHasChanged);
+
+			if (true || UserSession != null)
+			{
+				esawabSubCatList = await _esawabSubCategoryRepoUI.GetAll("EsawabSubCategory/GetEsawabSubCategoryByCategory?CatId=" + Cat) ?? new List<EsawabSubCategory>();
+			}
+			_processing = false;
+		}
+		catch (Exception ex)
+		{
+			UILogger.WriteLog(ex);
+		}
+		return;
+	}
+
+
+	private void NavigateToUpload(int SubCat)
+	{
+		navigation.NavigateTo($"/uploadSawabFile/{SubCat}");
+
+	}
 
 }

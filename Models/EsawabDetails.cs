@@ -10,8 +10,8 @@ namespace Models
     {
         public string Name { get; set; }
         public int SubCatId { get; set; }
-        public EsawabSubCategory SubCat { get; set; }
+        //public EsawabSubCategory SubCat { get; set; }
         public int CatId { get; set; }
-        public EsawabCategory Cat { get; set; }
+        //public EsawabCategory Cat { get; set; }
     }
 }

@@ -9,7 +9,7 @@ namespace Models
     public class EsawabSubCategory : BaseEntity
     {
         public int CatId { get; set; }
-        public EsawabCategory Cat { get; set; } = new EsawabCategory();
+        //public EsawabCategory Cat { get; set; } = new EsawabCategory();
         public string SubCatName { get; set; }
     }
 }
