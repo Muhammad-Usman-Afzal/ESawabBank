@@ -25,6 +25,7 @@
 	<ItemGroup>
 	  <Folder Include="APILogs\" />
 	  <Folder Include="APILogs\" />
+	  <Folder Include="Migrations\" />
 	</ItemGroup>
 
 </Project>
