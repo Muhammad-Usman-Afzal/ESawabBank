@@ -3,206 +3,174 @@
 
 <div class="d-flex">
 
-    <MudGrid Justify="Justify.Center">
-        <MudItem xs="12">
-            #<!-- #Carousal -->
-            <MudGrid Justify="Justify.Center">
-                <MudItem xs="12" Style="margin:20px; margin-top:-5%">
-                    <MudCarousel Class="mud-width-full CustomCarousal" Style="" TData="object" AutoCycle="true" ShowArrows="false" ShowBullets="false">
-                        <MudCarouselItem Color="@Color.Secondary" Transition="Transition.Slide">
-                            <div style="height:100%;" class="carousal-first">
-                                <MudCard Class="Card">
+	<MudGrid Justify="Justify.Center">
+		<MudItem xs="12">
+			<!-- #Carousal -->
+			<MudGrid Justify="Justify.Center">
+				<MudItem xs="12" Style="margin:0px; margin-top:-13%">
+					<MudCarousel Class="mud-width-full CustomCarousal" Style="" TData="object" AutoCycle="true" ShowArrows="false" ShowBullets="false">
+						<MudCarouselItem Color="@Color.Secondary" Transition="Transition.Slide">
+							<div style="height:100%;" class="carousal-first">
+								<MudCard Class="Card">
 
 
-                                    <MudCardContent>
-                                        <MudText Typo="Typo.h6" Class="Card-Number" Align="Align.Center">
-                                            1,20,218 
-                                            <MudText Class="Card-Text">
-                                                Drood-e-Pak
-                                            </MudText>
-                                        </MudText>
-                                    </MudCardContent>
-
-
-
-                                </MudCard>
-                                <MudCard Class="Card">
-                                    <MudCardContent>
-                                        <MudText Typo="Typo.h6" Class="Card-Number" Align="Align.Center">
-                                            1,25,789 <MudText Class="Card-Text">
-                                                Kalam-e-Pak
-                                            </MudText>
-                                        </MudText>
-                                    </MudCardContent>
-
-                                </MudCard>
-                                <MudCard Class="Card">
-                                    <MudCardContent>
-                                        <MudText Typo="Typo.h6" Class="Card-Number" Align="Align.Center">
-                                            1,51,799
-                                            <MudText Class="Card-Text" Align="Align.Center">
-                                                Kalma-e-Tayaba
-                                            </MudText>
-                                        </MudText>
-                                    </MudCardContent>
-
-                                </MudCard>
-                            </div>
-                        </MudCarouselItem>
-                        <MudCarouselItem Color="@Color.Secondary" Transition="Transition.Slide">
-                            <div style="height:100%;" class="carousal-first">
-                                <div class="carousal-text">
-                                    <h6 style="font-size:20px; font-weight:normal;">  Rememeber Allah</h6>
-                                    <h6 style=" font-size:20px; font-weight:bold;"> Start tasbih counter</h6>
-                                </div>
-                                <div class="carousal-button">
-                                    <MudButton Style="border-radius:10px; padding:10px; font-size:14px;  text-transform: initial; color:white;" Size="Size.Small" Variant="Variant.Filled" Color="Color.Primary">Get Start now</MudButton>
-                                </div>
-                            </div>
-                        </MudCarouselItem>
-                    </MudCarousel>
-                </MudItem>
-
-            </MudGrid>
-            <!-- #endregion -->
-
-            <MudGrid Justify="Justify.Center">
-                <div class="home-container">
-                    <MudItem xs="12" Style="margin:20px;">
-                        <MudGrid Justify="Justify.Center">
-                            <MudItem xs="12">
-                                <div class="card-menue">
-                                    <MudCard Class="Card-with-Image">
-                                        <MudButton Href="Tasbeeh">
-                                            <MudImage Src="images/Home/Tasbih.png" Class="Card-Image" />
-                                        </MudButton>
-                                        <MudText Class="Card-Image-Text">Tasbih</MudText>
-                                    </MudCard>
-                                   
-                                    <MudCard Class="Card-with-Image">
-                                        <MudButton>
-                                            <MudImage Src="images/Home/Wazaif.png" Class="Card-Image" />
-                                        </MudButton>
-                                        <MudText Class="Card-Image-Text">Hadist</MudText>
-                                    </MudCard>
-                                    
-                                    <MudCard Class="Card-with-Image">
-                                        <MudButton>
-                                            <MudImage Src="images/Home/Dua.png" Class="Card-Image" />
-                                        </MudButton>
-                                        <MudText Class="Card-Image-Text">Add my Dua</MudText>
-                                    </MudCard>
-                                    
-                                    <MudCard Class="Card-with-Image">
-                                        <MudButton>
-                                            <MudImage Src="images/Home/Quran.png" Class="Card-Image" />
-                                        </MudButton>
-                                        <MudText Class="Card-Image-Text">Quran</MudText>
-                                    </MudCard>
-                                    
-                                    <MudCard Class="Card-with-Image">
-                                        <MudButton>
-                                            <MudImage Src="images/Home/FullFamily.png" Class="Card-Image" />
-                                        </MudButton>
-                                        <MudText Class="Card-Image-Text">Add Realtives</MudText>
-                                    </MudCard>
-                                    
-                                    <MudCard Class="Card-with-Image">
-                                        <MudButton>
-                                            <MudImage Src="images/Home/Support.png" Class="Card-Image" />
-                                        </MudButton>
-                                        <MudText Class="Card-Image-Text">E Sawab</MudText>
-                                    </MudCard>
-                                </div>
-                            </MudItem>
-                        </MudGrid>
-
-
-                    </MudItem>
-                    <MudGrid Justify="Justify.Center">
-                        <MudItem xs="12" Style="margin: 20px 20px 80px 20px;">
-                            <div class="todo-box">
-                                <MudGrid Justify="Justify.Center">
-
-                                    <MudItem Style="margin-top:15px;">
-                                        <div class="todo-inner">
-                                            <MudCard Class="Todo-card-heading">
-                                                <MudImage Src="images/Home/TodoList.png" Class="Todo-card-Image" />
-                                                <MudText Align="Align.Center" Class="Card-todo-Text">Todo List </MudText>
-
-                                            </MudCard>
-                                        </div>
-                                    </MudItem>
-                                </MudGrid>
-                                <MudGrid Justify="Justify.SpaceBetween">
-                                    <MudItem xs="12" Style="margin-top:15px; margin-right:10px; padding:10px;">
-                                        <div class="todo-Remainders">
-
-
-                                            <MudCard Class="Todo-card">
-                                                <MudText Class="todo-text">2:00</MudText>
-                                                <MudImage Class="Card-Image-todo" Src="images/Home/mosque.png" />
-                                                <MudText Class="todo-text">Zohar</MudText>
-
-                                            </MudCard>
-                                            <MudCard Class="Todo-card">
-                                                <MudText Class="todo-text">2:00</MudText>
-                                                <MudImage Class="Card-Image-todo" Src="images/Home/mosque.png" />
-                                                <MudText Class="todo-text">Zohar</MudText>
-
-                                            </MudCard>
-                                            <MudCard Class="Todo-card">
-                                                <MudText Class="todo-text">2:00</MudText>
-                                                <MudImage Class="Card-Image-todo" Src="images/Home/mosque.png" />
-                                                <MudText Class="todo-text">Zohar</MudText>
-
-                                            </MudCard>
-                                            <MudCard Class="Todo-card">
-                                                <MudText Class="todo-text">2:00</MudText>
-                                                <MudImage Class="Card-Image-todo" Src="images/Home/mosque.png" />
-                                                <MudText Class="todo-text">Zohar</MudText>
-
-                                            </MudCard>
-                                            <MudCard Class="Todo-card">
-                                                <MudText Class="todo-text">2:00</MudText>
-                                                <MudImage Class="Card-Image-todo" Src="images/Home/mosque.png" />
-                                                <MudText Class="todo-text">Zohar</MudText>
-
-                                            </MudCard>
-                                            <MudCard Class="Todo-card">
-                                                <MudText Class="todo-text">2:00</MudText>
-                                                <MudImage Class="Card-Image-todo" Src="images/Home/mosque.png" />
-                                                <MudText Class="todo-text">Zohar</MudText>
-
-                                            </MudCard>
-                                            <MudCard Class="Todo-card">
-                                                <MudText Class="todo-text">2:00</MudText>
-                                                <MudImage Class="Card-Image-todo" Src="images/Home/mosque.png" />
-                                                <MudText Class="todo-text">Zohar</MudText>
-
-                                            </MudCard>
-
-                                        </div>
-
-                                    </MudItem>
-
-                                </MudGrid>
-                            </div>
-                        </MudItem>
-
-                    </MudGrid>
-                </div>
-
-            </MudGrid>
+									<MudCardContent>
+										<MudText Typo="Typo.h6" Class="Card-Number" Align="Align.Center">
+											@DroodCount
+											<MudText Class="Card-Text">
+												Drood-e-Pak
+											</MudText>
+										</MudText>
+									</MudCardContent>
 
 
 
-        </MudItem>
-    </MudGrid>
+								</MudCard>
+								<MudCard Class="Card">
+									<MudCardContent>
+										<MudText Typo="Typo.h6" Class="Card-Number" Align="Align.Center">
+											@QuranCount
+											<MudText Class="Card-Text">
+												Quran-e-Pak
+											</MudText>
+										</MudText>
+									</MudCardContent>
+
+								</MudCard>
+								<MudCard Class="Card">
+									<MudCardContent>
+										<MudText Typo="Typo.h6" Class="Card-Number" Align="Align.Center">
+											@kalmacount
+											<MudText Class="Card-Text" Align="Align.Center">
+												Kalma-e-Tayaba
+											</MudText>
+										</MudText>
+									</MudCardContent>
+
+								</MudCard>
+							</div>
+						</MudCarouselItem>
+						<MudCarouselItem Color="@Color.Secondary" Transition="Transition.Slide">
+							<div style="height:100%;" class="carousal-first">
+								<div class="carousal-text">
+									<h6 style="font-size:20px; font-weight:normal;">  Rememeber Allah</h6>
+									<h6 style=" font-size:20px; font-weight:bold;"> Start tasbih counter</h6>
+								</div>
+								<div class="carousal-button">
+									<MudButton Style="border-radius:10px; padding:10px; font-size:14px;  text-transform: initial; color:white;" Size="Size.Small" Variant="Variant.Filled" Color="Color.Primary">Get Start now</MudButton>
+								</div>
+							</div>
+						</MudCarouselItem>
+					</MudCarousel>
+				</MudItem>
+
+			</MudGrid>
+			<!-- #endregion -->
+			
+				<MudGrid Justify="Justify.Center">
+					<div class="home-container">
+						<MudItem xs="12" Style="margin:20px;">
+							<MudGrid Justify="Justify.Center">
+								<MudItem xs="12">
+									<div class="card-menue">
+										<MudCard Class="Card-with-Image">
+											<MudButton Href="Tasbeeh">
+												<MudImage Src="images/Home/Tasbih.png" Class="Card-Image" />
+											</MudButton>
+											<MudText Class="Card-Image-Text">Tasbih</MudText>
+										</MudCard>
+
+										<MudCard Class="Card-with-Image">
+											<MudButton>
+												<MudImage Src="images/Home/Wazaif.png" Class="Card-Image" />
+											</MudButton>
+											<MudText Class="Card-Image-Text">Hadist</MudText>
+										</MudCard>
+
+										<MudCard Class="Card-with-Image">
+											<MudButton>
+												<MudImage Src="images/Home/Dua.png" Class="Card-Image" />
+											</MudButton>
+											<MudText Class="Card-Image-Text">Add my Dua</MudText>
+										</MudCard>
+
+										<MudCard Class="Card-with-Image">
+											<MudButton>
+												<MudImage Src="images/Home/Quran.png" Class="Card-Image" />
+											</MudButton>
+											<MudText Class="Card-Image-Text">Quran</MudText>
+										</MudCard>
+
+										<MudCard Class="Card-with-Image">
+											<MudButton>
+												<MudImage Src="images/Home/FullFamily.png" Class="Card-Image" />
+											</MudButton>
+											<MudText Class="Card-Image-Text">Add Realtives</MudText>
+										</MudCard>
+
+										<MudCard Class="Card-with-Image">
+											<MudButton>
+												<MudImage Src="images/Home/Support.png" Class="Card-Image" />
+											</MudButton>
+											<MudText Class="Card-Image-Text">E Sawab</MudText>
+										</MudCard>
+									</div>
+								</MudItem>
+							</MudGrid>
+
+
+						</MudItem>
+						<MudGrid Justify="Justify.Center">
+							<MudItem xs="12" Style="margin: 20px 20px 80px 20px;">
+								<div class="todo-box">
+									<MudGrid Justify="Justify.Center">
+
+										<MudItem Style="margin-top:15px;">
+											<div class="todo-inner">
+												<MudCard Class="Todo-card-heading">
+													<MudImage Src="images/Home/TodoList.png" Class="Todo-card-Image" />
+													<MudText Align="Align.Center" Class="Card-todo-Text">Todo List </MudText>
+
+												</MudCard>
+											</div>
+										</MudItem>
+									</MudGrid>
+
+								@if (Tasklist.Count() > 0)
+								{
+									<MudGrid Justify="Justify.SpaceBetween">
+										<MudItem xs="12" Style="margin-top:15px; margin-right:10px; padding:10px;">
+											<div class="todo-Remainders">
+											foreach (var a in Tasklist)
+											{
+												<MudCard Class="Todo-card">
+													<MudText Class="todo-text">2:00</MudText>
+													<MudImage Class="Card-Image-todo" Src="images/Home/mosque.png" />
+													<MudText Class="todo-text">Zohar</MudText>
+
+												</MudCard>
+											}
+
+											</div>
+										</MudItem>
+									</MudGrid>
+								}
+								</div>
+							</MudItem>
+
+						</MudGrid>
+					</div>
+
+				</MudGrid>
+
+
+
+		</MudItem>
+	</MudGrid>
 </div>
 
 @code {
-    @code {
-        public bool AlarmOn { get; set; }
-    }
+	@code {
+		public bool AlarmOn { get; set; }
+	}
 }

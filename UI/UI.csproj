@@ -71,6 +71,7 @@
     <ItemGroup>
       <Folder Include="UILogs\" />
       <Folder Include="UILogs\" />
+      <Folder Include="wwwroot\documents\" />
     </ItemGroup>
 
     <ItemGroup>
