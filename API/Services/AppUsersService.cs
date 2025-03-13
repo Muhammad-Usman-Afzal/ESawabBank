@@ -8,44 +8,38 @@ namespace API.Services;
 public class AppUsersService : BaseService<AppUsers>, IAppUsersRepo
 {
     private readonly IBaseRepository<AppUsers> _baseRepo;
+    private IConfiguration _configuration;
 
-    public AppUsersService(ESawabContext context, IBaseRepository<AppUsers> baseRepo)
+    public AppUsersService(ESawabContext context, IBaseRepository<AppUsers> baseRepo, IConfiguration configuration)
         : base(context)
     {
         _baseRepo = baseRepo;
+        _configuration = configuration;
     }
 
-    public string GenerateToken(AppUsers oUser)
+    private string GenerateToken(AppUsers oUser)
     {
         try
         {
-            var claims = new List<Claim>
+            var jwtSettings = _configuration.GetSection("JwtSettings");
+            var secretKey = Encoding.UTF8.GetBytes(jwtSettings["SecretKey"]);
+
+            var tokenHandler = new JwtSecurityTokenHandler();
+            var tokenDescriptor = new SecurityTokenDescriptor
             {
+                Subject = new ClaimsIdentity(new[]
+                {
                 new Claim(ClaimTypes.Name, oUser.FirstName),
-                new Claim(ClaimTypes.NameIdentifier, oUser.Id.ToString()),
-                new Claim(JwtRegisteredClaimNames.Nbf, new DateTimeOffset(DateTime.Now).ToUnixTimeSeconds().ToString()),
-                new Claim(JwtRegisteredClaimNames.Exp, new DateTimeOffset(DateTime.Now.AddMinutes(1)).ToUnixTimeSeconds().ToString())
+                new Claim(ClaimTypes.Role, "Admin")
+            }),
+                Expires = DateTime.UtcNow.AddMinutes(Convert.ToDouble(jwtSettings["ExpiryMinutes"])),
+                Issuer = jwtSettings["Issuer"],
+                Audience = jwtSettings["Audience"],
+                SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(secretKey), SecurityAlgorithms.HmacSha256)
             };
 
-            ////Role Admin, User
-            //if (user.flgSuper)
-            //{
-            //    claims.Add(new Claim(ClaimTypes.Role, "Admin"));
-            //}
-            //else
-            //{
-            //    claims.Add(new Claim(ClaimTypes.Role, "User"));
-            //}
-
-            var Token = new JwtSecurityToken(
-                new JwtHeader(
-                    new SigningCredentials(new SymmetricSecurityKey(Encoding.UTF8.GetBytes("PTSkiSecretKeyJWTkliyaBahutSecret")), SecurityAlgorithms.HmacSha256)),
-                new JwtPayload(claims)
-                );
-
-            string TokenString = "";
-            TokenString = new JwtSecurityTokenHandler().WriteToken(Token);
-            return TokenString;
+            var token = tokenHandler.CreateToken(tokenDescriptor);
+            return tokenHandler.WriteToken(token);
         }
         catch (Exception ex)
         {
@@ -103,6 +97,31 @@ public class AppUsersService : BaseService<AppUsers>, IAppUsersRepo
         {
             APILogger.WriteLog(ex);
             return null;
+        }
+    }
+
+    public async Task<AppUsers> ValidateLogin(AppUsers AppUsers)
+    {
+        try
+        {
+            AppUsers User = new AppUsers();
+
+            User = await _baseRepo.GetSingleByCondition(o => o.Contact == AppUsers.Contact && EF.Functions.Collate(o.Password, "SQL_Latin1_General_CP1_CS_AS") == AppUsers.Password) ?? new AppUsers();
+
+            if (User != null && User.Id > 0)
+            {
+                User.BearerToken = GenerateToken(User);
+                return User;
+            }
+            else
+            {
+                return new AppUsers();
+            }
+        }
+        catch (Exception ex)
+        {
+            APILogger.WriteLog(ex);
+            return new AppUsers();
         }
     }
 

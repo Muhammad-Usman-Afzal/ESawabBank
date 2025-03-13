@@ -10,5 +10,5 @@ public class EsawabDetailsServiceUI : BaseServiceUI<EsawabDetails>, IEsawabDetai
         _httpClient = httpClient;
     }
 
-    
+
 }

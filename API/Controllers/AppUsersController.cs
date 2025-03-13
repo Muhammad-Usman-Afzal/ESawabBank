@@ -1,5 +1,8 @@
-﻿namespace API.Controllers;
+﻿using Microsoft.AspNetCore.Authorization;
 
+namespace API.Controllers;
+
+[Authorize]
 [Route("api/[controller]")]
 [ApiController]
 public class AppUsersController : ControllerBase
@@ -40,7 +43,7 @@ public class AppUsersController : ControllerBase
         }
     }
 
-
+    [AllowAnonymous]
     [HttpPost("Create")]
     public async Task<ActionResult<AppUsers>> Create(AppUsers appUsers)
     {
@@ -115,7 +118,7 @@ public class AppUsersController : ControllerBase
     //    }
     //    catch (Exception ex) { APILogger.WriteLog(ex); return new AppUsers(); }
     //}
-    
+
     // PUT: api/AppUsers/5
     //[HttpPut("{id}")]
     //public async Task<IActionResult> PutAppUsers(int id, AppUsers AppUsers)
@@ -170,5 +173,19 @@ public class AppUsersController : ControllerBase
     //{
     //    return (_context.AppUsers?.Any(e => e.Id == id)).GetValueOrDefault();
     //}
+
+    [AllowAnonymous]
+    [HttpPost("ValidateLogin")]
+    public async Task<ActionResult<AppUsers>> ValidateLogin(AppUsers oUser)
+    {
+        try
+        {
+            if (oUser == null || string.IsNullOrEmpty(oUser.Contact) || string.IsNullOrEmpty(oUser.Password))
+                return Problem("Please provide Usercode & Password both");
+
+            return await _AppUsersRepo.ValidateLogin(oUser);
+        }
+        catch (Exception ex) { APILogger.WriteLog(ex); return new AppUsers(); }
+    }
 
 }

@@ -10,3 +10,4 @@ global using Blazored.LocalStorage;
 global using Microsoft.AspNetCore.Components.Authorization;
 global using UI.Authentication;
 global using Microsoft.AspNetCore.Components;
+global using System.Net.Http.Headers;

@@ -4,29 +4,27 @@ public class AppUsersServiceUI : BaseServiceUI<AppUsers>, IAppUsersRepoUI
 {
     private readonly HttpClient _httpClient;
     private readonly AuthenticationStateProvider oAuth;
-    private readonly ILocalStorageService oStorageService;
 
-    public AppUsersServiceUI(HttpClient httpClient,AuthenticationStateProvider authenticationState, ILocalStorageService localStorage)
+    public AppUsersServiceUI(HttpClient httpClient,AuthenticationStateProvider authenticationState)
         : base(httpClient)
     {
         _httpClient = httpClient;
         oAuth= authenticationState;
-        oStorageService = localStorage;
     }
 
     public async Task<AppUsers> ValidateLogin(AppUsers oModel)
     {
         try
         {
-            var result = await _httpClient.PostAsJsonAsync("AppUsers/ValidateLogin", oModel)
-                .Result.Content.ReadFromJsonAsync<AppUsers>();
+            var response = await _httpClient.PostAsJsonAsync("AppUsers/ValidateLogin", oModel);
+            var result = await response.Content.ReadFromJsonAsync<AppUsers>();
 
-            //if (!string.IsNullOrEmpty(result.BearerToken))
-            //{
-            //    await oStorageService.SetItemAsync("User", result);
-            //    ((AuthStateProvider)oAuth).NotifyUserAuthentication(result.BearerToken);
-            //    return result;
-            //}
+            if (!string.IsNullOrEmpty(result.BearerToken))
+            {
+                Preferences.Set("User", JsonSerializer.Serialize(result));
+                ((AuthStateProvider)oAuth).NotifyUserAuthentication(result.BearerToken);
+                return result;
+            }
             return result;
         }
         catch (Exception ex)
@@ -35,4 +33,5 @@ public class AppUsersServiceUI : BaseServiceUI<AppUsers>, IAppUsersRepoUI
             return new AppUsers();
         }
     }
+
 }

@@ -28,11 +28,12 @@ namespace API.Data
             modelBuilder.Entity<EssaleSawab>().Navigation(x => x.Esawab).AutoInclude();
             modelBuilder.Entity<EssaleSawab>().Navigation(x => x.CreatedBy).AutoInclude();
 
+            modelBuilder.Entity<Cities>().Navigation(x => x.Country).AutoInclude();
+
             //modelBuilder.Entity<EsawabSubCategory>().Navigation(x => x.Cat).AutoInclude();
 
             //modelBuilder.Entity<EsawabDetails>().Navigation(x => x.Cat).AutoInclude();
             //modelBuilder.Entity<EsawabDetails>().Navigation(x => x.SubCat).AutoInclude();
-
 
             #region Seed EsawabCategory
             modelBuilder.Entity<EsawabCategory>().HasData(
@@ -57,95 +58,95 @@ namespace API.Data
 
             #region Seed EsawabDetails
             modelBuilder.Entity<EsawabDetails>().HasData(
-               new EsawabDetails { Id = 1,   Name = "Alif Lam Meem (الم)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 2,   Name = "Sayaqool (سیقول)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 3,   Name = "Tilkal Rusul (تلك الرسل)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 4,   Name = "Lan Tanaalu (لن تنالوا)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 5,   Name = "Wal Mohsanat (والمحصنات)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 6,   Name = "La Yuhibbullah (لا يحب الله)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 7,   Name = "Wa Iza Samiu (وإذا سمعوا)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 8,   Name = "Wa Lau Annana (ولو أننا)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 9,   Name = "Qad Aflaha (قد أفلح)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 10,  Name = "Wa A'lamu(واعلموا)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 11,  Name = "Yatazeroon (يعتذرون)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 12,  Name = "Wa Mamin Da'aba(وما من دابة)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 13,  Name = "Wa Ma Ubrioo (وما أبرئ)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 14,  Name = "Rubama (ربما)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 15,  Name = "Subhana (سبحان)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 16,  Name = "Qal Alam (قال ألم)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 17,  Name = "Aqtarabat (اقتربت)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 18,  Name = "Qadd Aflaha (قد أفلح)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 19,  Name = "Wa Qalallazina (وقال الذين)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 20,  Name = "A'man Khalaq(أمن خلق)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 21,  Name = "Utlu Ma Oohi (اتل ما أوحي)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 22,  Name = "Wa Manyaqnut (ومن يقنت)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 23,  Name = "Wa Mali (وما لي)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 24,  Name = "Faman Azlam (فمن أظلم)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 25,  Name = "Elahe Yuruddu (إليه يرد)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 26,  Name = "Ha'a Meem(حم)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 27,  Name = "Qala Fama Khatbukum (قال فما خطبكم)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 28,  Name = "Qadd Sami Allah (قد سمع الله)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 29,  Name = "Tabarakallazi (تبارك الذي)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 30,  Name = "Amma Yatasa'aloon(عما يتساءلون)", CatId = 1, SubCatId = 2 },
-               new EsawabDetails { Id = 31,  Name = "Surah Al-Fatihah (سورة الفاتحة)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 32,  Name = "Surah Al-Baqarah (سورة البقرة)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 33,  Name = "Surah Aal-E-Imran (سورة آل عمران)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 34,  Name = "Surah An-Nisa (سورة النساء)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 35,  Name = "Surah Al-Maidah (سورة المائدة)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 36,  Name = "Surah Al-An'am(سورة الأنعام)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 37,  Name = "Surah Al-A'raf(سورة الأعراف)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 38,  Name = "Surah Al-Anfal (سورة الأنفال)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 39,  Name = "Surah At-Tawbah (سورة التوبة)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 40,  Name = "Surah Yunus (سورة يونس)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 41,  Name = "Surah Hud (سورة هود)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 42,  Name = "Surah Yusuf (سورة يوسف)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 43,  Name = "Surah Ar-Ra'd(سورة الرعد)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 44,  Name = "Surah Ibrahim (سورة إبراهيم)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 45,  Name = "Surah Al-Hijr (سورة الحجر)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 46,  Name = "Surah An-Nahl (سورة النحل)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 47,  Name = "Surah Al-Isra (سورة الإسراء)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 48,  Name = "Surah Al-Kahf (سورة الكهف)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 49,  Name = "Surah Maryam (سورة مريم)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 50,  Name = "Surah Ta-Ha (سورة طه)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 61,  Name = "Surah Al-Anbiya (سورة الأنبياء)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 62,  Name = "Surah Al-Hajj (سورة الحج)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 63,  Name = "Surah Al-Mu'minun(سورة المؤمنون)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 64,  Name = "Surah An-Nur (سورة النور)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 65,  Name = "Surah Al-Furqan (سورة الفرقان)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 66,  Name = "Surah Ash-Shu'ara(سورة الشعراء)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 67,  Name = "Surah An-Naml (سورة النمل)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 68,  Name = "Surah Al-Qasas (سورة القصص)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 69,  Name = "Surah Al-Ankabut (سورة العنكبوت)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 70,  Name = "Surah Ar-Rum (سورة الروم)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 71,  Name = "Surah Luqman (سورة لقمان)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 72,  Name = "Surah As-Sajda (سورة السجدة)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 73,  Name = "Surah Al-Ahzab (سورة الأحزاب)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 74,  Name = "Surah Saba (سورة سبأ)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 75,  Name = "Surah Fatir (سورة فاطر)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 76,  Name = "Surah Ya-Sin (سورة يس)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 77,  Name = "Surah As-Saffat (سورة الصافات)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 78,  Name = "Surah Sad (سورة ص)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 79,  Name = "Surah Az-Zumar (سورة الزمر)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 80,  Name = "Surah Ghafir (سورة غافر)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 81,  Name = "Surah Fussilat (سورة فصلت)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 82,  Name = "Surah Ash-Shura (سورة الشورى)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 83,  Name = "Surah Az-Zukhruf (سورة الزخرف)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 84,  Name = "Surah Ad-Dukhan (سورة الدخان)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 85,  Name = "Surah Al-Jathiya (سورة الجاثية)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 86,  Name = "Surah Al-Ahqaf (سورة الأحقاف)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 87,  Name = "Surah Muhammad (سورة محمد)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 88,  Name = "Surah Al-Fath (سورة الفتح)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 89,  Name = "Surah Al-Hujurat (سورة الحجرات)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 90,  Name = "Surah Qaf (سورة ق)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 91,  Name = "Surah Adh-Dhariyat (سورة الذاريات)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 92,  Name = "Surah At-Tur (سورة الطور)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 93,  Name = "Surah An-Najm (سورة النجم)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 94,  Name = "Surah Al-Qamar (سورة القمر)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 95,  Name = "Surah Ar-Rahman (سورة الرحمن)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 96,  Name = "Surah Al-Waqia (سورة الواقعة)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 97,  Name = "Surah Al-Hadid (سورة الحديد)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 98,  Name = "Surah Al-Mujadila (سورة المجادلة)", CatId = 1, SubCatId = 3 },
-               new EsawabDetails { Id = 99,  Name = "Surah Al-Hashr (سورة الحشر)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 1, Name = "Alif Lam Meem (الم)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 2, Name = "Sayaqool (سیقول)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 3, Name = "Tilkal Rusul (تلك الرسل)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 4, Name = "Lan Tanaalu (لن تنالوا)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 5, Name = "Wal Mohsanat (والمحصنات)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 6, Name = "La Yuhibbullah (لا يحب الله)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 7, Name = "Wa Iza Samiu (وإذا سمعوا)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 8, Name = "Wa Lau Annana (ولو أننا)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 9, Name = "Qad Aflaha (قد أفلح)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 10, Name = "Wa A'lamu(واعلموا)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 11, Name = "Yatazeroon (يعتذرون)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 12, Name = "Wa Mamin Da'aba(وما من دابة)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 13, Name = "Wa Ma Ubrioo (وما أبرئ)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 14, Name = "Rubama (ربما)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 15, Name = "Subhana (سبحان)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 16, Name = "Qal Alam (قال ألم)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 17, Name = "Aqtarabat (اقتربت)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 18, Name = "Qadd Aflaha (قد أفلح)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 19, Name = "Wa Qalallazina (وقال الذين)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 20, Name = "A'man Khalaq(أمن خلق)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 21, Name = "Utlu Ma Oohi (اتل ما أوحي)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 22, Name = "Wa Manyaqnut (ومن يقنت)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 23, Name = "Wa Mali (وما لي)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 24, Name = "Faman Azlam (فمن أظلم)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 25, Name = "Elahe Yuruddu (إليه يرد)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 26, Name = "Ha'a Meem(حم)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 27, Name = "Qala Fama Khatbukum (قال فما خطبكم)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 28, Name = "Qadd Sami Allah (قد سمع الله)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 29, Name = "Tabarakallazi (تبارك الذي)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 30, Name = "Amma Yatasa'aloon(عما يتساءلون)", CatId = 1, SubCatId = 2 },
+               new EsawabDetails { Id = 31, Name = "Surah Al-Fatihah (سورة الفاتحة)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 32, Name = "Surah Al-Baqarah (سورة البقرة)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 33, Name = "Surah Aal-E-Imran (سورة آل عمران)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 34, Name = "Surah An-Nisa (سورة النساء)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 35, Name = "Surah Al-Maidah (سورة المائدة)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 36, Name = "Surah Al-An'am(سورة الأنعام)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 37, Name = "Surah Al-A'raf(سورة الأعراف)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 38, Name = "Surah Al-Anfal (سورة الأنفال)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 39, Name = "Surah At-Tawbah (سورة التوبة)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 40, Name = "Surah Yunus (سورة يونس)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 41, Name = "Surah Hud (سورة هود)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 42, Name = "Surah Yusuf (سورة يوسف)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 43, Name = "Surah Ar-Ra'd(سورة الرعد)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 44, Name = "Surah Ibrahim (سورة إبراهيم)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 45, Name = "Surah Al-Hijr (سورة الحجر)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 46, Name = "Surah An-Nahl (سورة النحل)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 47, Name = "Surah Al-Isra (سورة الإسراء)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 48, Name = "Surah Al-Kahf (سورة الكهف)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 49, Name = "Surah Maryam (سورة مريم)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 50, Name = "Surah Ta-Ha (سورة طه)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 61, Name = "Surah Al-Anbiya (سورة الأنبياء)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 62, Name = "Surah Al-Hajj (سورة الحج)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 63, Name = "Surah Al-Mu'minun(سورة المؤمنون)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 64, Name = "Surah An-Nur (سورة النور)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 65, Name = "Surah Al-Furqan (سورة الفرقان)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 66, Name = "Surah Ash-Shu'ara(سورة الشعراء)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 67, Name = "Surah An-Naml (سورة النمل)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 68, Name = "Surah Al-Qasas (سورة القصص)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 69, Name = "Surah Al-Ankabut (سورة العنكبوت)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 70, Name = "Surah Ar-Rum (سورة الروم)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 71, Name = "Surah Luqman (سورة لقمان)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 72, Name = "Surah As-Sajda (سورة السجدة)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 73, Name = "Surah Al-Ahzab (سورة الأحزاب)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 74, Name = "Surah Saba (سورة سبأ)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 75, Name = "Surah Fatir (سورة فاطر)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 76, Name = "Surah Ya-Sin (سورة يس)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 77, Name = "Surah As-Saffat (سورة الصافات)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 78, Name = "Surah Sad (سورة ص)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 79, Name = "Surah Az-Zumar (سورة الزمر)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 80, Name = "Surah Ghafir (سورة غافر)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 81, Name = "Surah Fussilat (سورة فصلت)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 82, Name = "Surah Ash-Shura (سورة الشورى)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 83, Name = "Surah Az-Zukhruf (سورة الزخرف)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 84, Name = "Surah Ad-Dukhan (سورة الدخان)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 85, Name = "Surah Al-Jathiya (سورة الجاثية)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 86, Name = "Surah Al-Ahqaf (سورة الأحقاف)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 87, Name = "Surah Muhammad (سورة محمد)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 88, Name = "Surah Al-Fath (سورة الفتح)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 89, Name = "Surah Al-Hujurat (سورة الحجرات)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 90, Name = "Surah Qaf (سورة ق)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 91, Name = "Surah Adh-Dhariyat (سورة الذاريات)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 92, Name = "Surah At-Tur (سورة الطور)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 93, Name = "Surah An-Najm (سورة النجم)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 94, Name = "Surah Al-Qamar (سورة القمر)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 95, Name = "Surah Ar-Rahman (سورة الرحمن)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 96, Name = "Surah Al-Waqia (سورة الواقعة)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 97, Name = "Surah Al-Hadid (سورة الحديد)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 98, Name = "Surah Al-Mujadila (سورة المجادلة)", CatId = 1, SubCatId = 3 },
+               new EsawabDetails { Id = 99, Name = "Surah Al-Hashr (سورة الحشر)", CatId = 1, SubCatId = 3 },
                new EsawabDetails { Id = 100, Name = "Surah Al-Mumtahanah (سورة الممتحنة)", CatId = 1, SubCatId = 3 },
                new EsawabDetails { Id = 101, Name = "Surah As-Saff (سورة الصف)", CatId = 1, SubCatId = 3 },
                new EsawabDetails { Id = 102, Name = "Surah Al-Jumu'a(سورة الجمعة)", CatId = 1, SubCatId = 3 },
@@ -767,12 +768,101 @@ namespace API.Data
                new EsawabDetails { Id = 718, Name = "Manzil - 5", CatId = 1, SubCatId = 5 },
                new EsawabDetails { Id = 719, Name = "Manzil - 6", CatId = 1, SubCatId = 5 },
                new EsawabDetails { Id = 720, Name = "Manzil - 7", CatId = 1, SubCatId = 5 }
-               );                       
-                                        
-            #endregion                  
-                                        
-        }                               
-                                        
+               );
+
+            #endregion
+
+            #region Seed Countries
+
+            modelBuilder.Entity<Countries>().HasData(
+                new Countries { Id = 1, CountryCode = "+92", CountryName = "Pakistan", FlagUrl = "https://flagcdn.com/w320/pk.png" },
+                new Countries { Id = 2, CountryCode = "+93", CountryName = "Afghanistan", FlagUrl = "https://flagcdn.com/w320/af.png" },
+                new Countries { Id = 3, CountryCode = "+880", CountryName = "Bangladesh", FlagUrl = "https://flagcdn.com/w320/bd.png" },
+                new Countries { Id = 4, CountryCode = "+966", CountryName = "Saudi Arabia", FlagUrl = "https://flagcdn.com/w320/sa.png" },
+                new Countries { Id = 5, CountryCode = "+98", CountryName = "Iran", FlagUrl = "https://flagcdn.com/w320/ir.png" },
+                new Countries { Id = 6, CountryCode = "+964", CountryName = "Iraq", FlagUrl = "https://flagcdn.com/w320/iq.png" },
+                new Countries { Id = 7, CountryCode = "+968", CountryName = "Oman", FlagUrl = "https://flagcdn.com/w320/om.png" },
+                new Countries { Id = 8, CountryCode = "+974", CountryName = "Qatar", FlagUrl = "https://flagcdn.com/w320/qa.png" },
+                new Countries { Id = 9, CountryCode = "+970", CountryName = "Palestine", FlagUrl = "https://flagcdn.com/w320/ps.png" },
+                new Countries { Id = 10, CountryCode = "+90", CountryName = "Turkey", FlagUrl = "https://flagcdn.com/w320/tr.png" },
+                new Countries { Id = 11, CountryCode = "+971", CountryName = "United Arab Emirates", FlagUrl = "https://flagcdn.com/w320/ae.png" },
+                new Countries { Id = 12, CountryCode = "+91", CountryName = "India", FlagUrl = "https://flagcdn.com/w320/in.png" },
+                new Countries { Id = 13, CountryCode = "+86", CountryName = "China", FlagUrl = "https://flagcdn.com/w320/cn.png" },
+                new Countries { Id = 14, CountryCode = "+81", CountryName = "Japan", FlagUrl = "https://flagcdn.com/w320/jp.png" }
+            );
+
+            #endregion
+
+            #region Seed Cities
+
+            modelBuilder.Entity<Cities>().HasData(
+                // Pakistan
+                new Cities { Id = 1, CityCode = "KHI", CityName = "Karachi", CountryId = 1 },
+                new Cities { Id = 2, CityCode = "LHE", CityName = "Lahore", CountryId = 1 },
+                new Cities { Id = 3, CityCode = "ISB", CityName = "Islamabad", CountryId = 1 },
+                new Cities { Id = 4, CityCode = "FSD", CityName = "Faisalabad", CountryId = 1 },
+
+                // Afghanistan
+                new Cities { Id = 5, CityCode = "KBL", CityName = "Kabul", CountryId = 2 },
+                new Cities { Id = 6, CityCode = "KDH", CityName = "Kandahar", CountryId = 2 },
+                new Cities { Id = 7, CityCode = "HEA", CityName = "Herat", CountryId = 2 },
+
+                // Bangladesh
+                new Cities { Id = 8, CityCode = "DAC", CityName = "Dhaka", CountryId = 3 },
+                new Cities { Id = 9, CityCode = "CGP", CityName = "Chittagong", CountryId = 3 },
+                new Cities { Id = 10, CityCode = "KHL", CityName = "Khulna", CountryId = 3 },
+
+                // Saudi Arabia
+                new Cities { Id = 11, CityCode = "RUH", CityName = "Riyadh", CountryId = 4 },
+                new Cities { Id = 12, CityCode = "JED", CityName = "Jeddah", CountryId = 4 },
+                new Cities { Id = 13, CityCode = "MEC", CityName = "Mecca", CountryId = 4 },
+                new Cities { Id = 14, CityCode = "MED", CityName = "Medina", CountryId = 4 },
+
+                // Iran
+                new Cities { Id = 15, CityCode = "THR", CityName = "Tehran", CountryId = 5 },
+                new Cities { Id = 16, CityCode = "MHD", CityName = "Mashhad", CountryId = 5 },
+
+                // Iraq
+                new Cities { Id = 17, CityCode = "BGW", CityName = "Baghdad", CountryId = 6 },
+                new Cities { Id = 18, CityCode = "BSR", CityName = "Basra", CountryId = 6 },
+
+                // Oman
+                new Cities { Id = 19, CityCode = "MCT", CityName = "Muscat", CountryId = 7 },
+
+                // Qatar
+                new Cities { Id = 20, CityCode = "DOH", CityName = "Doha", CountryId = 8 },
+
+                // Palestine
+                new Cities { Id = 21, CityCode = "RAM", CityName = "Ramallah", CountryId = 9 },
+                new Cities { Id = 22, CityCode = "GAZ", CityName = "Gaza City", CountryId = 9 },
+
+                // Turkey
+                new Cities { Id = 23, CityCode = "ANK", CityName = "Ankara", CountryId = 10 },
+                new Cities { Id = 24, CityCode = "IST", CityName = "Istanbul", CountryId = 10 },
+
+                // UAE
+                new Cities { Id = 25, CityCode = "AUH", CityName = "Abu Dhabi", CountryId = 11 },
+                new Cities { Id = 26, CityCode = "DXB", CityName = "Dubai", CountryId = 11 },
+
+                // India
+                new Cities { Id = 27, CityCode = "DEL", CityName = "New Delhi", CountryId = 12 },
+                new Cities { Id = 28, CityCode = "BOM", CityName = "Mumbai", CountryId = 12 },
+                new Cities { Id = 29, CityCode = "BLR", CityName = "Bangalore", CountryId = 12 },
+
+                // China
+                new Cities { Id = 30, CityCode = "BJG", CityName = "Beijing", CountryId = 13 },
+                new Cities { Id = 31, CityCode = "SHA", CityName = "Shanghai", CountryId = 13 },
+                new Cities { Id = 32, CityCode = "CAN", CityName = "Guangzhou", CountryId = 13 },
+
+                // Japan
+                new Cities { Id = 33, CityCode = "TYO", CityName = "Tokyo", CountryId = 14 },
+                new Cities { Id = 34, CityCode = "OSA", CityName = "Osaka", CountryId = 14 }
+            );
+
+            #endregion
+
+        }
+
         public DbSet<Models.AppUsers> AppUsers { get; set; } = default!;
         public DbSet<Models.Dua> Dua { get; set; } = default!;
         public DbSet<Models.EsawabDetails> EsawabDetails { get; set; } = default!;
@@ -782,68 +872,69 @@ namespace API.Data
         public DbSet<Models.Lawahikeen> Lawahikeen { get; set; } = default!;
         public DbSet<Models.SawabRequest> SawabRequest { get; set; } = default!;
         public DbSet<Models.UserTask> UserTask { get; set; } = default!;
-    }                                   
-}                                       
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
-                                        
+        public DbSet<Models.Countries> Countries { get; set; } = default!;
+        public DbSet<Models.Cities> Cities { get; set; } = default!;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

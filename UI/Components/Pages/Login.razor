@@ -43,7 +43,7 @@
                                       border-radius: 5px;
                                       color:white;
                                       padding:5px"
-                                           @bind-Value="TextValue" Label="Email or Mobile Number" Variant="Variant.Text" Text="Aamir Saifi"></MudTextField>
+                                           @bind-Value="Model.Contact" Label="Email or Mobile Number" Variant="Variant.Text"></MudTextField>
 
                         </MudItem>
                         <MudItem xs="10">
@@ -53,15 +53,24 @@
                                       border-radius: 5px;
                                       color:white;
                                       padding:5px"
-                                          @bind-Value="password" Label="Password" Variant="Variant.Text"
-                                           InputType="@PasswordInput" Adornment="Adornment.End" AdornmentIcon="@PasswordInputIcon" OnAdornmentClick="ButtonTestclick" AdornmentAriaLabel="Show Password" Text="12345678"></MudTextField>
+                                          @bind-Value="Model.Password" Label="Password" Variant="Variant.Text"
+                                           InputType="@PasswordInput" Adornment="Adornment.End" AdornmentIcon="@PasswordInputIcon" OnAdornmentClick="ButtonTestclick" AdornmentAriaLabel="Show Password"></MudTextField>
 
                         </MudItem>
 
 
                         <MudItem xs="8">
-
-                            <MudButton Class="button-styl" Style="margin-top:5px;color:#5D8082" Variant="Variant.Filled" Color="Color.Secondary" OnClick="NavigateToHome">Login</MudButton>
+                             <MudButton Disabled="@_processing" EndIcon="@Icons.Material.Rounded.Login" Class="button-styl" Style="margin-top:5px;color:#5D8082" Variant="Variant.Filled" Color="Color.Secondary" OnClick="ValidateLogin">
+                                 @if (_processing)
+                                {
+                                    <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
+                                    <MudText Class="ms-2">Processing</MudText>
+                                }
+                                else
+                                {
+                                    <MudText>Login</MudText>
+                                }
+                            </MudButton>
                         </MudItem>
 
 
@@ -84,60 +93,3 @@
 
     </MudItem>
 </MudGrid>
-
-@code {
-    public string TextValue { get; set; }
-    public string password { get; set; }
-    bool isShow;
-    InputType PasswordInput = InputType.Password;
-    string PasswordInputIcon = Icons.Material.Filled.VisibilityOff;
-
-    void ButtonTestclick()
-    {
-        @if (isShow)
-        {
-            isShow = false;
-            PasswordInputIcon = Icons.Material.Filled.VisibilityOff;
-            PasswordInput = InputType.Password;
-        }
-        else
-        {
-            isShow = true;
-            PasswordInputIcon = Icons.Material.Filled.Visibility;
-            PasswordInput = InputType.Text;
-        }
-    }
-    bool success;
-    string[] errors = { };
-    MudTextField<string> pwField1;
-    MudForm form;
-
-
-
-    private string PasswordMatch(string arg)
-    {
-        if (pwField1.Value != arg)
-            return "Passwords don't match";
-        return null;
-    }
-    [Inject]
-    private NavigationManager Navigation { get; set; }
-
-
-
-    //back button
-    private void back()
-    {
-        Navigation.NavigateTo("/");
-    }
-    //Sig nUp
-    private void NavigateToSignUp()
-    {
-        Navigation.NavigateTo("/signup");
-    }
-    private void NavigateToHome()
-    {
-        Navigation.NavigateTo("/home");
-    }
-
-}

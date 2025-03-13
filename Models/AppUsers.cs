@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Models
 {
@@ -15,16 +11,16 @@ namespace Models
         public DateTime? DOB { get; set; }
         public int? Age { get; set; }
         
-        
         //Contact information
         public string Email { get; set; }
         public string Contact { get; set; }
-
+        public string Password { get; set; }
+        [NotMapped]
+        public string BearerToken { get; set; }
 
         //Qulification
         public bool? IsHafiz { get; set; }
         public bool? IsAcademicEdu { get; set; }
-
 
         //Other information
         public string Country { get; set; }

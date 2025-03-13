@@ -18,7 +18,8 @@ namespace UI
                     
                 });
 
-            string APIBaseUrl = "https://localhost:7241/api/"; //builder.Configuration.GetSection("APIBaseUrl").Value ?? "";
+            string APIBaseUrl = "http://192.168.43.128:8081/api/"; // Sharjeel Laptop IIS
+            //string APIBaseUrl = "https://localhost:7241/api/"; // By Defual VS
             //string APIBaseUrl = "http://192.168.1.133:7241/api/"; //builder.Configuration.GetSection("APIBaseUrl").Value ?? "";
 
             // Add services to the container.
@@ -64,6 +65,14 @@ namespace UI
                 client.BaseAddress = new Uri(APIBaseUrl);
             });
             builder.Services.AddHttpClient<IEsawabSubCategoryRepoUI, EsawabSubCategoryServiceUI>(client =>
+            {
+                client.BaseAddress = new Uri(APIBaseUrl);
+            });
+            builder.Services.AddHttpClient<ICountriesRepoUI, CountriesServiceUI>(client =>
+            {
+                client.BaseAddress = new Uri(APIBaseUrl);
+            });
+            builder.Services.AddHttpClient<ICitiesRepoUI, CitiesServiceUI>(client =>
             {
                 client.BaseAddress = new Uri(APIBaseUrl);
             });

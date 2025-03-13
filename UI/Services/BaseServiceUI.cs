@@ -9,25 +9,35 @@ public class BaseServiceUI<T> : IBaseRepoUI<T> where T : BaseEntity
         _httpClient = httpClient;
     }
 
-    //public async Task<List<T>> GetAll(string APIName)
-    //{
-    //    try
-    //    {
-    //        var res = await _httpClient.GetFromJsonAsync<List<T>>(APIName);
-    //        return res;
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        //UILog.GenerateLogs(ex);
-    //        return null;
-    //    }
-    //}
+    private async Task SetAuthorizationHeader()
+    {
+        try
+        {
+            string userJson = Preferences.Get("User", string.Empty);
+
+            if (!string.IsNullOrEmpty(userJson))
+            {
+                var userSession = JsonSerializer.Deserialize<AppUsers>(userJson);
+                string token = userSession?.BearerToken ?? string.Empty;
+
+                if (!string.IsNullOrEmpty(token))
+                {
+                    _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            UILogger.WriteLog(ex);
+        }
+    }
 
     public async Task<List<T>> GetAll(string APIName)
     {
         try
         {
-            return await _httpClient.GetFromJsonAsync<List<T>>(APIName);
+            await SetAuthorizationHeader();
+            return await _httpClient.GetFromJsonAsync<List<T>>(APIName) ?? new List<T>();
         }
         catch (Exception ex)
         {
@@ -40,7 +50,8 @@ public class BaseServiceUI<T> : IBaseRepoUI<T> where T : BaseEntity
     {
         try
         {
-            return await _httpClient.GetFromJsonAsync<List<T>>(APIName);
+            await SetAuthorizationHeader();
+            return await _httpClient.GetFromJsonAsync<List<T>>(APIName) ?? new List<T>();
         }
         catch (Exception ex)
         {
@@ -53,6 +64,7 @@ public class BaseServiceUI<T> : IBaseRepoUI<T> where T : BaseEntity
     {
         try
         {
+            await SetAuthorizationHeader();
             return await _httpClient.GetFromJsonAsync<T>(APIName);
         }
         catch (Exception ex)
@@ -66,6 +78,7 @@ public class BaseServiceUI<T> : IBaseRepoUI<T> where T : BaseEntity
     {
         try
         {
+            await SetAuthorizationHeader();
             return _httpClient.GetFromJsonAsync<T>(APIName).Result;
         }
         catch (Exception ex)
@@ -75,10 +88,11 @@ public class BaseServiceUI<T> : IBaseRepoUI<T> where T : BaseEntity
         }
     }
 
-    public bool GetBooleanByCondition(string APIName)
+    public async Task<bool> GetBooleanByCondition(string APIName)
     {
         try
         {
+            await SetAuthorizationHeader();
             return _httpClient.GetFromJsonAsync<bool>(APIName).Result;
         }
         catch (Exception ex)
@@ -117,6 +131,7 @@ public class BaseServiceUI<T> : IBaseRepoUI<T> where T : BaseEntity
     {
         try
         {
+            await SetAuthorizationHeader();
             return await _httpClient.PostAsJsonAsync(APIName, entity)
             .Result.Content.ReadFromJsonAsync<T>();
         }
@@ -131,6 +146,7 @@ public class BaseServiceUI<T> : IBaseRepoUI<T> where T : BaseEntity
     {
         try
         {
+            await SetAuthorizationHeader();
             return await _httpClient.PostAsJsonAsync(APIName, entity)
             .Result.Content.ReadFromJsonAsync<T>();
         }
@@ -145,6 +161,7 @@ public class BaseServiceUI<T> : IBaseRepoUI<T> where T : BaseEntity
     {
         try
         {
+            await SetAuthorizationHeader();
             return await _httpClient.GetFromJsonAsync<T>(APIName);
         }
         catch (Exception ex)
@@ -158,6 +175,7 @@ public class BaseServiceUI<T> : IBaseRepoUI<T> where T : BaseEntity
     {
         try
         {
+            await SetAuthorizationHeader();
             await _httpClient.PostAsJsonAsync(APIName, EntitiesCollection);
         }
         catch (Exception ex)
@@ -170,6 +188,7 @@ public class BaseServiceUI<T> : IBaseRepoUI<T> where T : BaseEntity
     {
         try
         {
+            await SetAuthorizationHeader();
             return await _httpClient.PostAsJsonAsync(APIName, EntitiesCollection)
             .Result.Content.ReadFromJsonAsync<bool>();
         }
@@ -177,6 +196,20 @@ public class BaseServiceUI<T> : IBaseRepoUI<T> where T : BaseEntity
         {
             UILogger.WriteLog(ex);
             return false;
+        }
+    }
+
+    public async Task<string> GetSingleByColumnAsync(string APIName)
+    {
+        try
+        {
+            await SetAuthorizationHeader();
+            return await _httpClient.GetStringAsync(APIName);
+        }
+        catch (Exception ex)
+        {
+            UILogger.WriteLog(ex);
+            return string.Empty;
         }
     }
 
@@ -278,5 +311,4 @@ public class BaseServiceUI<T> : IBaseRepoUI<T> where T : BaseEntity
         }
         return val;
     }
-
 }
