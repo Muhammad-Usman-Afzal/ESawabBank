@@ -72,7 +72,7 @@ var bearerTokenSecurity = new OpenApiSecurityRequirement
                          };
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new OpenApiInfo { Title = "Trade Management System", Version = "v1" });
+    c.SwaggerDoc("v1", new OpenApiInfo { Title = "E-Sawwab App - API ", Version = "v1" });
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         In = ParameterLocation.Header,
