@@ -43,28 +43,33 @@ namespace UI.Components.Pages
         private bool _visible;
         private readonly DialogOptions _backdropClick = new() { BackdropClick = false, Position = DialogPosition.Center };
 
-        //protected override async Task OnAfterRenderAsync(bool firstRender)
-        //{
-        //    try
-        //    {
-        //        await base.OnAfterRenderAsync(firstRender);
+        protected override async Task OnAfterRenderAsync(bool firstRender)
+        {
+            try
+            {
+                await base.OnAfterRenderAsync(firstRender);
 
-        //        if (firstRender)
-        //        {
-        //            UserSession = await _localStorage.GetItemAsync<AppUsers>("User");
-        //            if (UserSession == null)
-        //            {
-        //                navigation.NavigateTo("/signin");
-        //            }
-        //            else
-        //            {
-        //                await OnInitializedAsync();
-        //                StateHasChanged();
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex) { UILogger.WriteLog(ex); }
-        //}
+                if (firstRender)
+                {
+                    string userJson = Preferences.Get("User", string.Empty);
+
+                    if (!string.IsNullOrEmpty(userJson))
+                    {
+                        UserSession = JsonSerializer.Deserialize<AppUsers>(userJson) ?? new AppUsers();
+                    }
+                    if (UserSession == null || UserSession.Id == 0)
+                    {
+                        navigation.NavigateTo("/signin");
+                    }
+                    else
+                    {
+                        await OnInitializedAsync();
+                        StateHasChanged();
+                    }
+                }
+            }
+            catch (Exception ex) { UILogger.WriteLog(ex); }
+        }
 
         protected override async Task OnInitializedAsync()
         {
@@ -73,7 +78,7 @@ namespace UI.Components.Pages
                 _processing = true;
                 _ = InvokeAsync(StateHasChanged);
 
-                if (true || UserSession != null)
+                if (UserSession != null)
                 {
                     eSawabList = await _essaleSawabRepoUI.GetAll("EssaleSawab/GetEssaleSawab") ?? new List<EssaleSawab>();
                     sawabDetailsList = await _esawabDetailsRepoUI.GetAll($"EsawabDetails/GetEsawabDetailsBySubCategory?SubCatId={SubCat}") ?? new List<EsawabDetails>();
@@ -122,26 +127,35 @@ namespace UI.Components.Pages
         }
 
 
-/* Unmerged change from project 'UI (net8.0-android)'
-Before:
-        private void Submit()
-        {
-After:
-        private void SubmitAsync()
-        {
-*/
+        /* Unmerged change from project 'UI (net8.0-android)'
+        Before:
+                private void Submit()
+                {
+        After:
+                private void SubmitAsync()
+                {
+        */
         private async Task SubmitAsync()
         {
             try
             {
                 if (eSawab != null && eSawab.Qty > 0 && eSawab.EsawabId > 0)
                 {
+                    if (eSawab.Id>0)
+                    {
+                        eSawab.UpdatedById = UserSession.Id; 
+                    }
+                    else
+                    {
+                        eSawab.CreatedById = UserSession.Id; 
+                    }
+
                     var result = await _essaleSawabRepoUI.Create("EssaleSawab/Create", eSawab);
 
                     if (result.Id > 0)
                     {
                         Snackbar.Add("Your Essal e Sawab Has been Successfully Submited", Severity.Success);
-                        navigation.NavigateTo("/uploadSawabFile", forceLoad:true);
+                        navigation.NavigateTo("/uploadSawabFile", forceLoad: true);
                     }
                 }
                 else
