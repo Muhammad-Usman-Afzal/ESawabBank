@@ -8,6 +8,8 @@ namespace UI.Components.Pages;
 
 public partial class Home
 {
+    [Inject]
+    public NavigationManager navigation { get; set; }
 
     AppUsers UserSession;
     private bool _processing = false;
@@ -17,6 +19,33 @@ public partial class Home
    List<EssaleSawab> eSawablist = new List<EssaleSawab>();
    List<UserTask> Tasklist = new List<UserTask>();
 
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        try
+        {
+            await base.OnAfterRenderAsync(firstRender);
+
+            if (firstRender)
+            {
+                string userJson = Preferences.Get("User", string.Empty);
+
+                if (!string.IsNullOrEmpty(userJson))
+                {
+                    UserSession = JsonSerializer.Deserialize<AppUsers>(userJson) ?? new AppUsers();
+                }
+                if (UserSession == null || UserSession.Id == 0)
+                {
+                    navigation.NavigateTo("/signin");
+                }
+                else
+                {
+                    await OnInitializedAsync();
+                    StateHasChanged();
+                }
+            }
+        }
+        catch (Exception ex) { UILogger.WriteLog(ex); }
+    }
     protected override async Task OnInitializedAsync()
     {
         try
@@ -24,7 +53,7 @@ public partial class Home
             _processing = true;
             _ = InvokeAsync(StateHasChanged);
 
-            if (true || UserSession != null)
+            if (UserSession != null)
             {
                 if(eSawablist.Count > 0)
                 {

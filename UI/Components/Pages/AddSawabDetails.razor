@@ -10,14 +10,14 @@
 				<MudAutocomplete T="EsawabDetails" Placeholder="Essal-e-sawab" ValueChanged="onESDeailsSelect"
 								 Value="sawabDetails" SearchFunc="@SearchSawabDetail" ToStringFunc="@(e => e == null ? null : $"{e.Name}")"
 								 AdornmentIcon="@Icons.Material.Filled.Search" AdornmentColor="Color.Primary"
-								 Variant="Variant.Text" Clearable="true" Required="true" Strict="false" />
+								 Variant="Variant.Outlined" Clearable="true" Required="true" Strict="false" />
 			</MudItem>
 
 
 		</MudGrid>
 		<MudGrid Justify="Justify.Center">
 			<MudItem xs="4" >
-				<MudNumericField HideSpinButtons="true" @bind-Value="eSawab.Qty" MaxLength="4"  Placeholder="00" Variant="Variant.Text" Style="font-size:60px;" />
+				<MudNumericField HideSpinButtons="true" @bind-Value="eSawab.Qty" MaxLength="4"  Placeholder="0" Variant="Variant.Outlined" Style="font-size:60px;" />
 			</MudItem>
 		</MudGrid>
 		<MudGrid Justify="Justify.Center" style="margin : 20px 0 30px 0;">

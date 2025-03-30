@@ -246,4 +246,10 @@ body::before {
     align-items:center;
     flex-direction:row;
 }
-.
+
+.floating-button {
+    position: fixed;
+    bottom: 80px;
+    right: 25px;
+    z-index: 1000;
+}

@@ -13,9 +13,9 @@ namespace UI.Components.Pages
         [Inject]
         public IDialogService Dialog { get; set; }
         [Inject]
-        public ISnackbar Snackbar { get; set; }
-        [Inject]
         public NavigationManager navigation { get; set; }
+        [Inject]
+        public ISnackbar Snackbar { get; set; }
         [Inject]
         public IJSRuntime _jSRuntime { get; set; }
         [Inject]
@@ -155,7 +155,7 @@ namespace UI.Components.Pages
                     if (result.Id > 0)
                     {
                         Snackbar.Add("Your Essal e Sawab Has been Successfully Submited", Severity.Success);
-                        navigation.NavigateTo("/uploadSawabFile", forceLoad: true);
+                        navigation.NavigateTo("/addesawab");
                     }
                 }
                 else

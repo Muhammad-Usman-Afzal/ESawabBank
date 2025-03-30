@@ -3,78 +3,86 @@
 
 
 <MudGrid Justify="Justify.Center">
-    <div class="home-container">
-        <MudItem xs="12">
-            <MudGrid Justify="Justify.Center">
-                <MudItem xs="12" Style="margin:20px">
+	<div class="home-container">
+		<MudItem xs="12">
+			<MudGrid Justify="Justify.Center">
+				<MudItem xs="12" Style="margin:20px">
 
 
-                    <MudItem xs="12">
+					<MudItem xs="12">
 
-                        <MudText Class="Main-heading " Align="Align.Center">Essal e Sawab Request form</MudText>
-                    </MudItem>
+						<MudText Class="Main-heading " Align="Align.Center">Essal e Sawab Request form</MudText>
+					</MudItem>
 
 
 
-                    <MudItem xs="12" Style="margin-top:20px">
-                        <MudSelect Margin="Margin.Dense" T="string" Placeholder="Popups Of Request" Variant="Variant.Text"
-                                   Style="background-color: #5D8082;
+					<MudItem xs="12" Style="margin-top:20px">
+						<MudSelect Margin="Margin.Dense" T="string" Placeholder="Popups Of Request" Variant="Variant.Text" @bind-Value="Model.RequestPourpose"
+								   Style="background-color: #5D8082;
                                          color:white;
                                           box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
                                           border-radius: 5px;
                                           padding:5px">
-                            <MudSelectItem Value="@("Death Ceremony")" />
-                            <MudSelectItem Value="@("Soyam fatiha")" />
-                            <MudSelectItem Value="@("40th day Fatiha")" />
-                            <MudSelectItem Value="@("Anniversary")" />
-                        </MudSelect>
+							<MudSelectItem Value="@("Inteqal - انتقال")" />
+							<MudSelectItem Value="@("Soyam - سوئم")" />
+							<MudSelectItem Value="@("Chehlum - چہلم")" />
+							<MudSelectItem Value="@("6 Mah Fatiha - چھ ماہ فاتحہ")" />
+							<MudSelectItem Value="@("Salana Fatiha - سالانہ فاتحہ")" />
+							<MudSelectItem Value="@("Khair-o-Barkat - خیر و برکت")" />
+						</MudSelect>
 
-                    </MudItem>
-
-
-                    <MudItem xs="12" Style="margin-top:20px">
-                        <MudTextField Style="background-color: #5D8082; box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);border-radius: 5px;
+					</MudItem>
+					<MudItem xs="12" Style="margin-top:20px">
+						<MudTextField Style="background-color: #5D8082; box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);border-radius: 5px;
                                       color:white; padding:5px" T="string"
-                                       @bind-Value="MarhoomName" Placeholder="Marhoom Name" Variant="Variant.Text"></MudTextField>
-                    </MudItem>
-
-                    <MudItem xs="12" Style="margin-top:20px">
-                        <MudTextField Style="background-color: #5D8082; box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2); border-radius: 5px;
+									  @bind-Value="Model.BeneficiaryName" Placeholder="Marhoom Name" Variant="Variant.Text"></MudTextField>
+					</MudItem>
+					<MudItem xs="12" Style="margin-top:20px">
+						<MudTextField Style="background-color: #5D8082; box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2); border-radius: 5px;
                                       color:white; padding:5px" T="string"
-                                      @bind-Value="Relation" Placeholder="Relation" Variant="Variant.Text"></MudTextField>
+									  @bind-Value="Model.Relation" Placeholder="Relation" Variant="Variant.Text"></MudTextField>
 
-                    </MudItem>
-                    <MudItem xs="12" Style="margin-top:20px">
-                        
-                        <MudDatePicker Placeholder="Date Of Event" @bind-Date="_date" Style="background-color: #5D8082;
-                                      box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-                                      border-radius: 5px;
-                                      color:white;
-                                      padding:5px" />
+					</MudItem>
+					<MudItem xs="12" Style="margin-top:20px">
 
-                    </MudItem>
-                    <MudGrid Justify="Justify.Center">
+						<MudDatePicker Placeholder="Date Of Event" @bind-Date="_date"
+									   MinDate="@DateTime.Today.AddDays(1)"
+									   Style="background-color: #5D8082;
+           box-shadow: inset 0px 4px 8px rgba(0, 0, 0, 0.2);
+           border-radius: 5px;
+           color: white;
+           padding: 5px;" />
+					</MudItem>
+					<MudItem xs="12" Style="margin-top:20px">
 
-                    <MudItem xs="8">
-                            <MudButton Class="App-btn" Style=" margin-top:20%; color:#5D8082;" Variant="Variant.Filled" Color="Color.Secondary">Submit</MudButton>
+						<MudTextField Style="background-color: #5D8082; box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2); border-radius: 5px;
+                                      color:white; padding:5px" T="string"
+									  @bind-Value="Model.Details" Placeholder="Details" Lines="5" Variant="Variant.Text"></MudTextField>
 
-                    </MudItem>
-                    </MudGrid>
-
-
-                </MudItem>
-            </MudGrid>
+					</MudItem>
 
 
-        </MudItem>
-    </div>
+
+					<MudGrid Justify="Justify.Center">
+
+						<MudItem xs="8">
+							<MudButton Class="App-btn" @onclick="Save" Style="margin-top:20%; color:#5D8082;" Variant="Variant.Filled" Color="Color.Secondary">Submit</MudButton>
+
+						</MudItem>
+					</MudGrid>
+
+
+				</MudItem>
+			</MudGrid>
+
+
+		</MudItem>
+	</div>
 </MudGrid>
 
 
 
 @code {
-    public string MarhoomName { get; set; }
-    public string Relation { get; set; }
-    private DateTime? _date = DateTime.Today;
+
 
 }

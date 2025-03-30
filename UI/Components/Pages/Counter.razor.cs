@@ -15,10 +15,59 @@ namespace UI.Components.Pages
         public MudBlazor.ISnackbar snackbar { get; set; }
         [Inject]
         private IDialogService DialogService { get; set; }
-        
-        
+
+        AppUsers UserSession;
+
         private MudMessageBox _mudMessageBox;
+        private bool _processing = false;
         private int currentCount = 0;
+
+        protected override async Task OnAfterRenderAsync(bool firstRender)
+        {
+            try
+            {
+                await base.OnAfterRenderAsync(firstRender);
+
+                if (firstRender)
+                {
+                    string userJson = Preferences.Get("User", string.Empty);
+
+                    if (!string.IsNullOrEmpty(userJson))
+                    {
+                        UserSession = JsonSerializer.Deserialize<AppUsers>(userJson) ?? new AppUsers();
+                    }
+                    if (UserSession == null || UserSession.Id == 0)
+                    {
+                        Navigation.NavigateTo("/signin");
+                    }
+                    else
+                    {
+                        await OnInitializedAsync();
+                        StateHasChanged();
+                    }
+                }
+            }
+            catch (Exception ex) { UILogger.WriteLog(ex); }
+        }
+
+        protected override async Task OnInitializedAsync()
+        {
+            try
+            {
+                _processing = true;
+                _ = InvokeAsync(StateHasChanged);
+
+                if (UserSession != null)
+                {
+                }
+                _processing = false;
+            }
+            catch (Exception ex)
+            {
+                UILogger.WriteLog(ex);
+            }
+            return;
+        }
 
         private void IncrementCount()
         {
@@ -28,10 +77,10 @@ namespace UI.Components.Pages
         public void SavaAndExitAsync()
         {
             snackbar.Add("Do you want to save", Severity.Success);
-            //Navigation.NavigateTo("/addSawabCategories");
         }
-        private readonly DialogOptions _closeOnEscape = new() { 
-            CloseOnEscapeKey = true ,
+        private readonly DialogOptions _closeOnEscape = new()
+        {
+            CloseOnEscapeKey = true,
             MaxWidth = MaxWidth.Large,
             FullWidth = true
         };
@@ -39,11 +88,9 @@ namespace UI.Components.Pages
         private async Task OpenDialogAsync(DialogOptions options)
         {
             bool? result;
-            //if (_isInline)
-            //{
-                result = await _mudMessageBox.ShowAsync(options);
+            result = await _mudMessageBox.ShowAsync(options);
 
-            if(result == true)
+            if (result == true)
             {
 
             }
@@ -51,15 +98,6 @@ namespace UI.Components.Pages
             {
 
             }
-            //}
-            //else
-            //{
-            //    result = await DialogService.ShowMessageBox(
-            //                "Warning",
-            //                (MarkupString)"Deleting can <b><i>not</i></b> be undone!",
-            //                yesText: "Delete!", cancelText: "Cancel", options: options);
-            //}
-            //_state = result is null ? "Canceled" : "Deleted!";
             StateHasChanged();
         }
     }

@@ -25,11 +25,11 @@
         </MudCard>
     </MudItem>
 </MudGrid>
-<MudGrid Justify="Justify.FlexEnd">
+@* <MudGrid Justify="Justify.FlexEnd">
     <MudItem xs="4">
         <MudButton class="btn btn-primary" FullWidth="true" @onclick="@(() => OpenDialogAsync(_closeOnEscape))">Save & Exit</MudButton>
     </MudItem>
-</MudGrid>
+</MudGrid> *@
 
 <MudMessageBox @ref="_mudMessageBox" Title="Confirmation" CancelText="No">
     <MessageContent>

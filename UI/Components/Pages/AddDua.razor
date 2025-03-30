@@ -2,6 +2,155 @@
 @layout UI.Components.Layout.AppLayout
 
 
+<div class="d-flex">
+
+	<MudDialog @bind-Visible="viewDetails" Options="_dialogOptions">
+		<TitleContent>
+			<MudText Typo="Typo.h6">
+				<MudIcon Icon="@Icons.Material.Filled.Preview" Class="mr-3" /> Request Details
+			</MudText>
+		</TitleContent>
+		<DialogContent>
+			<MudStack>
+				<MudText><b>Dua for : </b>@dua.DuaFor</MudText>
+				<MudText><b>Subject : </b>@dua.DuaSubject</MudText>
+				<MudText><b>Details</b></MudText>
+				<MudText>@dua.DuaDetails</MudText>
+			</MudStack>
+		</DialogContent>
+		<DialogActions>
+			<MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="@(()=>viewDetails=false)" Class="px-10">Close</MudButton>
+		</DialogActions>
+	</MudDialog>
+
+	<MudGrid Justify="Justify.Center">
+		<MudItem xs="12">
+			<MudGrid Justify="Justify.Center">
+				<div class="home-container">
+					<MudItem xs="12">
+						<MudTabs Elevation="2" Rounded="true" Centered="true" ApplyEffectsToContainer="true" PanelClass="pa-6" Color="Color.Tertiary" Style="height:82vh">
+							<MudTabPanel Text="My Request">
+
+								<!-- #Carousal -->
+								<MudGrid Justify="Justify.Center">
+									<MudItem xs="12" Style="margin-top:-2%">
+										<MudCarousel Class="mud-width-full CustomCarousal" Style="" TData="object" AutoCycle="true" ShowArrows="false" ShowBullets="false">
+											<MudCarouselItem Color="@Color.Secondary" Transition="Transition.Slide">
+												<div style="height:100%;" class="carousal-first">
+													<MudCard Class="Card">
+														<MudCardContent>
+															<MudText Typo="Typo.h6" Class="Card-Number" Align="Align.Center">
+																@dualist.Count()
+																<MudText Class="Card-Text">
+																	Total
+																</MudText>
+															</MudText>
+														</MudCardContent>
+													</MudCard>
+													<MudCard Class="Card">
+														<MudCardContent>
+															<MudText Typo="Typo.h6" Class="Card-Number" Align="Align.Center">
+																@dualist.Where(x => x.DuaFor == "My self").Count()
+																<MudText Class="Card-Text">
+																	For Self
+																</MudText>
+															</MudText>
+														</MudCardContent>
+
+													</MudCard>
+													<MudCard Class="Card">
+														<MudCardContent>
+															<MudText Typo="Typo.h6" Class="Card-Number" Align="Align.Center">
+																@dualist.Where(x => x.DuaFor == "Others").Count()
+																<MudText Class="Card-Text" Align="Align.Center">
+																	for Others
+																</MudText>
+															</MudText>
+														</MudCardContent>
+
+													</MudCard>
+												</div>
+											</MudCarouselItem>
+
+										</MudCarousel>
+									</MudItem>
+
+
+
+								</MudGrid>
+								<!-- #endCarousal -->
+								<!-- #List -->
+								<MudGrid Justify="Justify.Center">
+									<MudItem xs="12">
+										@foreach (var group in dualist?.GroupBy(d => d.CreatedDate).OrderByDescending(g => g.Key))
+										{
+											@* Group Heading with Date *@
+											<MudText Class="m-2" Typo="Typo.subtitle2">@group.Key.ToString("dd-MMM-yyyy")</MudText>
+											@foreach (var item in group)
+											{
+												<MudCard Class="mb-2" Style="border-radius:15px;">
+													<MudCardContent>
+														<MudGrid>
+
+															@* Icon *@
+															<MudItem xs="2">
+																<MudStack Justify="Justify.Center" AlignItems="AlignItems.Center">
+																	<MudIcon Style="margin-top:15px;" Icon="@Icons.Material.Filled.PendingActions" Size="Size.Large" Color="Color.Tertiary" Title="Request" />
+																</MudStack>
+															</MudItem>
+
+															@* Donor Details *@
+															<MudItem xs="8">
+																<MudStack Justify="Justify.FlexStart" AlignItems="AlignItems.Start">
+																	<MudText Style="font-size:14px">Request For</MudText>
+																	<MudText Style="font-size:14px; margin-top:-12px;">@item.DuaFor</MudText>
+																	<MudText Style="font-size:14px; margin-top:-8px;">@item.CreatedDate.ToString("hh:mm tt")</MudText>
+																</MudStack>
+															</MudItem>
+
+															@* Donation Amount *@
+															<MudItem xs="2">
+																<MudStack AlignItems="AlignItems.Center">
+																	<MudIconButton Style="margin-top:15px;" Icon="@Icons.Material.Filled.RemoveRedEye" OnClick="@(()=>ShowDetails(item))" />
+																</MudStack>
+															</MudItem>
+
+														</MudGrid>
+													</MudCardContent>
+												</MudCard>
+											}
+										}
+									</MudItem>
+								</MudGrid>
+								<!-- #endList -->
+							</MudTabPanel>
+
+						</MudTabs>
+
+
+					</MudItem>
+				</div>
+
+
+
+
+				<MudFab Icon="@Icons.Material.Filled.Add"
+						Color="Color.Tertiary"
+						Size="Size.Large"
+						Class="floating-button"
+						OnClick="NavigateToAddform"
+						StartIcon="@Icons.Material.Filled.Add" />
+
+			</MudGrid>
+
+
+
+
+		</MudItem>
+	</MudGrid>
+</div>
+
+@* 
 <MudGrid Justify="Justify.Center">
     <MudItem xs="12">
         #<!-- #Carousal -->
@@ -79,9 +228,7 @@
                             }
 
 
-                            @* <MudItem xs="12" Style="margin-top:20px">
-                            </MudItem> *@
-                        </MudItem>
+                                                   </MudItem>
                     </MudGrid>
 
                 </MudItem>
@@ -89,22 +236,7 @@
 
 
         </MudGrid>
-
-
-
-
     </MudItem>
 </MudGrid>
+ *@
 
-
-@code {
-
-    [Inject]
-    private NavigationManager Navigation { get; set; }
-
-    private void NavigateToAddform()
-    {
-        Navigation.NavigateTo("/duareqform");
-    }
-
-}

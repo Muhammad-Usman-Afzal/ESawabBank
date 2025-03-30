@@ -208,13 +208,3 @@
         </MudItem>
     </MudGrid>
 </div>
-
-@code {
-    [Inject]
-    private NavigationManager Navigation { get; set; }
-
-    private void NavigateToAddform()
-    {
-        Navigation.NavigateTo("/taskNew");
-    }
-}

@@ -14,7 +14,7 @@
 					</MudItem>
 
 					<MudGrid Justify="Justify.Center">
-							@* <div class="card-menue"> *@
+						@* <div class="card-menue"> *@
 						<MudItem xs="4">
 							<MudCard Class="Card-with-Image">
 								<MudButton Href="Tasbeeh">
@@ -53,6 +53,105 @@
 	</div>
 </MudGrid>
 
+
+<MudGrid Justify="Justify.Center">
+	<div class="home-container">
+		<MudItem xs="12">
+			<MudTabs Elevation="2" Rounded="true" Centered="true" ApplyEffectsToContainer="true" PanelClass="pa-6" Color="Color.Tertiary" Style="height:100vh">
+
+				<MudTabPanel Text="Category">
+					<MudStack Spacing="3">
+						<MudItem xs="12">
+							<MudText Align="Align.Center" Style="margin-bottom:10px" Class="Main-heading">Add Essal e Sawab</MudText>
+						</MudItem>
+
+						<MudGrid Justify="Justify.Center">
+							@* <div class="card-menue"> *@
+							<MudItem xs="4">
+								<MudCard Class="Card-with-Image">
+									<MudButton Href="Tasbeeh">
+										<MudImage Src="images/Home/Tasbih.png" Class="Card-Image" />
+									</MudButton>
+									<MudText Class="Card-Image-Text">Tasbih</MudText>
+								</MudCard>
+							</MudItem>
+
+							<MudItem xs="4">
+								<MudCard Class="Card-with-Image">
+									<MudButton OnClick="@(()=>NavigateToSawabCat(1))">
+										<MudImage Src="images/Home/Quran.png" Class="Card-Image" />
+									</MudButton>
+									<MudText Class="Card-Image-Text">Quran</MudText>
+								</MudCard>
+							</MudItem>
+
+							<MudItem xs="4">
+								<MudCard Class="Card-with-Image">
+									<MudButton OnClick="@(()=>NavigateToSawabCat(2))">
+										<MudImage Src="images/Home/Wazaif.png" Class="Card-Image" />
+									</MudButton>
+									<MudText Class="Card-Image-Text">Wazaif</MudText>
+								</MudCard>
+							</MudItem>
+
+							@* </div> *@
+						</MudGrid>
+
+					</MudStack>
+				</MudTabPanel>
+
+				<MudTabPanel Text="My Donation">
+
+
+
+					<MudGrid Justify="Justify.Center">
+						<MudItem xs="12">
+							@foreach (var group in EssaleSawabsList?.GroupBy(d => d.CreatedDate).OrderByDescending(g => g.Key))
+							{
+								@* Group Heading with Date *@
+								<MudText Class="m-2" Typo="Typo.subtitle2">@group.Key.ToString("dd-MMM-yyyy")</MudText>
+								@foreach (var item in group)
+								{
+									<MudCard Class="mb-2" Style="border-radius:15px;">
+										<MudCardContent>
+											<MudGrid>
+
+												@* Icon *@
+												<MudItem xs="2">
+													<MudStack Justify="Justify.Center" AlignItems="AlignItems.Center">
+														<MudIcon Icon="@Icons.Material.Filled.VolunteerActivism" Title="Donation" />
+													</MudStack>
+												</MudItem>
+
+												@* Donor Details *@
+												<MudItem xs="6">
+													<MudStack Justify="Justify.FlexStart" AlignItems="AlignItems.Start">
+														@* <MudText Style="font-size:14px">Donate E-Sawab</MudText> *@
+														<MudText Style="font-size:14px;">@(new MarkupString(FormatText(item.Esawab.Name)))</MudText>
+														<MudText Style="font-size:14px">@item.CreatedDate.ToString("hh:mm tt")</MudText>
+													</MudStack>
+												</MudItem>
+
+												@* Donation Amount *@
+												<MudItem xs="4">
+													<MudStack AlignItems="AlignItems.Center">
+														<MudText Color="Color.Success" Style="font-size:16px;">@item.Qty.ToString("N0")</MudText>
+													</MudStack>
+												</MudItem>
+
+											</MudGrid>
+										</MudCardContent>
+									</MudCard>
+								}
+							}
+						</MudItem>
+					</MudGrid>
+				</MudTabPanel>
+
+			</MudTabs>
+		</MudItem>
+	</div>
+</MudGrid>
 
 
 @code {

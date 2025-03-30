@@ -18,15 +18,14 @@
 
 
                     <MudItem xs="12" Style="margin-top:20px">
-                        <MudSelect Margin="Margin.Dense" T="string" Label="Dua Request For" Variant="Variant.Text"
+                        <MudSelect Margin="Margin.Dense" T="string" Label="Dua Request For" @bind-Value="Model.DuaFor" Variant="Variant.Text"
                                    Style="background-color: #5D8082;
                                          color:white;
                                           box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
                                           border-radius: 5px;
                                           padding:5px">
-                            <MudSelectItem Value="@("Tyrannosaur")" />
-                            <MudSelectItem Value="@("Triceratops")" />
-                            <MudSelectItem Value="@("Henon Rex")" />
+                            <MudSelectItem Value="@("My Self")" />
+                            <MudSelectItem Value="@("Others")" />
                         </MudSelect>
 
                     </MudItem>
@@ -40,7 +39,7 @@
                                       border-radius: 5px;
                                       color:white;
                                       padding:5px"
-                                      @bind-Value="MarhoomName" Label="Subject" Variant="Variant.Text"></MudTextField>
+                                      @bind-Value="Model.DuaSubject" Label="Subject" Variant="Variant.Text"></MudTextField>
 
                     </MudItem>
                     <MudItem xs="12" Style="margin-top:20px">
@@ -51,14 +50,14 @@
                                       border-radius: 5px;
                                       color:white;
                                       padding:5px"
-                                      @bind-Value="Relation" Label="Details" Variant="Variant.Text"></MudTextField>
+                                      @bind-Value="Model.DuaDetails" Label="Details" Variant="Variant.Text"></MudTextField>
 
                     </MudItem>
                    
                     <MudGrid Justify="Justify.Center">
 
                     <MudItem xs="8">
-                            <MudButton Style=" margin-top:20%; color:#5D8082;" Class="App-btn" Variant="Variant.Filled" Color="Color.Secondary">Submit</MudButton>
+                            <MudButton Style=" margin-top:20%; color:#5D8082;" @onclick="Save" Class="App-btn" Variant="Variant.Filled" Color="Color.Secondary">Submit</MudButton>
 
                     </MudItem>
                     </MudGrid>

@@ -2,134 +2,166 @@
 
 @layout UI.Components.Layout.AppLayout
 
+
 <div class="d-flex">
 
-    <MudGrid Justify="Justify.Center">
-        <MudItem xs="12">
-            #<!-- #Carousal -->
-            <MudGrid Justify="Justify.Center">
-                <MudItem xs="12" Style="margin:20px; margin-top:-5%">
-                    <MudCarousel Class="mud-width-full CustomCarousal" Style="" TData="object" AutoCycle="true" ShowArrows="false" ShowBullets="false">
-                        <MudCarouselItem Color="@Color.Secondary" Transition="Transition.Slide">
-                            <div style="height:100%;" class="carousal-first">
-                                <MudCard Class="Card">
+	<MudDialog @bind-Visible="viewDetails" Options="_dialogOptions">
+		<TitleContent>
+			<MudText Typo="Typo.h6">
+				<MudIcon Icon="@Icons.Material.Filled.Preview" Class="mr-3" /> Request Details
+			</MudText>
+		</TitleContent>
+		<DialogContent>
+			<MudGrid Justify="Justify.FlexEnd">
+				<MudItem>
+					@if (sawabRequest.isRecived == false)
+					{
+						<MudChip T="string" Variant="Variant.Outlined" Color="Color.Info">Panding</MudChip>
+					}
+					else
+					{
+						<MudChip T="string" Variant="Variant.Outlined" Color="Color.Success">Recived</MudChip>
+					}
+				</MudItem>
+			</MudGrid>
+			<MudStack>
+				<MudText><b>Request for : </b>@sawabRequest.RequestPourpose</MudText>
+				<MudText><b>Person Name : </b>@sawabRequest.BeneficiaryName</MudText>
+				<MudText><b>Details</b></MudText>
+				<MudText>@sawabRequest.Details</MudText>
+			</MudStack>
+		</DialogContent>
+		<DialogActions>
+			<MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="@(()=>viewDetails=false)" Class="px-10">Close</MudButton>
+		</DialogActions>
+	</MudDialog>
 
+	<MudGrid Justify="Justify.Center">
+		<MudItem xs="12">
+			<MudGrid Justify="Justify.Center">
+				<div class="home-container">
+					<MudItem xs="12">
+						<MudTabs Elevation="2" Rounded="true" Centered="true" ApplyEffectsToContainer="true" PanelClass="pa-6" Color="Color.Tertiary" Style="height:82vh">
+							<MudTabPanel Text="My Request">
 
-                                    <MudCardContent>
-                                        <MudText Typo="Typo.h6" Class="Card-Number" Align="Align.Center">
-                                            12 <MudText Class="Card-Text">
-                                                Total
-                                            </MudText>
-                                        </MudText>
-                                    </MudCardContent>
-                                </MudCard>
-                                <MudCard Class="Card">
-                                    <MudCardContent>
-                                        <MudText Typo="Typo.h6" Class="Card-Number" Align="Align.Center">
-                                            11 <MudText Class="Card-Text">
-                                                Approved
-                                            </MudText>
-                                        </MudText>
-                                    </MudCardContent>
+								<!-- #Carousal -->
+								<MudGrid Justify="Justify.Center">
+									<MudItem xs="12" Style="margin-top:-2%">
+										<MudCarousel Class="mud-width-full CustomCarousal" Style="" TData="object" AutoCycle="true" ShowArrows="false" ShowBullets="false">
+											<MudCarouselItem Color="@Color.Secondary" Transition="Transition.Slide">
+												<div style="height:100%;" class="carousal-first">
+													<MudCard Class="Card">
+														<MudCardContent>
+															<MudText Typo="Typo.h6" Class="Card-Number" Align="Align.Center">
+																@sawabRequestList?.Count()
+																<MudText Class="Card-Text">
+																	Total
+																</MudText>
+															</MudText>
+														</MudCardContent>
+													</MudCard>
+													<MudCard Class="Card">
+														<MudCardContent>
+															<MudText Typo="Typo.h6" Class="Card-Number" Align="Align.Center">
+																@sawabRequestList.Where(x => x.isRecived == true).Count()
+																<MudText Class="Card-Text">
+																	Recived
+																</MudText>
+															</MudText>
+														</MudCardContent>
 
-                                </MudCard>
-                                <MudCard Class="Card">
-                                    <MudCardContent>
-                                        <MudText Typo="Typo.h6" Class="Card-Number" Align="Align.Center">
-                                            1
-                                            <MudText Class="Card-Text" Align="Align.Center">
-                                                Pending
-                                            </MudText>
-                                        </MudText>
-                                    </MudCardContent>
+													</MudCard>
+													<MudCard Class="Card">
+														<MudCardContent>
+															<MudText Typo="Typo.h6" Class="Card-Number" Align="Align.Center">
+																@sawabRequestList.Where(x => x.isRecived == false).Count()
+																<MudText Class="Card-Text" Align="Align.Center">
+																	Pending
+																</MudText>
+															</MudText>
+														</MudCardContent>
 
-                                </MudCard>
-                            </div>
-                        </MudCarouselItem>
+													</MudCard>
+												</div>
+											</MudCarouselItem>
 
-                    </MudCarousel>
-                </MudItem>
-
-
-
-            </MudGrid>
-            <MudGrid Justify="Justify.FlexEnd">
-                <MudItem xs="5" Style="margin-right:20px;">
-                    <MudButton Style="color: #5D8082;width:100%;margin-top:-3%; " Class="App-btn" OnClick="NavigateToAddform" Variant="Variant.Filled" Color="Color.Secondary">
-                        New
-                    </MudButton>
-
-                </MudItem>
-
-            </MudGrid>
-            <!-- #endregion -->
-            <MudGrid Justify="Justify.Center">
-                <div class="home-container">
-                    <MudItem xs="12">
-                        <MudGrid Justify="Justify.Center">
-                            <MudItem xs="12" Style="margin:20px; margin-bottom:20%;">
-                                <MudItem xs="12">
-
-                                    <MudText Align="Align.Center" Class="Main-heading">My Essal e Sawab Request</MudText>
-                                </MudItem>
-                                <MudItem xs="12" Style="margin-top:20px">
-                                    <MudExpansionPanel Text="My Grand Mother Death Anniversary" Style="background-color: #5D8082;
-                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-                                          border-radius: 10px;
-                                          color:white;
-                                          padding:5px" MaxHeight="150">
-
-                                        On the date of 25 July 2024 their is a death Anniversary of My Grand Mother kindly provide me some Essal e Sawab Thank You
-
-                                    </MudExpansionPanel>
-                                </MudItem>
-                                <MudItem xs="12" Style="margin-top:20px">
-                                    <MudExpansionPanel Text="My Mother in Law Death Anniversary" Style="background-color: #5D8082;
-                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-                                          border-radius: 10px;
-                                          color:white;
-                                          padding:5px" MaxHeight="150">
-
-                                        On the date of 25 Feb 2024 their is a death Anniversary of My Mother in Law kindly provide me some Essal e Sawab Thank You
-
-                                    </MudExpansionPanel>
-                                </MudItem>
-                                <MudItem xs="12" Style="margin-top:20px">
-                                    <MudExpansionPanel Text="My Sister Passed Away" Style="background-color: #5D8082;
-                                          box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
-                                          border-radius: 10px;
-                                          color:white;
-                                          padding:5px" MaxHeight="150">
-
-                                        My Sister has Passed away kindly provide me some Essal e Sawab Thank You
-
-                                    </MudExpansionPanel>
-                                </MudItem>
-                            </MudItem>
+										</MudCarousel>
+									</MudItem>
 
 
 
-                        </MudGrid>
+								</MudGrid>
+								<!-- #endCarousal -->
+								
+								
+								<!-- #List -->
+								<MudGrid Justify="Justify.Center">
+									<MudItem xs="12">
+										@foreach (var group in sawabRequestList?.GroupBy(d => d.CreatedDate).OrderByDescending(g => g.Key))
+										{
+											@* Group Heading with Date *@
+											<MudText Class="m-2" Typo="Typo.subtitle2">@group.Key.ToString("dd-MMM-yyyy")</MudText>
+											@foreach (var item in group)
+											{
+												<MudCard Class="mb-2" Style="border-radius:15px;">
+													<MudCardContent>
+														<MudGrid>
 
-                    </MudItem>
-                </div>
+															@* Icon *@
+															<MudItem xs="2">
+																<MudStack Justify="Justify.Center" AlignItems="AlignItems.Center">
+																	<MudIcon Style="margin-top:15px;" Icon="@Icons.Material.Filled.PendingActions" Size="Size.Large" Color="Color.Tertiary" Title="Request" />
+																</MudStack>
+															</MudItem>
+
+															@* Donor Details *@
+															<MudItem xs="8">
+																<MudStack Justify="Justify.FlexStart" AlignItems="AlignItems.Start">
+																	<MudText Style="font-size:14px">Request For</MudText>
+																	<MudText Style="font-size:14px; margin-top:-12px;">@item.RequestPourpose</MudText>
+																	<MudText Style="font-size:14px; margin-top:-8px;">@item.CreatedDate.ToString("hh:mm tt")</MudText>
+																</MudStack>
+															</MudItem>
+
+															@* Donation Amount *@
+															<MudItem xs="2">
+																<MudStack AlignItems="AlignItems.Center">
+																	<MudIconButton Style="margin-top:15px;" Icon="@Icons.Material.Filled.RemoveRedEye" OnClick="@(()=>ShowDetails(item))" />
+																</MudStack>
+															</MudItem>
+
+														</MudGrid>
+													</MudCardContent>
+												</MudCard>
+											}
+										}
+									</MudItem>
+								</MudGrid>
+								<!-- #endList -->
+							</MudTabPanel>
+
+						</MudTabs>
 
 
-            </MudGrid>
+					</MudItem>
+				</div>
 
 
 
 
-        </MudItem>
-    </MudGrid>
+				<MudFab Icon="@Icons.Material.Filled.Add"
+						Color="Color.Tertiary"
+						Size="Size.Large"
+						Class="floating-button"
+						OnClick="NavigateToAddform"
+						StartIcon="@Icons.Material.Filled.Add" />
+
+			</MudGrid>
+
+
+
+
+		</MudItem>
+	</MudGrid>
 </div>
 
-@code {
-    [Inject]
-    private NavigationManager Navigation { get; set; }
-
-    private void NavigateToAddform()
-    {
-        Navigation.NavigateTo("/EsawabreqForm");
-    }
-}
