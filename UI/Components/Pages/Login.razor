@@ -15,7 +15,7 @@
             </MudItem>
             <MudItem xs="8">
                 @* Class="MudText-heading" *@
-                <MudText Align="Align.Center" Color="Color.Secondary" Typo="Typo.h2">Login</MudText>
+                <MudText Align="Align.Center" Class="MudText-heading">Login</MudText>
             </MudItem>
             <MudItem xs="2"> </MudItem>
         </MudGrid>
@@ -37,14 +37,45 @@
                     </MudGrid>
                     <MudGrid Justify="Justify.Center" Style="margin-top:10px">
                         <MudItem xs="10">
-                            <MudTextField ShrinkLabel
+                            @* <MudTextField ShrinkLabel
                                           Style="background-color: #5D8082;
                                       box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
                                       border-radius: 5px;
                                       color:white;
                                       padding:5px"
-                                           @bind-Value="Model.Contact" Label="Email or Mobile Number" Variant="Variant.Text"></MudTextField>
+                                           @bind-Value="Model.Contact" Label="Email or Mobile Number" Variant="Variant.Text"></MudTextField> *@
 
+                             <MudGrid Style="margin-bottom:-20px;">
+                                 <MudItem xs="3">
+                                     <MudTextField Required RequiredError="Country Code" ShrinkLabel
+                                                   Style="background-color: #5D8082;
+                                                   box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+                                                   border-radius: 5px;
+                                                   color:white;
+                                                   padding:5px;"
+                                                   @bind-Value="CountryCode"
+                                                   Label="Code"
+                                                   Placeholder="##"
+                                                   Disabled
+                                                   Variant="Variant.Text"></MudTextField>
+                                 </MudItem>
+                                 <MudItem xs="9">
+                                     <MudNumericField Required RequiredError="Please provide the Contact Number" ShrinkLabel
+                                                      Style="background-color: #5D8082;
+                                                      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+                                                      border-radius: 5px;
+                                                      color:white;
+                                                      padding:5px;"
+                                                      @bind-Value="ContactNo"
+                                                      Label="Contact Number"
+                                                      MaxLength="10"
+                                                      HelperText="Enter the contact number without '-'"
+                                                      Placeholder="##########"
+                                                      HelperTextOnFocus="true"
+                                                      HideSpinButtons
+                                                      Variant="Variant.Text"></MudNumericField>
+                                 </MudItem>
+                             </MudGrid>
                         </MudItem>
                         <MudItem xs="10">
                             <MudTextField ShrinkLabel

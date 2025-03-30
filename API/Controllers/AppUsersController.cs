@@ -105,6 +105,20 @@ public class AppUsersController : ControllerBase
             return new List<AppUsers>();
         }
     }
+    
+    [HttpGet("IsUserAlreadyExists")]
+    public ActionResult<bool> IsUserAlreadyExists(string UserProvidedContact)
+    {
+        try
+        {
+            return _AppUsersRepo.GetBooleanByCondition(x => x.Contact == UserProvidedContact);
+        }
+        catch (Exception ex)
+        {
+            APILogger.WriteLog(ex);
+            return false;
+        }
+    }
 
     //[HttpPost("ValidateLogin")]
     //public async Task<ActionResult<AppUsers>> ValidateLogin(AppUsers UserDetails)

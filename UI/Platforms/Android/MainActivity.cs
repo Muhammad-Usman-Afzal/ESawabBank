@@ -4,6 +4,7 @@ using Android.OS;
 using Android.Runtime;
 using Android.Content.PM;
 using Android.Content;
+using Android.Views;
 
 namespace UI
 {

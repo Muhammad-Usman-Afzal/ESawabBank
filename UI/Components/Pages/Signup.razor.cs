@@ -13,7 +13,11 @@ namespace UI.Components.Pages
         [Inject]
         public ICitiesRepoUI _citiesRepoUI { get; set; }
         [Inject]
+        public IUserLocationRepoUI _userLocationRepoUI { get; set; }
+        [Inject]
         public ISnackbar snackbar { get; set; }
+        [Inject]
+        public NavigationManager _navigation { get; set; }
 
         #endregion
 
@@ -21,6 +25,11 @@ namespace UI.Components.Pages
 
         bool _processing = false;
         bool IsCountrySelected = true;
+        bool IsUserAlreadyExists = false;
+
+        string contact = string.Empty;
+        private string contactPattern = @"^\+?[0-9\s\-()]{7,13}$";  // Allows international formats (7-20 digits, optional + at start)
+        string errorMsgContact= string.Empty;
 
         DateTime? DOB = DateTime.Now.AddYears(-35);
 
@@ -39,7 +48,7 @@ namespace UI.Components.Pages
             return
             string.IsNullOrEmpty(oModel.FirstName) ||
             string.IsNullOrEmpty(oModel.Password) ||
-            string.IsNullOrEmpty(oModel.Contact) ||
+            string.IsNullOrEmpty(oModel.Contact) || oModel.Contact.Length < 12 ||
             string.IsNullOrEmpty(oModel.Country) ||
             string.IsNullOrEmpty(oModel.City)
             ? false : true;
@@ -47,7 +56,12 @@ namespace UI.Components.Pages
 
         async void Save()
         {
+            //var re=await _userLocationRepoUI.GetCurrentLocationAsync();
+
+            //string ci= await _userLocationRepoUI.GetCityFromCoordinates(re.Latitude, re.Longitude);
+
             oModel.DOB = DOB;
+            oModel.Contact = $"{oCountry.CountryCode}{contact}";
 
             if (IsModelValidate())
             {
@@ -56,7 +70,8 @@ namespace UI.Components.Pages
                 if (res != null && res.Id > 0)
                 {
                     snackbar.Add("You are successfully registered in App", Severity.Success);
-                    oModel = new AppUsers();
+                    await Task.Delay(1000);
+                    _navigation.NavigateTo("login");
                 }
                 else
                 {
@@ -77,6 +92,8 @@ namespace UI.Components.Pages
                 _ = InvokeAsync(StateHasChanged);
 
                 lstCountries = await _countriesRepoUI.GetAll("Countries/GetAllCountries") ?? new List<Countries>();
+
+                lstCountries.RemoveAll(c => c.CountryName?.ToUpper().Contains("PAKISTAN") == false);
 
                 _processing = false;
             }
@@ -160,8 +177,10 @@ namespace UI.Components.Pages
 
         void ClearCountriesAutoComplete()
         {
-            oCountry = null;
-            oCity = null;
+            oCountry = new Countries();
+            oCity = new Cities();
+            contact = string.Empty;
+            oModel.Password = string.Empty;
 
             IsCountrySelected = true;
             StateHasChanged();
@@ -169,7 +188,25 @@ namespace UI.Components.Pages
 
         void ClearCitiesAutoComplete()
         {
-            oCity = null;
+            oCity = new Cities();
+        }
+
+        private async void ValidateContact()
+        {
+            if (!string.IsNullOrEmpty(contact))
+            {
+                oModel.Contact = $"{oCountry.CountryCode}{contact}"; 
+            }
+
+            if (string.IsNullOrEmpty(oModel.Contact))
+            {
+                errorMsgContact = "Please provide the Contact Number";
+            }
+            if (!string.IsNullOrEmpty(oModel.Contact))
+            {
+                IsUserAlreadyExists = await _appUsersRepoUI.GetBooleanByCondition($"AppUsers/IsUserAlreadyExists?UserProvidedContact={oModel.Contact}");
+                errorMsgContact = "This contact already taken another user. Please try different one.";
+            }
         }
 
         #endregion

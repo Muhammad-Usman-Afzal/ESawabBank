@@ -30,6 +30,7 @@ namespace UI
             builder.Services.AddAuthorizationCore();
 
             builder.Services.AddScoped<AuthenticationStateProvider, AuthStateProvider>();
+            builder.Services.AddScoped<AppUsers>();
 
             builder.Services.AddScoped(typeof(IBaseRepoUI<>), typeof(BaseServiceUI<>));
 
@@ -90,6 +91,11 @@ namespace UI
             }).ConfigurePrimaryHttpMessageHandler(() => httpClientHandler);
 
             builder.Services.AddHttpClient<ICitiesRepoUI, CitiesServiceUI>(client =>
+            {
+                client.BaseAddress = new Uri(APIBaseUrl);
+            }).ConfigurePrimaryHttpMessageHandler(() => httpClientHandler);
+            
+            builder.Services.AddHttpClient<IUserLocationRepoUI, UserLocationServiceUI>(client =>
             {
                 client.BaseAddress = new Uri(APIBaseUrl);
             }).ConfigurePrimaryHttpMessageHandler(() => httpClientHandler);

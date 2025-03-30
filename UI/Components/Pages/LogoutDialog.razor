@@ -18,7 +18,7 @@
                     </MudItem>
                     <MudItem xs="6">
 
-                        <MudButton Color="Color.Secondary" Class="App-btn" Variant="Variant.Filled" OnClick="NavigateToLogin">Yes,logout</MudButton>
+                        <MudButton Color="Color.Secondary" Class="App-btn" Variant="Variant.Filled" OnClick="Logout">Yes, logout</MudButton>
                     </MudItem>
                 </MudGrid>
             </MudItem>
@@ -36,8 +36,10 @@
 
     [Inject]
     NavigationManager navigation { get; set; }
-    private void NavigateToLogin()
+    private void Logout()
     {
-        navigation.NavigateTo("/login");
+        Preferences.Remove("User");
+
+        navigation.NavigateTo("/login", forceLoad: true);
     }
 }

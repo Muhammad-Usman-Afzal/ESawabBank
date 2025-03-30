@@ -1,6 +1,41 @@
 ﻿@page "/signup"
 
+<style>
+    .mud-input{
+        color:white;
+    }
 
+    :host {
+        overflow: hidden;
+    }
+
+    .auth-container-signup {
+        height: 100vh;
+        width: 100vw;
+        background-color: white;
+        border-radius: 20px 20px 0 0;
+        position: fixed;
+        justify-content: center;
+        align-items: center;
+        top: 12vh;
+        overflow: auto;
+        overflow-y: auto;
+        scrollbar-width: none;
+        left: 0;
+        right: 0;
+    }
+
+        .auth-container-signup p {
+            color: black;
+            text-align: center;
+            font-size: 12px
+        }
+
+        .linkedbtn {
+            color: #2260FF;
+            cursor: pointer;
+        }
+</style>
 
 <MudGrid Justify="Justify.Center">
     <MudItem xs="12">
@@ -19,7 +54,7 @@
 
 
         <MudGrid Justify="Justify.Center">
-            <div class="auth-container">
+            <div class="auth-container-signup">
 
                 <MudItem xs="12" >
                     <MudGrid Justify="Justify.Center" Style="margin-top:2%">
@@ -32,22 +67,6 @@
                                       padding:5px"
                                            @bind-Value="oModel.FirstName" Label="Full Name" Variant="Variant.Text"></MudTextField>
 
-                             <MudTextField Required RequiredError="Please provide the Mobile Number" ShrinkLabel
-                                           Style="background-color: #5D8082;
-                                      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
-                                      border-radius: 5px;
-                                      color:white;
-                                      padding:5px;"
-                                           @bind-Value="oModel.Contact" Label="Mobile Number" Variant="Variant.Text"></MudTextField>
-
-                             <MudTextField Required RequiredError="Please provide the Password" ShrinkLabel
-                                          Style="background-color: #5D8082;
-                                      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
-                                      border-radius: 5px;
-                                      color:white;
-                                      padding:5px;"
-                                           @bind-Value="oModel.Password" Label="Password" Variant="Variant.Text"></MudTextField>
-
                              <MudDatePicker Required RequiredError="Please provide the Date of Birth" PickerVariant="PickerVariant.Dialog"
                                           Style="background-color: #5D8082;
                                       box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -56,10 +75,6 @@
                                       padding:5px;"
                                            @bind-Date="DOB" Label="Date Of Birth" Variant="Variant.Text" AdornmentColor="Color.Warning"></MudDatePicker>
 
-                             @* <MudAutocomplete T="Countries" Label="Country" ValueChanged="WhenCountrySelect" Variant="Variant.Outlined"
-                                              Value="oCountry" SearchFunc="@SearchCountries" ToStringFunc="@(e => e == null ? null : $"{e.CountryName}")"
-                                              AdornmentIcon="@Icons.Material.Rounded.Place" Placeholder="Search Country with Name" Adornment="Adornment.Start" AdornmentColor="Color.Primary" Clearable="true" Required="true" /> *@
-
                              <MudAutocomplete T="Countries"
                                               ValueChanged="WhenCountrySelect"
                                               Variant="Variant.Outlined"
@@ -67,7 +82,7 @@
                                               SearchFunc="@SearchCountries"
                                               ToStringFunc="@(e => e == null ? null : $"{e.CountryName}")"
                                               AdornmentIcon="@Icons.Material.Rounded.Flag"
-                                              Placeholder="Search Country with Name"
+                                              Placeholder="Search Country with name"
                                               Adornment="Adornment.End"
                                               AdornmentColor="Color.Warning"
                                               Clearable
@@ -91,16 +106,7 @@
 
                             </MudAutocomplete>
 
-
-                             @* <MudTextField Required RequiredError="Please provide the Country" ShrinkLabel
-                                          Style="background-color: #5D8082;
-                                      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
-                                      border-radius: 5px;
-                                      color:white;
-                                      padding:5px;"
-                                           @bind-Value="oModel.Country" Label="Country" Variant="Variant.Text"></MudTextField> *@
-
-                            <MudAutocomplete T="Cities"
+                            @* <MudAutocomplete T="Cities"
                                              ValueChanged="WhenCitySelect"
                                              Variant="Variant.Outlined"
                                              Value="oCity"
@@ -114,6 +120,7 @@
                                              OnClearButtonClick="ClearCitiesAutoComplete"
                                              Required
                                              RequiredError="Please choose your City"
+                                             Disabled="IsCountrySelected"
                                              Style="background-color: #5D8082;
                                              box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
                                              border-radius: 5px;
@@ -128,22 +135,76 @@
                                     }
                                 </ItemTemplate>
 
-                            </MudAutocomplete>
+                            </MudAutocomplete> *@
 
-                             @* <MudTextField Required RequiredError="Please provide the City" ShrinkLabel
-                                          Style="background-color: #5D8082;
-                                      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
-                                      border-radius: 5px;
-                                      color:white;
-                                      padding:5px;"
-                                           @bind-Value="oModel.City" Label="City" Variant="Variant.Text"></MudTextField> *@
+                            <MudTextField Required RequiredError="Please provide your City" ShrinkLabel
+                                           Style="background-color: #5D8082;
+                                           box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
+                                           border-radius: 5px;
+                                           color:white;
+                                           padding:5px"
+                                           @bind-Value="oModel.City" Label="City" Variant="Variant.Text"></MudTextField>
+
+                            <MudGrid Style="margin-bottom:-20px;">
+                                <MudItem xs="3">
+                                    <MudTextField Required RequiredError="Country Code" ShrinkLabel
+                                                   Style="background-color: #5D8082;
+                                                   box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+                                                   border-radius: 5px;
+                                                   color:white;
+                                                   padding:5px;"
+                                                   @bind-Value="oCountry.CountryCode"
+                                                   Label="Code"
+                                                   Placeholder="##"
+                                                   Disabled
+                                                   Variant="Variant.Text"></MudTextField>
+                                </MudItem>
+                                <MudItem xs="9">
+                                     <MudNumericField Required RequiredError="@errorMsgContact" ShrinkLabel
+                                                   Style="background-color: #5D8082;
+                                                   box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+                                                   border-radius: 5px;
+                                                   color:white;
+                                                   padding:5px;"
+                                                   @bind-Value="contact"
+                                                   Label="Contact Number"
+                                                   MaxLength="10"
+                                                   HelperText="Enter the contact number without '-' and please remember that your Contact is required to log in to the App."
+                                                   Placeholder="##########"
+                                                   HelperTextOnFocus="true"
+                                                   OnBlur="ValidateContact"
+                                                   Disabled="IsCountrySelected"
+                                                   HideSpinButtons
+                                                   Error="@IsUserAlreadyExists"
+                                                   ErrorText="@errorMsgContact"
+                                                   Variant="Variant.Text"></MudNumericField>
+                                </MudItem>
+                            </MudGrid>
+
+                             <MudTextField Required RequiredError="Please provide the Password" ShrinkLabel
+                                           Style="background-color: #5D8082;
+                                           box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+                                           border-radius: 5px;
+                                           color:white;
+                                           padding:5px;"
+                                           @bind-Value="oModel.Password"
+                                           Label="Password"
+                                           InputType="@PasswordInput"
+                                           Adornment="Adornment.End"
+                                           AdornmentIcon="@PasswordInputIcon"
+                                           OnAdornmentClick="ShowPassword"
+                                           AdornmentAriaLabel="Visible the Password"
+                                           Disabled="IsCountrySelected"
+                                           HelperText="Please remember that your Password is required to log in to the App."
+                                           HelperTextOnFocus
+                                           Variant="Variant.Text"></MudTextField>
 
                             <MudGrid Justify="Justify.Center" Style="margin-top:2px">
 
                                 <MudItem xs="10">
 
 
-                                    <p>By contuning, You agree to <span>Term to use</span> and <span>Privacy Policy</span></p>
+                                     <p>By contuning, You agree to <span class="linkedbtn">Term to use</span> and <span class="linkedbtn">Privacy Policy</span></p>
                                 </MudItem>
                             </MudGrid>
 
@@ -158,7 +219,7 @@
 
                                 <MudItem xs="10" Style="margin-top:5px">
 
-                                    <p>Already have an acoount <span @onclick="back">Login</span></p>
+                                     <p>Already have an acoount <span class="linkedbtn" @onclick="back">Login</span></p>
                                 </MudItem>
                             </MudGrid>
                         </MudItem>
@@ -179,7 +240,7 @@
     InputType PasswordInput = InputType.Password;
     string PasswordInputIcon = Icons.Material.Filled.VisibilityOff;
 
-    void ButtonTestclick()
+    void ShowPassword()
     {
         @if (isShow)
         {

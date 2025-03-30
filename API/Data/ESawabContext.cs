@@ -775,20 +775,20 @@ namespace API.Data
             #region Seed Countries
 
             modelBuilder.Entity<Countries>().HasData(
-                new Countries { Id = 1, CountryCode = "+92", CountryName = "Pakistan", FlagUrl = "https://flagcdn.com/w320/pk.png" },
-                new Countries { Id = 2, CountryCode = "+93", CountryName = "Afghanistan", FlagUrl = "https://flagcdn.com/w320/af.png" },
-                new Countries { Id = 3, CountryCode = "+880", CountryName = "Bangladesh", FlagUrl = "https://flagcdn.com/w320/bd.png" },
-                new Countries { Id = 4, CountryCode = "+966", CountryName = "Saudi Arabia", FlagUrl = "https://flagcdn.com/w320/sa.png" },
-                new Countries { Id = 5, CountryCode = "+98", CountryName = "Iran", FlagUrl = "https://flagcdn.com/w320/ir.png" },
-                new Countries { Id = 6, CountryCode = "+964", CountryName = "Iraq", FlagUrl = "https://flagcdn.com/w320/iq.png" },
-                new Countries { Id = 7, CountryCode = "+968", CountryName = "Oman", FlagUrl = "https://flagcdn.com/w320/om.png" },
-                new Countries { Id = 8, CountryCode = "+974", CountryName = "Qatar", FlagUrl = "https://flagcdn.com/w320/qa.png" },
-                new Countries { Id = 9, CountryCode = "+970", CountryName = "Palestine", FlagUrl = "https://flagcdn.com/w320/ps.png" },
-                new Countries { Id = 10, CountryCode = "+90", CountryName = "Turkey", FlagUrl = "https://flagcdn.com/w320/tr.png" },
-                new Countries { Id = 11, CountryCode = "+971", CountryName = "United Arab Emirates", FlagUrl = "https://flagcdn.com/w320/ae.png" },
-                new Countries { Id = 12, CountryCode = "+91", CountryName = "India", FlagUrl = "https://flagcdn.com/w320/in.png" },
-                new Countries { Id = 13, CountryCode = "+86", CountryName = "China", FlagUrl = "https://flagcdn.com/w320/cn.png" },
-                new Countries { Id = 14, CountryCode = "+81", CountryName = "Japan", FlagUrl = "https://flagcdn.com/w320/jp.png" }
+                new Countries { Id = 1, CountryCode = "92", CountryName = "Pakistan", FlagUrl = "https://flagcdn.com/w320/pk.png" },
+                new Countries { Id = 2, CountryCode = "93", CountryName = "Afghanistan", FlagUrl = "https://flagcdn.com/w320/af.png" },
+                new Countries { Id = 3, CountryCode = "880", CountryName = "Bangladesh", FlagUrl = "https://flagcdn.com/w320/bd.png" },
+                new Countries { Id = 4, CountryCode = "966", CountryName = "Saudi Arabia", FlagUrl = "https://flagcdn.com/w320/sa.png" },
+                new Countries { Id = 5, CountryCode = "98", CountryName = "Iran", FlagUrl = "https://flagcdn.com/w320/ir.png" },
+                new Countries { Id = 6, CountryCode = "964", CountryName = "Iraq", FlagUrl = "https://flagcdn.com/w320/iq.png" },
+                new Countries { Id = 7, CountryCode = "968", CountryName = "Oman", FlagUrl = "https://flagcdn.com/w320/om.png" },
+                new Countries { Id = 8, CountryCode = "974", CountryName = "Qatar", FlagUrl = "https://flagcdn.com/w320/qa.png" },
+                new Countries { Id = 9, CountryCode = "970", CountryName = "Palestine", FlagUrl = "https://flagcdn.com/w320/ps.png" },
+                new Countries { Id = 10, CountryCode = "90", CountryName = "Turkey", FlagUrl = "https://flagcdn.com/w320/tr.png" },
+                new Countries { Id = 11, CountryCode = "971", CountryName = "United Arab Emirates", FlagUrl = "https://flagcdn.com/w320/ae.png" },
+                new Countries { Id = 12, CountryCode = "91", CountryName = "India", FlagUrl = "https://flagcdn.com/w320/in.png" },
+                new Countries { Id = 13, CountryCode = "86", CountryName = "China", FlagUrl = "https://flagcdn.com/w320/cn.png" },
+                new Countries { Id = 14, CountryCode = "81", CountryName = "Japan", FlagUrl = "https://flagcdn.com/w320/jp.png" }
             );
 
             #endregion

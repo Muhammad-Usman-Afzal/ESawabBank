@@ -4,12 +4,14 @@ public class AppUsersServiceUI : BaseServiceUI<AppUsers>, IAppUsersRepoUI
 {
     private readonly HttpClient _httpClient;
     private readonly AuthenticationStateProvider oAuth;
+    private AppUsers _UserSession=new AppUsers();
 
-    public AppUsersServiceUI(HttpClient httpClient,AuthenticationStateProvider authenticationState)
-        : base(httpClient)
+    public AppUsersServiceUI(HttpClient httpClient,AuthenticationStateProvider authenticationState, AppUsers userSession)
+        : base(httpClient,userSession)
     {
         _httpClient = httpClient;
-        oAuth= authenticationState;
+        oAuth = authenticationState;
+        _UserSession = userSession;
     }
 
     public async Task<AppUsers> ValidateLogin(AppUsers oModel)

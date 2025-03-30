@@ -30,6 +30,8 @@ namespace UI.Components.Pages
         InputType PasswordInput = InputType.Password;
         string PasswordInputIcon = Icons.Material.Filled.VisibilityOff;
         string[] errors = { };
+        int CountryCode = 92;
+        string ContactNo = string.Empty;
 
         AppUsers Model = new AppUsers();
         MudTextField<string> pwField1;
@@ -69,6 +71,8 @@ namespace UI.Components.Pages
                 _processing = true;
                 _ = InvokeAsync(StateHasChanged);
                 await Task.Delay(1);
+
+                Model.Contact = $"{CountryCode}{ContactNo}";
 
                 if (Model == null || string.IsNullOrEmpty(Model.Contact) || string.IsNullOrEmpty(Model.Password))
                 {
