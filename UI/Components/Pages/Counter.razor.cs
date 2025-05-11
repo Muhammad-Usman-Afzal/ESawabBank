@@ -16,7 +16,7 @@ namespace UI.Components.Pages
         [Inject]
         private IDialogService DialogService { get; set; }
 
-        AppUsers UserSession;
+        AppUsers UserSession=new AppUsers();
 
         private MudMessageBox _mudMessageBox;
         private bool _processing = false;

@@ -17,7 +17,7 @@ namespace UI.Components.Pages
         public ISawabRequestRepoUI _sawabRequestRepoUI { get; set; }
 
 
-        AppUsers UserSession;
+        AppUsers UserSession=new AppUsers();
         private DateTime? _date = DateTime.Today.AddDays(1);
         private bool _processing = false;
 
@@ -79,7 +79,7 @@ namespace UI.Components.Pages
             {
                 Model.CreatedById = UserSession.Id;
 
-                var result = await _sawabRequestRepoUI.Create("SawabRequest/Create", Model);
+                var result = await _sawabRequestRepoUI.Create("SawabRequest/Create", Model)??new SawabRequest();
 
                 if (result.Id > 0)
                 {

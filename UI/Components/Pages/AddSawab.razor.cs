@@ -16,7 +16,7 @@ namespace UI.Components.Pages
         [Inject]
         public IEssaleSawabRepoUI _essaleSawabRepoUI { get; set; }
 
-        AppUsers UserSession;
+        AppUsers UserSession=new AppUsers();
         private bool _processing = false;
 
         List<EssaleSawab> EssaleSawabsList = new List<EssaleSawab>();

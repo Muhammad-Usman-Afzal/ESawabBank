@@ -85,6 +85,20 @@ public class EssaleSawabController : ControllerBase
         catch (Exception ex) { APILogger.WriteLog(ex); return new EssaleSawab(); }
     }
 
+    [HttpGet("GetEssaleSawabByUser")]
+    public async Task<ActionResult<List<EssaleSawab>>> GetEssaleSawabByUser(int UserId)
+    {
+        try
+        {
+            return await _EssaleSawabRepository.GetByCondition(x => x.CreatedById == UserId).ToListAsync();
+        }
+        catch (Exception ex)
+        {
+            APILogger.WriteLog(ex);
+            return new List<EssaleSawab>();
+        }
+    }
+
 }
     
 

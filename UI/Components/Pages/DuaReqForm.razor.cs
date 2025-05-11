@@ -17,7 +17,7 @@ namespace UI.Components.Pages
         [Inject]
         public IDuaRepoUI _duaRepoUI { get; set; }
 
-        AppUsers UserSession;
+        AppUsers UserSession=new AppUsers();
         private bool _processing = false;
         Dua Model = new Dua();
 
@@ -55,7 +55,7 @@ namespace UI.Components.Pages
             {
                 Model.CreatedById = UserSession.Id;
 
-                var result = await _duaRepoUI.Create("Dua/Create", Model);
+                var result = await _duaRepoUI.Create("Dua/Create", Model)??new Dua();
 
                 if (result.Id > 0)
                 {

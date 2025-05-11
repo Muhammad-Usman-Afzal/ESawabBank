@@ -14,7 +14,7 @@ namespace UI.Components.Pages
         [Inject]
         public ISnackbar Snackbar { get; set; }
 
-        AppUsers UserSession;
+        AppUsers UserSession=new AppUsers();
         private bool _processing = false;
 
         protected override async Task OnAfterRenderAsync(bool firstRender)

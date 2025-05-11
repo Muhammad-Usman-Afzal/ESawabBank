@@ -85,6 +85,20 @@ public class SawabRequestController : ControllerBase
         catch (Exception ex) { APILogger.WriteLog(ex); return new SawabRequest(); }
     }
 
+    [HttpGet("GetSawabRequestByUser")]
+    public async Task<ActionResult<List<SawabRequest>>> GetSawabRequestByUser(int UserId)
+    {
+        try
+        {
+            return await _SawabRequestRepository.GetByCondition(x => x.CreatedById == UserId).ToListAsync();
+        }
+        catch (Exception ex)
+        {
+            APILogger.WriteLog(ex);
+            return new List<SawabRequest>();
+        }
+    }
+
 }
     
 

@@ -11,7 +11,7 @@ public partial class Home
     [Inject]
     public NavigationManager navigation { get; set; }
 
-    AppUsers UserSession;
+    AppUsers UserSession=new AppUsers();
     private bool _processing = false;
 
     int DroodCount, kalmacount, QuranCount;

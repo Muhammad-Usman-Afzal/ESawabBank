@@ -16,7 +16,7 @@ namespace UI.Components.Pages
         [Inject]
         public ISawabRequestRepoUI _sawabRequestRepoUI { get; set; }
 
-        AppUsers UserSession;
+        AppUsers UserSession=new AppUsers();
         private bool _processing = false, viewDetails = false;
 
         SawabRequest sawabRequest = new SawabRequest();
@@ -61,7 +61,7 @@ namespace UI.Components.Pages
 
                 if (UserSession != null)
                 {
-                    sawabRequestList = await _sawabRequestRepoUI.GetAll("SawabRequest/GetSawabRequest") ?? new List<SawabRequest>();
+                    sawabRequestList = await _sawabRequestRepoUI.GetAll($"SawabRequest/GetSawabRequestByUser?UserId={UserSession.Id}") ?? new List<SawabRequest>();
                 }
                 _processing = false;
             }

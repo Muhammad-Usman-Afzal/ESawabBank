@@ -20,7 +20,7 @@ namespace UI.Components.Pages
 
         [Parameter]
         public int Cat { get; set; }
-        AppUsers UserSession;
+        AppUsers UserSession=new AppUsers();
         private bool _processing = false;
         List<EsawabSubCategory> esawabSubCatList = new List<EsawabSubCategory>();
 

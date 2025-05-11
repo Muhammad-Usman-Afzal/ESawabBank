@@ -81,4 +81,18 @@ public class DuaController : ControllerBase
         catch (Exception ex) { APILogger.WriteLog(ex); return new Dua(); }
     }
 
+    [HttpGet("GetDuaByUser")]
+    public async Task<ActionResult<List<Dua>>> GetDuaByUser(int UserId)
+    {
+        try
+        {
+            return await _DuaRepository.GetByCondition(x=>x.CreatedById==UserId).ToListAsync();
+        }
+        catch (Exception ex)
+        {
+            APILogger.WriteLog(ex);
+            return new List<Dua>();
+        }
+    }
+
 }
