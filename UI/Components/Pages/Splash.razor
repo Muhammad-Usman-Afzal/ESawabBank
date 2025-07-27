@@ -54,25 +54,3 @@
         </div>
     </div>
 </MudGrid>
-
-@code {
-    private bool _showContent = false;
-
-    protected override async Task OnInitializedAsync()
-    {
-        await Task.Delay(3000); // 5 seconds delay
-        _showContent = true;
-        StateHasChanged();
-    }
-    [Inject]
-    private NavigationManager Navigation { get; set; }
-
-    private void NavigateToLogin()
-    {
-        Navigation.NavigateTo("/login");
-    }
-    private void NavigateToSignup()
-    {
-        Navigation.NavigateTo("/signup");
-    }
-}
