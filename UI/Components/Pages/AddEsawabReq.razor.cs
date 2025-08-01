@@ -53,24 +53,24 @@ namespace UI.Components.Pages
             catch (Exception ex) { UILogger.WriteLog(ex); }
         }
 
-        //protected override async Task OnInitializedAsync()
-        //{
-        //    try
-        //    {
-        //        _processing = true;
-        //        _ = InvokeAsync(StateHasChanged);
+        protected override async Task OnInitializedAsync()
+        {
+            try
+            {
+                _processing = true;
+                _ = InvokeAsync(StateHasChanged);
 
-        //        if (UserSession != null)
-        //        {
-        //        }
-        //        _processing = false;
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        UILogger.WriteLog(ex);
-        //    }
-        //    return;
-        //}
+                if (UserSession != null)
+                {
+                }
+                _processing = false;
+            }
+            catch (Exception ex)
+            {
+                UILogger.WriteLog(ex);
+            }
+            return;
+        }
 
         private async void Save()
         {

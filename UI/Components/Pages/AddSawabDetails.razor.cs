@@ -81,8 +81,10 @@ namespace UI.Components.Pages
                 if (UserSession != null)
                 {
                     eSawabList = await _essaleSawabRepoUI.GetAll("EssaleSawab/GetEssaleSawab") ?? new List<EssaleSawab>();
-                    sawabDetailsList = await _esawabDetailsRepoUI.GetAll($"EsawabDetails/GetEsawabDetailsBySubCategory?SubCatId={SubCat}") ?? new List<EsawabDetails>();
-                    eSawabCatGroupList = eSawabList.GroupBy(x => x.Esawab.CatId).Select(a => a.FirstOrDefault()).ToList();
+                    eSawabList = eSawabList.Where(x => x.Esawab.CreatedById == UserSession.Id).ToList();
+					sawabDetailsList = await _esawabDetailsRepoUI.GetAll($"EsawabDetails/GetEsawabDetailsBySubCategory?SubCatId={SubCat}") ?? new List<EsawabDetails>();
+					sawabDetailsList = sawabDetailsList.Where(x => x.CreatedById == UserSession.Id).ToList();
+					eSawabCatGroupList = eSawabList.GroupBy(x => x.Esawab.CatId).Select(a => a.FirstOrDefault()).ToList();
                     //eSawabCountList = eSawabList.GroupBy(x => x.EsawabId).
                 }
                 _processing = false;

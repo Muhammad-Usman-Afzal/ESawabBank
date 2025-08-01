@@ -62,7 +62,8 @@ namespace UI.Components.Pages
                 if (true || UserSession != null)
                 {
                     esawabSubCatList = await _esawabSubCategoryRepoUI.GetAll("EsawabSubCategory/GetEsawabSubCategoryByCategory?CatId=" + Cat) ?? new List<EsawabSubCategory>();
-                }
+                    esawabSubCatList = esawabSubCatList.Where(x => x.CreatedById == UserSession.Id).ToList();
+				}
                 _processing = false;
             }
             catch (Exception ex)

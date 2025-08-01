@@ -58,7 +58,7 @@ namespace UI.Components.Pages
                 if (UserSession != null)
                 {
                     EssaleSawabsList = await _essaleSawabRepoUI.GetAll("EssaleSawab/GetEssaleSawab") ?? new List<EssaleSawab>();
-                }
+                    EssaleSawabsList = EssaleSawabsList.Where(x => x.CreatedById == UserSession.Id).ToList();                }
                 _processing = false;
             }
             catch (Exception ex)

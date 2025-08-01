@@ -21,7 +21,7 @@ namespace UI.Components.Pages
 
         private readonly DialogOptions _dialogOptions = new() { FullWidth = true, Position = DialogPosition.Center };
 
-        AppUsers UserSession=new AppUsers();
+        AppUsers UserSession = new AppUsers();
         private bool _processing = false, viewDetails = false;
 
 
@@ -67,7 +67,7 @@ namespace UI.Components.Pages
                 if (UserSession != null)
                 {
                     dualist = await _duaRepoUI.GetAll($"Dua/GetDuaByUser?UserId={UserSession.Id}") ?? new List<Dua>();
-                }
+				}
                 _processing = false;
             }
             catch (Exception ex)
