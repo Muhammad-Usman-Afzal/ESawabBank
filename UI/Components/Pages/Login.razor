@@ -6,33 +6,57 @@
     <MudItem xs="12">
 
 
+       
+         <MudGrid Justify="Justify.Center" Class="header-Screen">
 
-
-        <MudGrid Justify="Justify.Center" Class="header-Screen">
-
-            <MudItem xs="2">
+            <MudItem xs="2" >
                 <MudIconButton OnClick="back" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small"></MudIconButton>
             </MudItem>
             <MudItem xs="8">
-                @* Class="MudText-heading" *@
+                 
                 <MudText Align="Align.Center" Class="MudText-heading">Login</MudText>
             </MudItem>
             <MudItem xs="2"> </MudItem>
         </MudGrid>
 
+       
 
-        <MudGrid Justify="Justify.Center">
-            <div class="auth-container">
-                <MudItem xs="12" Style="margin-top:20px;">
+        <MudGrid Justify="Justify.Center">                    
+        
+        <div class="auth-container">
+                 
+       
+
+                <MudContainer MaxWidth="MaxWidth.False" Style="margin-top: 25px;">
+                    <MudGrid Justify="Justify.Center">
+                        <MudItem xs="12" Class="d-flex justify-center">
+                            <div class="text-center">
+                                <MudImage Src="images/logoblack.png" Alt="Mony the dog" Width="100" />
+                                <h1 class="logo-heading">E-Sawwab <br /> Bank</h1>
+                            </div>
+                        </MudItem>
+                    </MudGrid>
+                </MudContainer>
+
+
+               
+
+                <MudItem xs="12" Style="margin-top:10px;">
                     <MudGrid Justify="Justify.Center">
 
-                        <MudItem xs="10">
+                        @*  <MudItem xs="10"> 
+                            <h6 class="large-heading">Login</h6>
+                            Welcome to ESawab Bank
+                        </MudItem> *@
+
+
+@*                         <MudItem xs="10">
                             <h6>Welcome to ESawab Bank</h6>
                             <p class="text-start">Join us in sending rewards (Sawab) to your loved ones and building a legacy of blessings.</p>
                             <b>
                                 Login to begin your journey.
                             </b>
-                        </MudItem>
+                        </MudItem> *@
                         <br />
                     </MudGrid>
                     <MudGrid Justify="Justify.Center" Style="margin-top:10px">
@@ -124,3 +148,5 @@
 
     </MudItem>
 </MudGrid>
+
+

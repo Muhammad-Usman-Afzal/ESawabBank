@@ -17,7 +17,7 @@
         position: fixed;
         justify-content: center;
         align-items: center;
-        top: 12vh;
+        top: 10vh;
         overflow: auto;
         overflow-y: auto;
         scrollbar-width: none;
@@ -59,21 +59,43 @@
                 <MudItem xs="12" >
                     <MudGrid Justify="Justify.Center" Style="margin-top:2%">
                         <MudItem xs="10">
+
+
                             <MudTextField Required RequiredError="Please provide the Full Name" ShrinkLabel
+                                          Style="background-color: #5D8082;
+                                          box-shadow: inset 0px 4px 8px rgba(0, 0, 0, 0.2);
+                                          border-radius: 5px;
+                                          color: white;
+                                          padding: 5px;
+                                          height: 40px;
+                                          min-width: 250px;"
+                                          @bind-Value="oModel.FirstName"
+                                          Label="Full Name"
+                                          Variant="Variant.Outlined" />
+
+
+
+                            @*  <MudTextField Required RequiredError="Please provide the Full Name" ShrinkLabel
                                           Style="background-color: #5D8082;
                                       box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
                                       border-radius: 5px;
                                       color:white;
                                       padding:5px"
-                                           @bind-Value="oModel.FirstName" Label="Full Name" Variant="Variant.Text"></MudTextField>
+                                           @bind-Value="oModel.FirstName" Label="Full Name" Variant="Variant.Text"/> 
 
+
+                            
+
+ 
                              <MudDatePicker Required RequiredError="Please provide the Date of Birth" PickerVariant="PickerVariant.Dialog"
                                           Style="background-color: #5D8082;
-                                      box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
-                                      border-radius: 5px;
-                                      color:white;
-                                      padding:5px;"
-                                           @bind-Date="DOB" Label="Date Of Birth" Variant="Variant.Text" AdornmentColor="Color.Warning"></MudDatePicker>
+                                          box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+                                          border-radius: 5px;
+                                          color:white;
+
+                                          padding:5px;"
+                                          
+                                          @bind-Date="DOB" Label="Date Of Birth" Variant="Variant.Outlined" AdornmentColor="Color.Warning"/> *@
 
                              <MudAutocomplete T="Countries"
                                               ValueChanged="WhenCountrySelect"
@@ -91,6 +113,7 @@
                                               RequiredError="Please choose your Country"
                                               Style="background-color: #5D8082;
                                               box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+                                             
                                               border-radius: 5px;
                                               color:white;
                                               padding:5px;" >

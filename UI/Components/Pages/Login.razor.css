@@ -11,18 +11,25 @@
 }
 
 
+.large-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333; /* optional */
+}
+
+
 
 
 
 .auth-container {
-    height: 100vh;
+    height:100vh;
     width: 100vw;
     background-color: white;
     border-radius: 20px 20px 0 0;
     position: fixed;
     justify-content: center;
     align-items: center;
-    top: 12vh;
+    top: 10vh;
     overflow: auto;
     overflow-y: auto;
     scrollbar-width: none;

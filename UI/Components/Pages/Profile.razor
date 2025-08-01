@@ -1,5 +1,6 @@
 ﻿@page "/profile"
 
+<MudCard Class="shadow-lg form-radius">
 
 <MudGrid Justify="Justify.Center">
 
@@ -9,13 +10,17 @@
 
         <MudGrid Justify="Justify.Center" Class="header-Profile">
 
+          
             <MudItem xs="2">
                 <MudIconButton OnClick="back" Icon="@Icons.Material.Filled.ArrowBackIos" Color="Color.Secondary" Size="Size.Small"></MudIconButton>
             </MudItem>
+          
+         
             <MudItem xs="8">
                 <MudText Align="Align.Center" Style=" font-size:16px; color:#F6AF58; font-weight:800">My Profile</MudText>
             </MudItem>
-            <MudItem xs="2"> </MudItem>
+        
+                @*    <MudItem xs="2"> </MudItem>
             <MudItem Style="margin-top:-20px;">
                 <MudFileUpload T="IBrowserFile" FilesChanged="UploadFiles">
                     <ActivatorContent>
@@ -26,14 +31,28 @@
 
             <MudItem xs="12" Style="margin-top:-20px;">
                 <MudText Align="Align.Center" Style="font-size: 14px; color:#F6AF58; font-weight:800">Aamir Saifi</MudText>
-            </MudItem>
-        </MudGrid>
+            </MudItem>*@
+        </MudGrid> 
 
         <MudGrid Justify="Justify.Center">
             <div class="home-container">
 
-                <MudItem xs="12" Style="margin:20px">
-                    <MudGrid Justify="Justify.Center">
+                 <MudGrid Justify="Justify.Center">
+                    <MudItem Style="margin-top:20px;">
+                        <MudFileUpload T="IBrowserFile" FilesChanged="UploadFiles">
+                            <ActivatorContent>
+                                <MudImage Src="@imageSrc" Alt="Prifile pic" Elevation="25" Style="border-radius:50%;height:120px; width:120px; justify-content:center" />
+                            </ActivatorContent>
+                        </MudFileUpload>
+                    </MudItem>
+
+                    <MudItem xs="12" Style="margin-top:-20px;">
+                        <MudText Align="Align.Center" Style="font-size: 14px; color:#F6AF58; font-weight:800">Aamir Saifi</MudText>
+                    </MudItem>
+                  </MudGrid>
+
+                    <MudItem xs="12" Style="margin:20px">
+                   @*  <MudGrid Justify="Justify.Center">
                         <MudItem xs="12">
                             <MudGrid>
                                 <MudItem>
@@ -73,11 +92,65 @@
                                 </MudGrid>
                             }
                         </MudItem>
+                    </MudGrid> *@
+
+                    <MudGrid Justify="Justify.Center">
+                        <MudItem xs="12">
+         @*                    <MudText Typo="Typo.caption" Class="mb-1">Your Name</MudText> *@
+                                <MudTextField T="string" Label="Your Name" Variant="Variant.Outlined"
+                                          Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.Person"
+                                          @bind-Value="_name" />
+                        </MudItem>
+
+                        <MudItem xs="12">
+                            <MudTextField T="string" Label="Email Address" Variant="Variant.Outlined"
+                                          Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.Email"
+                                          @bind-Value="_email" />
+                        </MudItem>
+
+                       
+
+                        <MudItem xs="12">
+                            <MudTextField T="string" Label="Mobile Number" Variant="Variant.Outlined"
+                                          Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.Phone"
+                                          @bind-Value="_mobile" />
+                        </MudItem>
+
+                        <MudItem xs="12">
+                            <MudTextField T="string" Label="Date of Birth" Variant="Variant.Outlined"
+                                          Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.CalendarToday"
+                                          @bind-Value="_dob" />
+                        </MudItem>
+
+                        @if (_showFullDetails)
+                            {
+                                <MudItem xs="12">
+                                    <MudTextField T="string" Label="Country" Variant="Variant.Outlined"
+                                    Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.Public"
+                                    @bind-Value="_country" />
+                                </MudItem>
+
+                                <MudItem xs="12">
+                                    <MudTextField T="string" Label="City" Variant="Variant.Outlined"
+                                          Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.LocationCity"
+                                          @bind-Value="_city" />
+                                 </MudItem>
+
+
+                       }
+
+
+
+
+
                     </MudGrid>
-                    <MudGrid Justify="Justify.FlexEnd">
+
+
+
+                  <MudGrid Justify="Justify.Center">
                         <MudItem>
                             <MudButton OnClick="ToggleFullDetails"
-                                       Style="border-radius:20px;width:200px;margin-top:5px; font-size:14px;color:#5D8082;text-transform:initial;"
+                                       Style="border-radius:20px;width:200px;margin-top:20px; font-size:14px;color:#5D8082;text-transform:initial;"
                                        Variant="Variant.Filled" Color="Color.Secondary">
                                 @(_showFullDetails ? "Hide Details" : "Full Details")
                             </MudButton>
@@ -85,7 +158,7 @@
 
                     </MudGrid>
 
-                    <MudDivider Style="margin-top:7px; height:3px;"></MudDivider>
+                   @*  <MudDivider Style="margin-top:7px; height:3px;"></MudDivider>
                     <MudGrid Justify="Justify.Center">
                         <MudItem xs="12" Style="margin-top:5px">
                             <MudSelect Margin="Margin.Dense" T="string" Label="My Recoards" Variant="Variant.Text"
@@ -143,7 +216,7 @@
                             </MudButton>
                         </MudItem>
 
-                    </MudGrid>
+                    </MudGrid> *@
 
                 </MudItem>
             </div>
@@ -152,10 +225,10 @@
 
 
 
-    </MudItem>
-
-
-</MudGrid>
+  
+       </MudItem>
+    </MudGrid>
+</MudCard>
 
 @code {
     [Inject]
@@ -186,4 +259,14 @@
         _showFullDetails = !_showFullDetails;
     }
 
+}
+
+
+@code {
+    private string _name = "";
+    private string _email = "";
+    private string _mobile = "";
+    private string _dob = "";
+    private string _country = "";
+    private string _city = "";
 }
