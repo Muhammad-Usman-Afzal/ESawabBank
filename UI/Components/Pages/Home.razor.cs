@@ -35,7 +35,7 @@ public partial class Home
                 }
                 if (UserSession == null || UserSession.Id == 0)
                 {
-                    navigation.NavigateTo("/signin");
+                    navigation.NavigateTo("/login");
                 }
                 else
                 {

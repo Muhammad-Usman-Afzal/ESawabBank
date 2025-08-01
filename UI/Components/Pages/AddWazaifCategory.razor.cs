@@ -34,7 +34,7 @@ namespace UI.Components.Pages
                     }
                     if (UserSession == null || UserSession.Id == 0)
                     {
-                        Navigation.NavigateTo("/signin");
+                        Navigation.NavigateTo("/login");
                     }
                     else
                     {

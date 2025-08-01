@@ -39,7 +39,7 @@ public partial class Splash
 				}
 				if (UserSession == null || UserSession.Id == 0)
 				{
-					navigation.NavigateTo("/signin");
+					navigation.NavigateTo("/");
 				}
 				else
 				{
@@ -55,7 +55,7 @@ public partial class Splash
 	{
 		try
 		{
-			if (UserSession != null)
+			if (UserSession.Id > 0)
 			{
 				navigation.NavigateTo("/home");
 			}

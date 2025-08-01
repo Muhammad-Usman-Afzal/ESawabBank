@@ -41,7 +41,7 @@ namespace UI.Components.Pages
                     }
                     if (UserSession == null || UserSession.Id == 0)
                     {
-                        navigation.NavigateTo("/signin");
+                        navigation.NavigateTo("/login");
                     }
                     else
                     {
@@ -110,7 +110,7 @@ namespace UI.Components.Pages
             {
                 Snackbar.Add("Your Session has been closed kindly again login Thank You", Severity.Info);
                 Task.Delay(2000);
-                navigation.NavigateTo("/signin");
+                navigation.NavigateTo("/login");
                 return false;
             }
 
