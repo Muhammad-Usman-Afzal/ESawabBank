@@ -9,6 +9,9 @@
         overflow: hidden;
     }
 
+    
+
+
     .auth-container-signup {
         height: 100vh;
         width: 100vw;
@@ -24,6 +27,7 @@
         left: 0;
         right: 0;
     }
+           
 
         .auth-container-signup p {
             color: black;
@@ -56,47 +60,59 @@
         <MudGrid Justify="Justify.Center">
             <div class="auth-container-signup">
 
-                <MudItem xs="12" >
+                <MudItem xs="12">
                     <MudGrid Justify="Justify.Center" Style="margin-top:2%">
+
                         <MudItem xs="10">
 
 
+                          <MudItem xs="12" Style="margin-bottom:10px;">
                             <MudTextField Required RequiredError="Please provide the Full Name" ShrinkLabel
-                                          Style="background-color: #5D8082;
-                                          box-shadow: inset 0px 4px 8px rgba(0, 0, 0, 0.2);
+                                          Style="
                                           border-radius: 5px;
-                                          color: white;
+                                          color: black;
                                           padding: 5px;
-                                          height: 40px;
+                                          height:52px;
                                           min-width: 250px;"
                                           @bind-Value="oModel.FirstName"
                                           Label="Full Name"
                                           Variant="Variant.Outlined" />
-
-
-
+                          </MudItem>
+                          
+                          
+                            
                             @*  <MudTextField Required RequiredError="Please provide the Full Name" ShrinkLabel
                                           Style="background-color: #5D8082;
                                       box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
                                       border-radius: 5px;
                                       color:white;
                                       padding:5px"
-                                           @bind-Value="oModel.FirstName" Label="Full Name" Variant="Variant.Text"/> 
+                                           @bind-Value="oModel.FirstName" Label="Full Name" Variant="Variant.Text"/> *@
 
+                            <MudItem xs="12" Style="margin-bottom:10px;">
+                            <MudDatePicker Label="Date of Birth"
+                                           @bind-Date="DOB"
+                                           Required="true"
+                                           RequiredError="Please provide the Date of Birth"
+                                           PickerVariant="PickerVariant.Dialog"
+                                           Variant="Variant.Outlined"
+                                           AdornmentColor="Color.Warning"
+                                               Style="border-radius:5px; font-size:14px;  color:black;" />
 
-                            
-
+                          </MudItem>   
  
-                             <MudDatePicker Required RequiredError="Please provide the Date of Birth" PickerVariant="PickerVariant.Dialog"
-                                          Style="background-color: #5D8082;
-                                          box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+               @*               <MudDatePicke  height: 50px;r Required RequiredError="Please provide the Date of Birth" PickerVariant="PickerVariant.Dialog"
+                                          Style="
                                           border-radius: 5px;
-                                          color:white;
+                                          color:black;
+                                        
+                                          padding:5px;
+                                           "
+                                          @bind-Date="DOB" Label="Date Of Birth" Variant="Variant.Outlined" AdornmentColor="Color.Warning"/>  *@
 
-                                          padding:5px;"
-                                          
-                                          @bind-Date="DOB" Label="Date Of Birth" Variant="Variant.Outlined" AdornmentColor="Color.Warning"/> *@
 
+
+                            <MudItem xs="12" Style="margin-bottom:10px;">
                              <MudAutocomplete T="Countries"
                                               ValueChanged="WhenCountrySelect"
                                               Variant="Variant.Outlined"
@@ -111,14 +127,12 @@
                                               OnClearButtonClick="ClearCountriesAutoComplete"
                                               Required
                                               RequiredError="Please choose your Country"
-                                              Style="background-color: #5D8082;
-                                              box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
-                                             
+                                              Style="
                                               border-radius: 5px;
-                                              color:white;
-                                              padding:5px;" >
-                                 <ItemTemplate>
-                                    @if ((context as Countries) is Countries country)
+                                              color:white; ">
+                                            
+                              <ItemTemplate>
+                                     @if ((context as Countries) is Countries country)
                                     {
                                         <div style="display: flex; align-items: center;">
                                             <img src="@country.FlagUrl" alt="@country.CountryName" style="width: 24px; height: 16px; margin-right: 8px;" />
@@ -128,7 +142,9 @@
                                 </ItemTemplate>
 
                             </MudAutocomplete>
-
+                       
+                            </MudItem>
+                          
                             @* <MudAutocomplete T="Cities"
                                              ValueChanged="WhenCitySelect"
                                              Variant="Variant.Outlined"
@@ -159,40 +175,40 @@
                                 </ItemTemplate>
 
                             </MudAutocomplete> *@
-
+                         
+                         <MudItem xs="12" Style="margin-bottom:10px;">
                             <MudTextField Required RequiredError="Please provide your City" ShrinkLabel
-                                           Style="background-color: #5D8082;
-                                           box-shadow: inset  0px 4px 8px rgba(0, 0, 0, 0.2);
+                                          Style=" height: 52px;
                                            border-radius: 5px;
-                                           color:white;
+                                           color:black;
                                            padding:5px"
-                                           @bind-Value="oModel.City" Label="City" Variant="Variant.Text"></MudTextField>
+                                           @bind-Value="oModel.City" Label="City" Variant="Variant.Outlined"/>
+                         </MudItem>
 
-                            <MudGrid Style="margin-bottom:-20px;">
+                            <MudGrid Style="margin-bottom:-30px;">
                                 <MudItem xs="3">
                                     <MudTextField Required RequiredError="Country Code" ShrinkLabel
-                                                   Style="background-color: #5D8082;
-                                                   box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+                                                  Style="
+                                                   height: 52px;
                                                    border-radius: 5px;
-                                                   color:white;
+                                                   color:black;
                                                    padding:5px;"
                                                    @bind-Value="oCountry.CountryCode"
                                                    Label="Code"
                                                    Placeholder="##"
                                                    Disabled
-                                                   Variant="Variant.Text"></MudTextField>
+                                                  Variant="Variant.Outlined" />
                                 </MudItem>
                                 <MudItem xs="9">
                                      <MudNumericField Required RequiredError="@errorMsgContact" ShrinkLabel
-                                                   Style="background-color: #5D8082;
-                                                   box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+                                                   Style="    height: 52px;
                                                    border-radius: 5px;
-                                                   color:white;
+                                                   color:black;
                                                    padding:5px;"
                                                    @bind-Value="contact"
                                                    Label="Contact Number"
                                                    MaxLength="10"
-                                                   HelperText="Enter the contact number without '-' and please remember that your Contact is required to log in to the App."
+                                                   HelperText="Enter92 the contact number without '-' and please remember that your Contact is required to log in to the App."
                                                    Placeholder="##########"
                                                    HelperTextOnFocus="true"
                                                    OnBlur="ValidateContact"
@@ -200,15 +216,15 @@
                                                    HideSpinButtons
                                                    Error="@IsUserAlreadyExists"
                                                    ErrorText="@errorMsgContact"
-                                                   Variant="Variant.Text"></MudNumericField>
+                                                   Variant="Variant.Outlined" />
                                 </MudItem>
                             </MudGrid>
-
+                           
+                            <MudItem xs="12">
                              <MudTextField Required RequiredError="Please provide the Password" ShrinkLabel
-                                           Style="background-color: #5D8082;
-                                           box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+                                          Style=" height: 52px;
                                            border-radius: 5px;
-                                           color:white;
+                                           color:black;
                                            padding:5px;"
                                            @bind-Value="oModel.Password"
                                            Label="Password"
@@ -220,11 +236,13 @@
                                            Disabled="IsCountrySelected"
                                            HelperText="Please remember that your Password is required to log in to the App."
                                            HelperTextOnFocus
-                                           Variant="Variant.Text"></MudTextField>
+                                          Variant="Variant.Outlined" />
+                            </MudItem>
 
-                            <MudGrid Justify="Justify.Center" Style="margin-top:2px">
 
-                                <MudItem xs="10">
+                            <MudGrid Justify="Justify.Center" >
+
+                                <MudItem xs="10" >
 
 
                                      <p>By contuning, You agree to <span class="linkedbtn">Term to use</span> and <span class="linkedbtn">Privacy Policy</span></p>

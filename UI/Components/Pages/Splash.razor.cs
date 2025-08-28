@@ -16,7 +16,7 @@ public partial class Splash
 
 	private void NavigateToLogin()
 	{
-		navigation.NavigateTo("/login");
+		navigation.NavigateTo("/home");
 	}
 	private void NavigateToSignup()
 	{

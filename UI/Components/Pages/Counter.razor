@@ -1,42 +1,136 @@
 ﻿@page "/Tasbeeh"
 @layout UI.Components.Layout.AppLayout
 
+<style>
+    .zikr-arabic {
+        font-size: 48px; /* apni marzi ka size */
+        font-weight: bold;
+     
+    }
+
+    .number {
+        font-size: 50px; /* apni marzi ka size */
+        font-weight: bold;
+    }
+
+    .tasbeeh {
+        font-size: 15px; /* apni marzi ka size */
+        font-weight: bold;
+    }
+
+</style>
+
+<MudGrid Justify="Justify.Center">
+    <MudItem>
+        <MudText Align="Align.Center" Class="mt-2 zikr-arabic" Color="Color.Secondary">
+            @CurrentZikrArabic
+        </MudText>
+    </MudItem> 
+</MudGrid>
+
 
 <MudGrid>
     <MudItem xs="12">
-        <MudText Style="color:white;margin-top:40px; margin-bottom:60px" Typo="Typo.h3" Align="Align.Center">DIGITAL TASBEEH</MudText>
+        <MudText Class="mt-2 tasbeeh" Style="color:white;margin-top:40px; margin-bottom:20px" Align="Align.Center">DIGITAL TASBEEH</MudText>
     </MudItem>
 </MudGrid>
+
+
 <MudGrid>
     <MudItem xs="12">
-        <MudText Style="color:white; margin-bottom:50px" Typo="Typo.h1" Align="Align.Center">@currentCount</MudText>
+        <MudText Class="mt-2 number" Color="Color.Secondary" Style=" margin-bottom:50px" Typo="Typo.h2" Align="Align.Center">@currentCount</MudText>
     </MudItem>
 </MudGrid>
-<MudGrid Justify="Justify.FlexEnd">
-    <MudItem xs="5">
-        <MudCard Elevation="25" Style="border-radius:100%; width:50px; height:50px; border:solid black 2px; background-color:lightcyan; vertical-align:central;" @onclick="@(()=>currentCount = 0)">
-        </MudCard>
-    </MudItem>
-</MudGrid>
+
+<br />
+<br />
+<br />
+
 <MudGrid Justify="Justify.Center">
     <MudItem xs="5">
-        <MudCard Elevation="25" Style="border-radius:100%; width:180px; height:180px; margin:auto; border:solid black 2px; background-color:gray; vertical-align:central;" @onclick="IncrementCount">
-            <MudText Style="margin:auto; color:white;" Typo="Typo.h4" Align="Align.Left">Click Me</MudText>
+        <MudCard Elevation="25" Style="border-radius:100%; width:150px; height:150px; margin:auto; border:solid black 2px; background-color:darkslategray; vertical-align:central;" @onclick="IncrementCount">
+            <MudText Color="Color.Secondary" Style="margin:auto;" Typo="Typo.h4" Align="Align.Left">Click Me</MudText>
         </MudCard>
     </MudItem>
 </MudGrid>
+
+ <br />
+<MudGrid Justify="Justify.SpaceBetween" Style="width:300px; margin-left:65px;">
+    <!-- Left Arrow -->
+    <MudItem xs="6">
+        <MudCard Elevation="25" @onclick="NextZikr"
+                 Class="d-flex align-center justify-center mud-theme-secondary"
+                 Style="border-radius:50%; width:50px; height:50px;
+                        border:solid black 2px; background-color:; cursor:pointer;">
+            <MudIcon Icon="@Icons.Material.Filled.Refresh" Color="Color.Primary" />
+        </MudCard>
+    </MudItem>
+
+    <!-- Right Arrow -->
+ <MudItem xs="6">
+    <MudCard Elevation="25" 
+             Class="d-flex align-center justify-center mud-theme-secondary"
+             Style="border-radius:50%; width:50px; height:50px; border:solid black 2px; cursor:pointer;" 
+             @onclick="@(() => currentCount = 0)">
+        <MudIcon Icon="@Icons.Material.Filled.RestartAlt" Color="Color.Primary" />
+    </MudCard>
+</MudItem>
+
+
+</MudGrid>
+
+
+
+
+
+
+
+@* <MudGrid xs="12" >
+    <MudItem xs="5">
+        <MudCard Elevation="25" Style="border-radius:100%; width:50px; height:50px; border:solid black 2px; background-color:lightcyan; vertical-align:central;" @onclick="@(() => currentCount = 0)">
+        </MudCard>
+    </MudItem>
+
+    <MudItem xs="5">
+        <MudCard Elevation="25" @onclick="NextZikr"
+                 Class="d-flex align-center justify-center mt-4"
+                 Style="border-radius:50%; width:50px; height:50px;
+                    border:solid black 2px; background-color:lightcyan; cursor:pointer;">
+            <!-- Reverse Icon -->
+            <MudIcon Icon="@Icons.Material.Filled.ArrowBack" Color="Color.Primary" />
+        </MudCard>
+    </MudItem>
+
+
+   
+</MudGrid> *@
+
+
+
+
+
 @* <MudGrid Justify="Justify.FlexEnd">
     <MudItem xs="4">
         <MudButton class="btn btn-primary" FullWidth="true" @onclick="@(() => OpenDialogAsync(_closeOnEscape))">Save & Exit</MudButton>
     </MudItem>
 </MudGrid> *@
 
-<MudMessageBox @ref="_mudMessageBox" Title="Confirmation" CancelText="No">
+@* <MudMessageBox @ref="_mudMessageBox" Title="Confirmation" CancelText="No">
     <MessageContent>
         Do you agree to <b>donate</b> your Recitation to <b>E-Ssawab Bank</b>
     </MessageContent>
     <YesButton>
         <MudButton Variant="Variant.Outlined" Color="Color.Success" StartIcon="@Icons.Material.Filled.CloudDone">Agree</MudButton>
     </YesButton>
-</MudMessageBox>
+</MudMessageBox> *@
+@code {
+    private readonly string[] zikrArabic = new[] { "سُبْحَانَ ٱللَّٰهِ", "ٱلْحَمْدُ لِلَّٰهِ", "ٱللّٰهُ أَكْبَر" };
 
+    private int index = 0;
+
+    private string CurrentZikrArabic => zikrArabic[index];
+
+    private void NextZikr() => index = (index + 1) % zikrArabic.Length;
+    private void PreviousZikr() => index = (index - 1 + zikrArabic.Length) % zikrArabic.Length;
+    private void Reset() => index = 0;
+}
